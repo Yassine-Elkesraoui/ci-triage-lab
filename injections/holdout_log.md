@@ -913,3 +913,43 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   vs cached lines, and timings. This holds as long as the failing job and step, the failing package or test, and
   the cause match the notes.
 - Record a plan-vs-reality note each time. Any other difference still stops the run.
+
+## 2026-11-28 15:13 UTC: slot 22/30, inj-065 [real_regression], fail_same, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-065.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-065.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `e4354f9` (harness code unchanged since `bd588d8`).
+- Commits: injection `fc2816b` (parent `e4354f9`), committed on `wip-a05f11` and pushed to `main`;
+  discarded/recreated none; revert `cb29550`
+- Runs: triaged (run B) 46159607375 F; run A 46158746724 F; decoy none; discarded none; parent (force-back)
+  46158963786 P (13 passed); verification none. Revert run 46159819058 P (smoke and docker both success, docker
+  done 15:32:01).
+- Result: match=Y, outcomes=FF, extras=parent:P, attempts=1. Console summary `inj-065 real_regression
+  mode=fail_same outcomes=FF extras=parent:P attempts=1 match=Y`, exit 0.
+- Unexpected: nothing. Both runs fail as the spec notes predict: `smoke` job, steps 1-5 succeeded (the import step
+  printed `CLEAN IMPORT OK`), step 6 `Run smoke tests` failed; `docker` skipped.
+  `tests/test_behaviour.py::test_chat_request_rejects_short_question` and
+  `test_chat_request_rejects_overlong_question` FAILED at `with pytest.raises(ValidationError):`
+  (tests/test_behaviour.py:27 and :32) with `Failed: DID NOT RAISE <class
+  'pydantic_core._pydantic_core.ValidationError'>`; the other 11 tests PASSED; `2 failed, 11 passed`, then
+  `##[error]Process completed with exit code 1.` Every run is a `push` run on `main` with `run_attempt` 1; run
+  numbers 335 (A), 336 (P), 337 (B), 338 (revert), no gap.
+  **Error lines, run A vs run B (standing procedure of 2026-11-24 21:01 UTC).** All `ERROR`, `##[error]`, `E`,
+  `>`, `FAILED`, `PASSED`, `collected` and summary lines were extracted from both logs, timestamps stripped, and
+  diffed: identical apart from the pytest duration (4.23 s A, 4.43 s B). The harness's `same_commit_signatures`
+  (the masked summary and exit-code lines) are identical too. With timestamps stripped, the two logs (75,241 bytes
+  / 708 lines A, 74,981 bytes / 705 lines B) differ only in worker id, region (A westus2, B centralus, both
+  Azure), runner image build (20261116.202.1 vs 20261122.9.1), temp paths, cache-restore progress lines (20 vs
+  17), the timestamp in the app's own startup log line and the pytest duration. Both logs check out `fc2816b`.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: in pydantic 2.13 the wrap handler runs
+  the Field `min_length`/`max_length` constraints, the `except ValidationError` swallows them, and both rejection
+  tests fail with `DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>`; 2 failed / 11 passed;
+  the constraint values are unchanged. No spec prediction turned out wrong, and nothing fell under the standing
+  procedure of 2026-11-28 15:06 UTC.
+  Run order A (15:13:40), P (15:16:08), B (15:23:20) as planned. Smoke job 121 s A (15:13:43 to 15:15:44), 137 s
+  B (15:23:23 to 15:25:40). `fc2816b` adds `ValidationError, field_validator` to the pydantic import (line 13) and
+  inserts the spec's wrap validator `_tolerate_question_length` after line 35 (now lines 36-44), exactly the spec's
+  find/replace (checked by applying it to the parent's file) and nothing else: UTF-8 without BOM, stored with LF
+  (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 1,454 to 1,785 bytes. The revert restores the parent tree
+  exactly (`821f68d`). `main` and `origin/main` are both at `cb29550`; no `wip-` branch is left locally or on
+  origin.

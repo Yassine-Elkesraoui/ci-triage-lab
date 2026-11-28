@@ -1,0 +1,705 @@
+﻿2026-11-28T15:23:23.9496903Z Current runner version: '2.338.2'
+2026-11-28T15:23:23.9517511Z ##[group]Runner Image Provisioner
+2026-11-28T15:23:23.9518326Z Hosted Compute Agent
+2026-11-28T15:23:23.9518810Z Version: 20261111.635
+2026-11-28T15:23:23.9519371Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-11-28T15:23:23.9519993Z Build Date: 2026-11-11T01:49:01Z
+2026-11-28T15:23:23.9520575Z Worker ID: {95d517b3-3d3e-4022-afa2-78a066021cb2}
+2026-11-28T15:23:23.9521232Z Region: centralus
+2026-11-28T15:23:23.9521692Z Cloud: Azure
+2026-11-28T15:23:23.9522202Z ##[endgroup]
+2026-11-28T15:23:23.9523293Z ##[group]Operating System
+2026-11-28T15:23:23.9523809Z Ubuntu
+2026-11-28T15:23:23.9524388Z 26.04.1
+2026-11-28T15:23:23.9524817Z LTS
+2026-11-28T15:23:23.9525228Z ##[endgroup]
+2026-11-28T15:23:23.9525743Z ##[group]Runner Image
+2026-11-28T15:23:23.9526241Z Image: ubuntu-26.04
+2026-11-28T15:23:23.9526729Z Version: 20261122.9.1
+2026-11-28T15:23:23.9527903Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-11-28T15:23:23.9529480Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-11-28T15:23:23.9530289Z ##[endgroup]
+2026-11-28T15:23:23.9531294Z ##[group]GITHUB_TOKEN Permissions
+2026-11-28T15:23:23.9533004Z Contents: read
+2026-11-28T15:23:23.9533554Z Metadata: read
+2026-11-28T15:23:23.9534057Z Packages: read
+2026-11-28T15:23:23.9534532Z ##[endgroup]
+2026-11-28T15:23:23.9536505Z Secret source: Actions
+2026-11-28T15:23:23.9538308Z Cache mode: write
+2026-11-28T15:23:23.9539232Z Prepare workflow directory
+2026-11-28T15:23:23.9806851Z Prepare all required actions
+2026-11-28T15:23:23.9844878Z Getting action download info
+2026-11-28T15:23:24.1915904Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-11-28T15:23:24.2677922Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-11-28T15:23:24.4926815Z Complete job name: Import & route smoke tests
+2026-11-28T15:23:24.5595505Z ##[group]Run actions/checkout@v5
+2026-11-28T15:23:24.5596167Z with:
+2026-11-28T15:23:24.5596564Z   repository: Yassine-Elkesraoui/ci-triage-lab
+2026-11-28T15:23:24.5599920Z   token: ***
+2026-11-28T15:23:24.5600276Z   ssh-strict: true
+2026-11-28T15:23:24.5600641Z   ssh-user: git
+2026-11-28T15:23:24.5600999Z   persist-credentials: true
+2026-11-28T15:23:24.5601386Z   clean: true
+2026-11-28T15:23:24.5601744Z   sparse-checkout-cone-mode: true
+2026-11-28T15:23:24.5602155Z   fetch-depth: 1
+2026-11-28T15:23:24.5602503Z   fetch-tags: false
+2026-11-28T15:23:24.5602860Z   show-progress: true
+2026-11-28T15:23:24.5603218Z   lfs: false
+2026-11-28T15:23:24.5603550Z   submodules: false
+2026-11-28T15:23:24.5603905Z   set-safe-directory: true
+2026-11-28T15:23:24.5604308Z   allow-unsafe-pr-checkout: false
+2026-11-28T15:23:24.5604870Z ##[endgroup]
+2026-11-28T15:23:24.7549480Z Syncing repository: Yassine-Elkesraoui/ci-triage-lab
+2026-11-28T15:23:24.7551663Z ##[group]Getting Git version info
+2026-11-28T15:23:24.7552534Z Working directory is '/home/runner/work/ci-triage-lab/ci-triage-lab'
+2026-11-28T15:23:24.7553460Z [command]/usr/bin/git version
+2026-11-28T15:23:24.7554096Z git version 2.56.1
+2026-11-28T15:23:24.7563154Z ##[endgroup]
+2026-11-28T15:23:24.7574581Z Temporarily overriding HOME='/home/runner/work/_temp/00f352ea-b91c-4fd2-af5f-f6fb72531d72' before making global git config changes
+2026-11-28T15:23:24.7576255Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T15:23:24.7578903Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-11-28T15:23:24.7641428Z Deleting the contents of '/home/runner/work/ci-triage-lab/ci-triage-lab'
+2026-11-28T15:23:24.7643889Z ##[group]Initializing the repository
+2026-11-28T15:23:24.7647847Z [command]/usr/bin/git init /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-11-28T15:23:24.7717397Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-11-28T15:23:24.7719270Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-11-28T15:23:24.7720602Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-11-28T15:23:24.7721664Z hint: call:
+2026-11-28T15:23:24.7722479Z hint:
+2026-11-28T15:23:24.7723167Z hint: 	git config --global init.defaultBranch <name>
+2026-11-28T15:23:24.7723931Z hint:
+2026-11-28T15:23:24.7724663Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-11-28T15:23:24.7725833Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-11-28T15:23:24.7726582Z hint:
+2026-11-28T15:23:24.7727260Z hint: 	git branch -m <name>
+2026-11-28T15:23:24.7727783Z hint:
+2026-11-28T15:23:24.7728559Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-11-28T15:23:24.7729656Z Initialized empty Git repository in /home/runner/work/ci-triage-lab/ci-triage-lab/.git/
+2026-11-28T15:23:24.7734947Z [command]/usr/bin/git remote add origin https://github.com/Yassine-Elkesraoui/ci-triage-lab
+2026-11-28T15:23:24.7780740Z ##[endgroup]
+2026-11-28T15:23:24.7781382Z ##[group]Disabling automatic garbage collection
+2026-11-28T15:23:24.7784812Z [command]/usr/bin/git config --local gc.auto 0
+2026-11-28T15:23:24.7815725Z ##[endgroup]
+2026-11-28T15:23:24.7816363Z ##[group]Setting up auth
+2026-11-28T15:23:24.7822246Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T15:23:24.7854873Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T15:23:24.8283238Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T15:23:24.8324433Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T15:23:24.8562146Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T15:23:24.8591753Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T15:23:24.8822748Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-11-28T15:23:24.8858304Z ##[endgroup]
+2026-11-28T15:23:24.8859036Z ##[group]Fetching the repository
+2026-11-28T15:23:24.8865606Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +fc2816bba14b7694c465df893a5cce252049f4c4:refs/remotes/origin/main
+2026-11-28T15:23:25.3400594Z From https://github.com/Yassine-Elkesraoui/ci-triage-lab
+2026-11-28T15:23:25.3401898Z  * [new ref]         fc2816bba14b7694c465df893a5cce252049f4c4 -> origin/main
+2026-11-28T15:23:25.3404691Z ##[endgroup]
+2026-11-28T15:23:25.3405493Z ##[group]Determining the checkout info
+2026-11-28T15:23:25.3406428Z ##[endgroup]
+2026-11-28T15:23:25.3411835Z [command]/usr/bin/git sparse-checkout disable
+2026-11-28T15:23:25.3454860Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-11-28T15:23:25.3481084Z ##[group]Checking out the ref
+2026-11-28T15:23:25.3484006Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-11-28T15:23:25.3965843Z Switched to a new branch 'main'
+2026-11-28T15:23:25.3970868Z branch 'main' set up to track 'origin/main'.
+2026-11-28T15:23:25.3980006Z ##[endgroup]
+2026-11-28T15:23:25.4020794Z [command]/usr/bin/git log -1 --format=%H
+2026-11-28T15:23:25.4041516Z fc2816bba14b7694c465df893a5cce252049f4c4
+2026-11-28T15:23:25.4299120Z ##[group]Run actions/setup-python@v6
+2026-11-28T15:23:25.4299627Z with:
+2026-11-28T15:23:25.4299998Z   python-version: 3.11
+2026-11-28T15:23:25.4300397Z   cache: pip
+2026-11-28T15:23:25.4300770Z   check-latest: false
+2026-11-28T15:23:25.4304121Z   token: ***
+2026-11-28T15:23:25.4304679Z   update-environment: true
+2026-11-28T15:23:25.4305120Z   allow-prereleases: false
+2026-11-28T15:23:25.4305539Z   freethreaded: false
+2026-11-28T15:23:25.4305934Z ##[endgroup]
+2026-11-28T15:23:25.5401301Z ##[group]Installed versions
+2026-11-28T15:23:25.5485004Z Successfully set up CPython (3.11.18)
+2026-11-28T15:23:25.5485853Z ##[endgroup]
+2026-11-28T15:23:25.6416244Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-11-28T15:23:25.9684727Z /home/runner/.cache/pip
+2026-11-28T15:23:26.1093356Z Cache hit for: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-dbe230f9d87a6d91083b6af49d38f9640cb454cc41da5faa8c543f0cf86b9093
+2026-11-28T15:23:27.2913894Z Received 96468992 of 2856191359 (3.4%), 91.8 MBs/sec
+2026-11-28T15:23:28.2961338Z Received 264241152 of 2856191359 (9.3%), 125.9 MBs/sec
+2026-11-28T15:23:29.2930012Z Received 398458880 of 2856191359 (14.0%), 126.5 MBs/sec
+2026-11-28T15:23:30.2942612Z Received 536870912 of 2856191359 (18.8%), 127.8 MBs/sec
+2026-11-28T15:23:31.2956258Z Received 734003200 of 2856191359 (25.7%), 139.9 MBs/sec
+2026-11-28T15:23:32.2953005Z Received 931135488 of 2856191359 (32.6%), 147.9 MBs/sec
+2026-11-28T15:23:33.3013295Z Received 1086324736 of 2856191359 (38.0%), 147.9 MBs/sec
+2026-11-28T15:23:34.2968061Z Received 1262485504 of 2856191359 (44.2%), 150.4 MBs/sec
+2026-11-28T15:23:35.2988837Z Received 1451229184 of 2856191359 (50.8%), 153.7 MBs/sec
+2026-11-28T15:23:36.3018385Z Received 1627389952 of 2856191359 (57.0%), 155.1 MBs/sec
+2026-11-28T15:23:37.3048403Z Received 1820327936 of 2856191359 (63.7%), 157.7 MBs/sec
+2026-11-28T15:23:38.3229947Z Received 2013265920 of 2856191359 (70.5%), 159.6 MBs/sec
+2026-11-28T15:23:39.3224604Z Received 2176843776 of 2856191359 (76.2%), 159.3 MBs/sec
+2026-11-28T15:23:40.3228080Z Received 2378170368 of 2856191359 (83.3%), 161.6 MBs/sec
+2026-11-28T15:23:41.3227304Z Received 2550136832 of 2856191359 (89.3%), 161.8 MBs/sec
+2026-11-28T15:23:42.3278823Z Received 2726297600 of 2856191359 (95.5%), 162.2 MBs/sec
+2026-11-28T15:23:42.9248124Z Received 2856191359 of 2856191359 (100.0%), 163.8 MBs/sec
+2026-11-28T15:23:42.9272789Z Cache Size: ~2724 MB (2856191359 B)
+2026-11-28T15:23:42.9320120Z [command]/usr/bin/tar -xf /home/runner/work/_temp/f1376953-726f-4c13-acd7-55ccf06286f8/cache.tzst -P -C /home/runner/work/ci-triage-lab/ci-triage-lab --use-compress-program unzstd
+2026-11-28T15:23:56.1279787Z Cache restored successfully
+2026-11-28T15:23:56.9873640Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-dbe230f9d87a6d91083b6af49d38f9640cb454cc41da5faa8c543f0cf86b9093
+2026-11-28T15:23:57.0882520Z ##[group]Run pip install -r requirements.txt
+2026-11-28T15:23:57.0882942Z [36;1mpip install -r requirements.txt[0m
+2026-11-28T15:23:57.0918738Z shell: /usr/bin/bash -e {0}
+2026-11-28T15:23:57.0918968Z env:
+2026-11-28T15:23:57.0919211Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:23:57.0919603Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-28T15:23:57.0919968Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:23:57.0920298Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:23:57.0920630Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:23:57.0920961Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-28T15:23:57.0921224Z ##[endgroup]
+2026-11-28T15:23:58.1448833Z Collecting aiohappyeyeballs==2.6.1 (from -r requirements.txt (line 1))
+2026-11-28T15:23:58.1461959Z   Using cached aiohappyeyeballs-2.6.1-py3-none-any.whl.metadata (5.9 kB)
+2026-11-28T15:23:58.4867404Z Collecting aiohttp==3.13.5 (from -r requirements.txt (line 2))
+2026-11-28T15:23:58.4880445Z   Using cached aiohttp-3.13.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.1 kB)
+2026-11-28T15:23:58.5382141Z Collecting aiosignal==1.4.0 (from -r requirements.txt (line 3))
+2026-11-28T15:23:58.5393411Z   Using cached aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+2026-11-28T15:23:58.5552793Z Collecting annotated-doc==0.0.4 (from -r requirements.txt (line 4))
+2026-11-28T15:23:58.5563502Z   Using cached annotated_doc-0.0.4-py3-none-any.whl.metadata (6.6 kB)
+2026-11-28T15:23:58.5715689Z Collecting annotated-types==0.7.0 (from -r requirements.txt (line 5))
+2026-11-28T15:23:58.5725937Z   Using cached annotated_types-0.7.0-py3-none-any.whl.metadata (15 kB)
+2026-11-28T15:23:58.5911450Z Collecting anyio==4.13.0 (from -r requirements.txt (line 6))
+2026-11-28T15:23:58.5922320Z   Using cached anyio-4.13.0-py3-none-any.whl.metadata (4.5 kB)
+2026-11-28T15:23:58.6091173Z Collecting attrs==26.1.0 (from -r requirements.txt (line 7))
+2026-11-28T15:23:58.6101622Z   Using cached attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+2026-11-28T15:23:58.6418784Z Collecting bcrypt==5.0.0 (from -r requirements.txt (line 8))
+2026-11-28T15:23:58.6432265Z   Using cached bcrypt-5.0.0-cp39-abi3-manylinux_2_34_x86_64.whl.metadata (10 kB)
+2026-11-28T15:23:58.6591833Z Collecting build==1.5.0 (from -r requirements.txt (line 9))
+2026-11-28T15:23:58.6602915Z   Using cached build-1.5.0-py3-none-any.whl.metadata (5.7 kB)
+2026-11-28T15:23:58.6832989Z Collecting certifi==2026.4.22 (from -r requirements.txt (line 10))
+2026-11-28T15:23:58.6844375Z   Using cached certifi-2026.4.22-py3-none-any.whl.metadata (2.5 kB)
+2026-11-28T15:23:58.8220795Z Collecting charset-normalizer==3.4.7 (from -r requirements.txt (line 11))
+2026-11-28T15:23:58.8237344Z   Using cached charset_normalizer-3.4.7-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-28T15:23:58.8525649Z Collecting chromadb==1.5.9 (from -r requirements.txt (line 12))
+2026-11-28T15:23:58.8542288Z   Using cached chromadb-1.5.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.0 kB)
+2026-11-28T15:23:58.8719865Z Collecting click==8.3.3 (from -r requirements.txt (line 13))
+2026-11-28T15:23:58.8731307Z   Using cached click-8.3.3-py3-none-any.whl.metadata (2.6 kB)
+2026-11-28T15:23:58.9282800Z Collecting colorama==0.4.6 (from -r requirements.txt (line 14))
+2026-11-28T15:23:58.9295810Z   Using cached colorama-0.4.6-py2.py3-none-any.whl.metadata (17 kB)
+2026-11-28T15:23:58.9635418Z Collecting dataclasses-json==0.6.7 (from -r requirements.txt (line 15))
+2026-11-28T15:23:58.9647722Z   Using cached dataclasses_json-0.6.7-py3-none-any.whl.metadata (25 kB)
+2026-11-28T15:23:58.9794576Z Collecting distro==1.9.0 (from -r requirements.txt (line 16))
+2026-11-28T15:23:58.9805332Z   Using cached distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+2026-11-28T15:23:59.6567164Z Collecting durationpy==0.10 (from -r requirements.txt (line 17))
+2026-11-28T15:23:59.6578598Z   Using cached durationpy-0.10-py3-none-any.whl.metadata (340 bytes)
+2026-11-28T15:23:59.6891480Z Collecting fastapi==0.136.1 (from -r requirements.txt (line 18))
+2026-11-28T15:23:59.6902440Z   Using cached fastapi-0.136.1-py3-none-any.whl.metadata (28 kB)
+2026-11-28T15:23:59.7146163Z Collecting filelock==3.29.0 (from -r requirements.txt (line 19))
+2026-11-28T15:23:59.7157804Z   Using cached filelock-3.29.0-py3-none-any.whl.metadata (2.0 kB)
+2026-11-28T15:23:59.7307335Z Collecting flatbuffers==25.12.19 (from -r requirements.txt (line 20))
+2026-11-28T15:23:59.7317951Z   Using cached flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+2026-11-28T15:23:59.7925390Z Collecting frozenlist==1.8.0 (from -r requirements.txt (line 21))
+2026-11-28T15:23:59.7936844Z   Using cached frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+2026-11-28T15:23:59.8118710Z Collecting fsspec==2026.4.0 (from -r requirements.txt (line 22))
+2026-11-28T15:23:59.8129021Z   Using cached fsspec-2026.4.0-py3-none-any.whl.metadata (10 kB)
+2026-11-28T15:23:59.8360573Z Collecting googleapis-common-protos==1.75.0 (from -r requirements.txt (line 23))
+2026-11-28T15:23:59.8371041Z   Using cached googleapis_common_protos-1.75.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-28T15:23:59.9449222Z Collecting greenlet==3.5.0 (from -r requirements.txt (line 24))
+2026-11-28T15:23:59.9462378Z   Using cached greenlet-3.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (3.7 kB)
+2026-11-28T15:24:00.3467656Z Collecting grpcio==1.80.0 (from -r requirements.txt (line 25))
+2026-11-28T15:24:00.3480315Z   Using cached grpcio-1.80.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+2026-11-28T15:24:00.3620755Z Collecting h11==0.16.0 (from -r requirements.txt (line 26))
+2026-11-28T15:24:00.3631191Z   Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-28T15:24:00.3956764Z Collecting hf-xet==1.5.0 (from -r requirements.txt (line 27))
+2026-11-28T15:24:00.3967998Z   Using cached hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-11-28T15:24:00.4135409Z Collecting httpcore==1.0.9 (from -r requirements.txt (line 28))
+2026-11-28T15:24:00.4146087Z   Using cached httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+2026-11-28T15:24:00.4430073Z Collecting httptools==0.7.1 (from -r requirements.txt (line 29))
+2026-11-28T15:24:00.4441013Z   Using cached httptools-0.7.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.5 kB)
+2026-11-28T15:24:00.4639555Z Collecting httpx==0.28.1 (from -r requirements.txt (line 30))
+2026-11-28T15:24:00.4651324Z   Using cached httpx-0.28.1-py3-none-any.whl.metadata (7.1 kB)
+2026-11-28T15:24:00.4810706Z Collecting httpx-sse==0.4.3 (from -r requirements.txt (line 31))
+2026-11-28T15:24:00.4821451Z   Using cached httpx_sse-0.4.3-py3-none-any.whl.metadata (9.7 kB)
+2026-11-28T15:24:00.5173101Z Collecting huggingface_hub==1.14.0 (from -r requirements.txt (line 32))
+2026-11-28T15:24:00.5184436Z   Using cached huggingface_hub-1.14.0-py3-none-any.whl.metadata (14 kB)
+2026-11-28T15:24:00.6071659Z Collecting idna==3.13 (from -r requirements.txt (line 33))
+2026-11-28T15:24:00.6082687Z   Using cached idna-3.13-py3-none-any.whl.metadata (8.0 kB)
+2026-11-28T15:24:00.6314076Z Collecting importlib_metadata==8.7.1 (from -r requirements.txt (line 34))
+2026-11-28T15:24:00.6324496Z   Using cached importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+2026-11-28T15:24:00.6507837Z Collecting importlib_resources==7.1.0 (from -r requirements.txt (line 35))
+2026-11-28T15:24:00.6517762Z   Using cached importlib_resources-7.1.0-py3-none-any.whl.metadata (4.0 kB)
+2026-11-28T15:24:00.6690995Z Collecting iniconfig==2.3.0 (from -r requirements.txt (line 36))
+2026-11-28T15:24:00.6701097Z   Using cached iniconfig-2.3.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-28T15:24:00.6871860Z Collecting Jinja2==3.1.6 (from -r requirements.txt (line 37))
+2026-11-28T15:24:00.6881740Z   Using cached jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+2026-11-28T15:24:00.7555611Z Collecting jiter==0.14.0 (from -r requirements.txt (line 38))
+2026-11-28T15:24:00.7567431Z   Using cached jiter-0.14.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.2 kB)
+2026-11-28T15:24:00.7773106Z Collecting joblib==1.5.3 (from -r requirements.txt (line 39))
+2026-11-28T15:24:00.7783349Z   Using cached joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+2026-11-28T15:24:00.9442601Z Collecting jsonpatch==1.33 (from -r requirements.txt (line 40))
+2026-11-28T15:24:00.9458586Z   Using cached jsonpatch-1.33-py2.py3-none-any.whl.metadata (3.0 kB)
+2026-11-28T15:24:00.9645093Z Collecting jsonpointer==3.1.1 (from -r requirements.txt (line 41))
+2026-11-28T15:24:00.9655396Z   Using cached jsonpointer-3.1.1-py3-none-any.whl.metadata (2.4 kB)
+2026-11-28T15:24:00.9860924Z Collecting jsonschema==4.26.0 (from -r requirements.txt (line 42))
+2026-11-28T15:24:00.9871626Z   Using cached jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+2026-11-28T15:24:01.0041533Z Collecting jsonschema-specifications==2025.9.1 (from -r requirements.txt (line 43))
+2026-11-28T15:24:01.0051788Z   Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+2026-11-28T15:24:01.0277621Z Collecting kubernetes==35.0.0 (from -r requirements.txt (line 44))
+2026-11-28T15:24:01.0290089Z   Using cached kubernetes-35.0.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-28T15:24:01.0722576Z Collecting langchain==1.2.17 (from -r requirements.txt (line 45))
+2026-11-28T15:24:01.0735569Z   Using cached langchain-1.2.17-py3-none-any.whl.metadata (5.8 kB)
+2026-11-28T15:24:01.0898816Z Collecting langchain-classic==1.0.7 (from -r requirements.txt (line 46))
+2026-11-28T15:24:01.0910228Z   Using cached langchain_classic-1.0.7-py3-none-any.whl.metadata (5.1 kB)
+2026-11-28T15:24:01.1109688Z Collecting langchain-community==0.4.1 (from -r requirements.txt (line 47))
+2026-11-28T15:24:01.1123349Z   Using cached langchain_community-0.4.1-py3-none-any.whl.metadata (3.0 kB)
+2026-11-28T15:24:01.2104831Z Collecting langchain-core==1.3.3 (from -r requirements.txt (line 48))
+2026-11-28T15:24:01.2116484Z   Using cached langchain_core-1.3.3-py3-none-any.whl.metadata (4.5 kB)
+2026-11-28T15:24:01.2334770Z Collecting langchain-openai==1.2.1 (from -r requirements.txt (line 49))
+2026-11-28T15:24:01.2345272Z   Using cached langchain_openai-1.2.1-py3-none-any.whl.metadata (3.1 kB)
+2026-11-28T15:24:01.2488995Z Collecting langchain-protocol==0.0.15 (from -r requirements.txt (line 50))
+2026-11-28T15:24:01.2499079Z   Using cached langchain_protocol-0.0.15-py3-none-any.whl.metadata (2.4 kB)
+2026-11-28T15:24:01.2650646Z Collecting langchain-text-splitters==1.1.2 (from -r requirements.txt (line 51))
+2026-11-28T15:24:01.2660944Z   Using cached langchain_text_splitters-1.1.2-py3-none-any.whl.metadata (3.3 kB)
+2026-11-28T15:24:01.2927522Z Collecting langgraph==1.1.10 (from -r requirements.txt (line 52))
+2026-11-28T15:24:01.2937902Z   Using cached langgraph-1.1.10-py3-none-any.whl.metadata (8.0 kB)
+2026-11-28T15:24:01.4438033Z Collecting langgraph-checkpoint==4.0.3 (from -r requirements.txt (line 53))
+2026-11-28T15:24:01.4449581Z   Using cached langgraph_checkpoint-4.0.3-py3-none-any.whl.metadata (5.2 kB)
+2026-11-28T15:24:01.4631765Z Collecting langgraph-prebuilt==1.0.13 (from -r requirements.txt (line 54))
+2026-11-28T15:24:01.4641897Z   Using cached langgraph_prebuilt-1.0.13-py3-none-any.whl.metadata (5.2 kB)
+2026-11-28T15:24:01.4844090Z Collecting langgraph-sdk==0.3.14 (from -r requirements.txt (line 55))
+2026-11-28T15:24:01.4855247Z   Using cached langgraph_sdk-0.3.14-py3-none-any.whl.metadata (1.7 kB)
+2026-11-28T15:24:01.5303080Z Collecting langsmith==0.8.3 (from -r requirements.txt (line 56))
+2026-11-28T15:24:01.5648221Z   Using cached langsmith-0.8.3-py3-none-any.whl.metadata (15 kB)
+2026-11-28T15:24:01.5834448Z Collecting markdown-it-py==4.2.0 (from -r requirements.txt (line 57))
+2026-11-28T15:24:01.5845618Z   Using cached markdown_it_py-4.2.0-py3-none-any.whl.metadata (7.4 kB)
+2026-11-28T15:24:01.6258998Z Collecting MarkupSafe==3.0.3 (from -r requirements.txt (line 58))
+2026-11-28T15:24:01.6270896Z   Using cached markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+2026-11-28T15:24:01.6983161Z Collecting marshmallow==3.26.2 (from -r requirements.txt (line 59))
+2026-11-28T15:24:01.6994356Z   Using cached marshmallow-3.26.2-py3-none-any.whl.metadata (7.3 kB)
+2026-11-28T15:24:01.7135640Z Collecting mdurl==0.1.2 (from -r requirements.txt (line 60))
+2026-11-28T15:24:01.7145787Z   Using cached mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+2026-11-28T15:24:01.7566548Z Collecting mmh3==5.2.1 (from -r requirements.txt (line 61))
+2026-11-28T15:24:01.7578711Z   Using cached mmh3-5.2.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (14 kB)
+2026-11-28T15:24:01.7977844Z Collecting mpmath==1.3.0 (from -r requirements.txt (line 62))
+2026-11-28T15:24:01.7988066Z   Using cached mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+2026-11-28T15:24:01.9679613Z Collecting multidict==6.7.1 (from -r requirements.txt (line 63))
+2026-11-28T15:24:01.9692705Z   Using cached multidict-6.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-11-28T15:24:01.9832292Z Collecting mypy_extensions==1.1.0 (from -r requirements.txt (line 64))
+2026-11-28T15:24:01.9842733Z   Using cached mypy_extensions-1.1.0-py3-none-any.whl.metadata (1.1 kB)
+2026-11-28T15:24:02.0043638Z Collecting networkx==3.6.1 (from -r requirements.txt (line 65))
+2026-11-28T15:24:02.0054429Z   Using cached networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+2026-11-28T15:24:02.2781406Z Collecting numpy==2.4.4 (from -r requirements.txt (line 66))
+2026-11-28T15:24:02.2794199Z   Using cached numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+2026-11-28T15:24:02.2943124Z Collecting oauthlib==3.3.1 (from -r requirements.txt (line 67))
+2026-11-28T15:24:02.2953284Z   Using cached oauthlib-3.3.1-py3-none-any.whl.metadata (7.9 kB)
+2026-11-28T15:24:02.3994131Z Collecting ollama==0.6.2 (from -r requirements.txt (line 68))
+2026-11-28T15:24:02.4005085Z   Using cached ollama-0.6.2-py3-none-any.whl.metadata (5.8 kB)
+2026-11-28T15:24:02.4475801Z Collecting onnxruntime==1.25.1 (from -r requirements.txt (line 69))
+2026-11-28T15:24:02.4486721Z   Using cached onnxruntime-1.25.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.3 kB)
+2026-11-28T15:24:02.5418511Z Collecting openai==2.36.0 (from -r requirements.txt (line 70))
+2026-11-28T15:24:02.5429850Z   Using cached openai-2.36.0-py3-none-any.whl.metadata (31 kB)
+2026-11-28T15:24:02.5620372Z Collecting opentelemetry-api==1.41.1 (from -r requirements.txt (line 71))
+2026-11-28T15:24:02.5630797Z   Using cached opentelemetry_api-1.41.1-py3-none-any.whl.metadata (1.5 kB)
+2026-11-28T15:24:02.5833067Z Collecting opentelemetry-exporter-otlp-proto-common==1.41.1 (from -r requirements.txt (line 72))
+2026-11-28T15:24:02.5843227Z   Using cached opentelemetry_exporter_otlp_proto_common-1.41.1-py3-none-any.whl.metadata (1.9 kB)
+2026-11-28T15:24:03.3630618Z Collecting opentelemetry-exporter-otlp-proto-grpc==1.41.1 (from -r requirements.txt (line 73))
+2026-11-28T15:24:03.3642138Z   Using cached opentelemetry_exporter_otlp_proto_grpc-1.41.1-py3-none-any.whl.metadata (2.6 kB)
+2026-11-28T15:24:03.3822194Z Collecting opentelemetry-proto==1.41.1 (from -r requirements.txt (line 74))
+2026-11-28T15:24:03.3832534Z   Using cached opentelemetry_proto-1.41.1-py3-none-any.whl.metadata (2.4 kB)
+2026-11-28T15:24:03.4005554Z Collecting opentelemetry-sdk==1.41.1 (from -r requirements.txt (line 75))
+2026-11-28T15:24:03.4015967Z   Using cached opentelemetry_sdk-1.41.1-py3-none-any.whl.metadata (1.7 kB)
+2026-11-28T15:24:03.4179626Z Collecting opentelemetry-semantic-conventions==0.62b1 (from -r requirements.txt (line 76))
+2026-11-28T15:24:03.4190388Z   Using cached opentelemetry_semantic_conventions-0.62b1-py3-none-any.whl.metadata (2.5 kB)
+2026-11-28T15:24:03.6317368Z Collecting orjson==3.11.9 (from -r requirements.txt (line 77))
+2026-11-28T15:24:03.6329949Z   Using cached orjson-3.11.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (41 kB)
+2026-11-28T15:24:03.8369515Z Collecting ormsgpack==1.12.2 (from -r requirements.txt (line 78))
+2026-11-28T15:24:03.8382151Z   Using cached ormsgpack-1.12.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.2 kB)
+2026-11-28T15:24:04.0116882Z Collecting overrides==7.7.0 (from -r requirements.txt (line 79))
+2026-11-28T15:24:04.0128714Z   Using cached overrides-7.7.0-py3-none-any.whl.metadata (5.8 kB)
+2026-11-28T15:24:04.3002993Z Collecting packaging==26.2 (from -r requirements.txt (line 80))
+2026-11-28T15:24:04.3014935Z   Using cached packaging-26.2-py3-none-any.whl.metadata (3.5 kB)
+2026-11-28T15:24:04.5471726Z Collecting pluggy==1.6.0 (from -r requirements.txt (line 81))
+2026-11-28T15:24:04.5484241Z   Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+2026-11-28T15:24:05.3911122Z Collecting propcache==0.4.1 (from -r requirements.txt (line 82))
+2026-11-28T15:24:05.3924144Z   Using cached propcache-0.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+2026-11-28T15:24:06.5458124Z Collecting protobuf==6.33.6 (from -r requirements.txt (line 83))
+2026-11-28T15:24:06.5472571Z   Using cached protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl.metadata (593 bytes)
+2026-11-28T15:24:07.3096712Z Collecting psycopg2-binary==2.9.12 (from -r requirements.txt (line 84))
+2026-11-28T15:24:07.3110168Z   Using cached psycopg2_binary-2.9.12-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+2026-11-28T15:24:07.3979306Z Collecting pybase64==1.4.3 (from -r requirements.txt (line 85))
+2026-11-28T15:24:07.3992551Z   Using cached pybase64-1.4.3-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (8.7 kB)
+2026-11-28T15:24:07.4768896Z Collecting pydantic==2.13.4 (from -r requirements.txt (line 86))
+2026-11-28T15:24:07.4782086Z   Using cached pydantic-2.13.4-py3-none-any.whl.metadata (109 kB)
+2026-11-28T15:24:07.6025048Z Collecting pydantic-settings==2.14.0 (from -r requirements.txt (line 87))
+2026-11-28T15:24:07.6037606Z   Using cached pydantic_settings-2.14.0-py3-none-any.whl.metadata (3.4 kB)
+2026-11-28T15:24:08.1464193Z Collecting pydantic_core==2.46.4 (from -r requirements.txt (line 88))
+2026-11-28T15:24:08.1477663Z   Using cached pydantic_core-2.46.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.6 kB)
+2026-11-28T15:24:08.5479054Z Collecting Pygments==2.20.0 (from -r requirements.txt (line 89))
+2026-11-28T15:24:08.5491270Z   Using cached pygments-2.20.0-py3-none-any.whl.metadata (2.5 kB)
+2026-11-28T15:24:08.5745684Z Collecting pypdf==6.12.2 (from -r requirements.txt (line 90))
+2026-11-28T15:24:08.5757203Z   Using cached pypdf-6.12.2-py3-none-any.whl.metadata (7.2 kB)
+2026-11-28T15:24:08.6023352Z Collecting PyPika==0.51.1 (from -r requirements.txt (line 91))
+2026-11-28T15:24:08.6034903Z   Using cached pypika-0.51.1-py2.py3-none-any.whl.metadata (51 kB)
+2026-11-28T15:24:08.6213883Z Collecting pyproject_hooks==1.2.0 (from -r requirements.txt (line 92))
+2026-11-28T15:24:08.6224703Z   Using cached pyproject_hooks-1.2.0-py3-none-any.whl.metadata (1.3 kB)
+2026-11-28T15:24:08.6456224Z Collecting pytest==9.0.3 (from -r requirements.txt (line 93))
+2026-11-28T15:24:08.6468995Z   Using cached pytest-9.0.3-py3-none-any.whl.metadata (7.6 kB)
+2026-11-28T15:24:08.6668543Z Collecting python-dateutil==2.9.0.post0 (from -r requirements.txt (line 94))
+2026-11-28T15:24:08.6679768Z   Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+2026-11-28T15:24:08.6856192Z Collecting python-dotenv==1.2.2 (from -r requirements.txt (line 95))
+2026-11-28T15:24:08.6866955Z   Using cached python_dotenv-1.2.2-py3-none-any.whl.metadata (27 kB)
+2026-11-28T15:24:08.7068433Z Collecting python-multipart==0.0.29 (from -r requirements.txt (line 96))
+2026-11-28T15:24:08.7079966Z   Using cached python_multipart-0.0.29-py3-none-any.whl.metadata (2.1 kB)
+2026-11-28T15:24:09.0226528Z Collecting PyYAML==6.0.3 (from -r requirements.txt (line 97))
+2026-11-28T15:24:09.0241668Z   Using cached pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+2026-11-28T15:24:09.0437313Z Collecting referencing==0.37.0 (from -r requirements.txt (line 98))
+2026-11-28T15:24:09.0450204Z   Using cached referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+2026-11-28T15:24:09.3318670Z Collecting regex==2026.4.4 (from -r requirements.txt (line 99))
+2026-11-28T15:24:09.3333286Z   Using cached regex-2026.4.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+2026-11-28T15:24:09.3796148Z Collecting requests==2.33.1 (from -r requirements.txt (line 100))
+2026-11-28T15:24:09.3809101Z   Using cached requests-2.33.1-py3-none-any.whl.metadata (4.8 kB)
+2026-11-28T15:24:09.3959722Z Collecting requests-oauthlib==2.0.0 (from -r requirements.txt (line 101))
+2026-11-28T15:24:09.3971564Z   Using cached requests_oauthlib-2.0.0-py2.py3-none-any.whl.metadata (11 kB)
+2026-11-28T15:24:09.4121784Z Collecting requests-toolbelt==1.0.0 (from -r requirements.txt (line 102))
+2026-11-28T15:24:09.4134725Z   Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl.metadata (14 kB)
+2026-11-28T15:24:09.4391497Z Collecting rich==15.0.0 (from -r requirements.txt (line 103))
+2026-11-28T15:24:09.4404110Z   Using cached rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+2026-11-28T15:24:09.7169708Z Collecting rpds-py==0.30.0 (from -r requirements.txt (line 104))
+2026-11-28T15:24:09.7184188Z   Using cached rpds_py-0.30.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-11-28T15:24:09.7997403Z Collecting safetensors==0.7.0 (from -r requirements.txt (line 105))
+2026-11-28T15:24:09.8011871Z   Using cached safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+2026-11-28T15:24:09.8703289Z Collecting scikit-learn==1.8.0 (from -r requirements.txt (line 106))
+2026-11-28T15:24:09.8717428Z   Using cached scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+2026-11-28T15:24:09.9624713Z Collecting scipy==1.17.1 (from -r requirements.txt (line 107))
+2026-11-28T15:24:09.9638785Z   Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+2026-11-28T15:24:09.9895760Z Collecting sentence-transformers==5.5.1 (from -r requirements.txt (line 108))
+2026-11-28T15:24:09.9907583Z   Using cached sentence_transformers-5.5.1-py3-none-any.whl.metadata (18 kB)
+2026-11-28T15:24:10.0073072Z Collecting shellingham==1.5.4 (from -r requirements.txt (line 109))
+2026-11-28T15:24:10.0084852Z   Using cached shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+2026-11-28T15:24:10.0673762Z Collecting six==1.17.0 (from -r requirements.txt (line 110))
+2026-11-28T15:24:10.0687574Z   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+2026-11-28T15:24:10.0828170Z Collecting sniffio==1.3.1 (from -r requirements.txt (line 111))
+2026-11-28T15:24:10.0840509Z   Using cached sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+2026-11-28T15:24:10.4083919Z Collecting SQLAlchemy==2.0.49 (from -r requirements.txt (line 112))
+2026-11-28T15:24:10.4098819Z   Using cached sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (9.5 kB)
+2026-11-28T15:24:10.4352031Z Collecting starlette==1.0.0 (from -r requirements.txt (line 113))
+2026-11-28T15:24:10.4364884Z   Using cached starlette-1.0.0-py3-none-any.whl.metadata (6.3 kB)
+2026-11-28T15:24:10.4545727Z Collecting sympy==1.14.0 (from -r requirements.txt (line 114))
+2026-11-28T15:24:10.4557793Z   Using cached sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+2026-11-28T15:24:10.4731380Z Collecting tenacity==9.1.4 (from -r requirements.txt (line 115))
+2026-11-28T15:24:10.4744423Z   Using cached tenacity-9.1.4-py3-none-any.whl.metadata (1.2 kB)
+2026-11-28T15:24:10.4919919Z Collecting threadpoolctl==3.6.0 (from -r requirements.txt (line 116))
+2026-11-28T15:24:10.4933199Z   Using cached threadpoolctl-3.6.0-py3-none-any.whl.metadata (13 kB)
+2026-11-28T15:24:10.5290541Z Collecting tiktoken==0.12.0 (from -r requirements.txt (line 117))
+2026-11-28T15:24:10.5303522Z   Using cached tiktoken-0.12.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (6.7 kB)
+2026-11-28T15:24:10.7015675Z Collecting tokenizers==0.22.2 (from -r requirements.txt (line 118))
+2026-11-28T15:24:10.7028766Z   Using cached tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.3 kB)
+2026-11-28T15:24:10.7471414Z Collecting torch==2.12.0 (from -r requirements.txt (line 119))
+2026-11-28T15:24:10.7484663Z   Using cached torch-2.12.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (31 kB)
+2026-11-28T15:24:10.7742456Z Collecting tqdm==4.67.3 (from -r requirements.txt (line 120))
+2026-11-28T15:24:10.7754372Z   Using cached tqdm-4.67.3-py3-none-any.whl.metadata (57 kB)
+2026-11-28T15:24:10.8144820Z Collecting transformers==5.9.0 (from -r requirements.txt (line 121))
+2026-11-28T15:24:10.8158927Z   Using cached transformers-5.9.0-py3-none-any.whl.metadata (33 kB)
+2026-11-28T15:24:10.9390150Z Collecting typer==0.25.1 (from -r requirements.txt (line 122))
+2026-11-28T15:24:10.9403323Z   Using cached typer-0.25.1-py3-none-any.whl.metadata (15 kB)
+2026-11-28T15:24:10.9559153Z Collecting typing-inspect==0.9.0 (from -r requirements.txt (line 123))
+2026-11-28T15:24:10.9570378Z   Using cached typing_inspect-0.9.0-py3-none-any.whl.metadata (1.5 kB)
+2026-11-28T15:24:10.9719699Z Collecting typing-inspection==0.4.2 (from -r requirements.txt (line 124))
+2026-11-28T15:24:10.9731752Z   Using cached typing_inspection-0.4.2-py3-none-any.whl.metadata (2.6 kB)
+2026-11-28T15:24:10.9904982Z Collecting typing_extensions==4.15.0 (from -r requirements.txt (line 125))
+2026-11-28T15:24:10.9916579Z   Using cached typing_extensions-4.15.0-py3-none-any.whl.metadata (3.3 kB)
+2026-11-28T15:24:11.0129855Z Collecting urllib3==2.7.0 (from -r requirements.txt (line 126))
+2026-11-28T15:24:11.0142597Z   Using cached urllib3-2.7.0-py3-none-any.whl.metadata (6.9 kB)
+2026-11-28T15:24:11.2628141Z Collecting uuid_utils==0.14.1 (from -r requirements.txt (line 127))
+2026-11-28T15:24:11.2641772Z   Using cached uuid_utils-0.14.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.8 kB)
+2026-11-28T15:24:11.2944780Z Collecting uvicorn==0.46.0 (from -r requirements.txt (line 128))
+2026-11-28T15:24:11.2958526Z   Using cached uvicorn-0.46.0-py3-none-any.whl.metadata (6.7 kB)
+2026-11-28T15:24:11.3568789Z Collecting watchfiles==1.1.1 (from -r requirements.txt (line 129))
+2026-11-28T15:24:11.3582289Z   Using cached watchfiles-1.1.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.9 kB)
+2026-11-28T15:24:11.3787679Z Collecting websocket-client==1.9.0 (from -r requirements.txt (line 130))
+2026-11-28T15:24:11.3800321Z   Using cached websocket_client-1.9.0-py3-none-any.whl.metadata (8.3 kB)
+2026-11-28T15:24:11.4745563Z Collecting websockets==16.0 (from -r requirements.txt (line 131))
+2026-11-28T15:24:11.4759358Z   Using cached websockets-16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (6.8 kB)
+2026-11-28T15:24:11.7153334Z Collecting xxhash==3.7.0 (from -r requirements.txt (line 132))
+2026-11-28T15:24:11.7166793Z   Using cached xxhash-3.7.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+2026-11-28T15:24:11.8889646Z Collecting yarl==1.23.0 (from -r requirements.txt (line 133))
+2026-11-28T15:24:11.8903096Z   Using cached yarl-1.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+2026-11-28T15:24:11.9470188Z Collecting zipp==3.23.1 (from -r requirements.txt (line 134))
+2026-11-28T15:24:11.9483525Z   Using cached zipp-3.23.1-py3-none-any.whl.metadata (3.6 kB)
+2026-11-28T15:24:12.1444092Z Collecting zstandard==0.25.0 (from -r requirements.txt (line 135))
+2026-11-28T15:24:12.1457385Z   Using cached zstandard-0.25.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.3 kB)
+2026-11-28T15:24:12.3359991Z Requirement already satisfied: setuptools<82 in /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages (from torch==2.12.0->-r requirements.txt (line 119)) (79.0.1)
+2026-11-28T15:24:12.3590109Z Collecting cuda-toolkit==13.0.2 (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.3600755Z   Using cached cuda_toolkit-13.0.2-py2.py3-none-any.whl.metadata (9.4 kB)
+2026-11-28T15:24:12.3891855Z Collecting nvidia-cublas<=13.1.1.3,>=13.1.0.3 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.3903582Z   Using cached nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-11-28T15:24:12.4276354Z Collecting cuda-bindings<14,>=13.0.3 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.4288714Z   Using cached cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+2026-11-28T15:24:12.4624915Z Collecting nvidia-cudnn-cu13==9.20.0.48 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.4636441Z   Using cached nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+2026-11-28T15:24:12.4863170Z Collecting nvidia-cusparselt-cu13==0.8.1 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.4875572Z   Using cached nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+2026-11-28T15:24:12.5065047Z Collecting nvidia-nccl-cu13==2.29.7 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.5076814Z   Using cached nvidia_nccl_cu13-2.29.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+2026-11-28T15:24:12.8725169Z Collecting nvidia-nvshmem-cu13==3.4.5 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.8736804Z   Using cached nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.1 kB)
+2026-11-28T15:24:12.8994427Z Collecting triton==3.7.0 (from torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.9006392Z   Using cached triton-3.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:12.9413233Z Collecting nvidia-cuda-runtime==13.0.96.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.9425207Z   Using cached nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:12.9628978Z Collecting nvidia-cufft==12.0.0.61.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.9641145Z   Using cached nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-11-28T15:24:12.9842992Z Collecting nvidia-cufile==1.15.1.6.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:12.9854516Z   Using cached nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:13.0091268Z Collecting nvidia-cuda-cupti==13.0.85.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.0102223Z   Using cached nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:13.0309154Z Collecting nvidia-curand==10.4.0.35.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.0319957Z   Using cached nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:13.0511857Z Collecting nvidia-cusolver==12.0.4.66.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.0523745Z   Using cached nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+2026-11-28T15:24:13.4093778Z Collecting nvidia-cusparse==12.6.3.3.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.4104968Z   Using cached nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+2026-11-28T15:24:13.4308546Z Collecting nvidia-nvjitlink==13.0.88.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.4319070Z   Using cached nvidia_nvjitlink-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:13.4530692Z Collecting nvidia-cuda-nvrtc==13.0.88.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.4541488Z   Using cached nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+2026-11-28T15:24:13.4768251Z Collecting nvidia-nvtx==13.0.85.* (from cuda-toolkit[cudart,cufft,cufile,cupti,curand,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.0.2; platform_system == "Linux"->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.4778905Z   Using cached nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.8 kB)
+2026-11-28T15:24:13.5090770Z Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch==2.12.0->-r requirements.txt (line 119))
+2026-11-28T15:24:13.5102423Z   Using cached cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+2026-11-28T15:24:13.5659865Z Collecting uvloop>=0.15.1 (from uvicorn[standard]>=0.18.3->chromadb==1.5.9->-r requirements.txt (line 12))
+2026-11-28T15:24:13.5673035Z   Using cached uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (5.1 kB)
+2026-11-28T15:24:13.5763533Z Using cached aiohappyeyeballs-2.6.1-py3-none-any.whl (15 kB)
+2026-11-28T15:24:13.5774883Z Using cached aiohttp-3.13.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.8 MB)
+2026-11-28T15:24:13.5791189Z Using cached multidict-6.7.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (246 kB)
+2026-11-28T15:24:13.5802176Z Using cached yarl-1.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (102 kB)
+2026-11-28T15:24:13.5812764Z Using cached aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+2026-11-28T15:24:13.5822765Z Using cached annotated_doc-0.0.4-py3-none-any.whl (5.3 kB)
+2026-11-28T15:24:13.5832894Z Using cached annotated_types-0.7.0-py3-none-any.whl (13 kB)
+2026-11-28T15:24:13.5843018Z Using cached anyio-4.13.0-py3-none-any.whl (114 kB)
+2026-11-28T15:24:13.5853315Z Using cached attrs-26.1.0-py3-none-any.whl (67 kB)
+2026-11-28T15:24:13.5863476Z Using cached bcrypt-5.0.0-cp39-abi3-manylinux_2_34_x86_64.whl (278 kB)
+2026-11-28T15:24:13.5874077Z Using cached build-1.5.0-py3-none-any.whl (26 kB)
+2026-11-28T15:24:13.5884183Z Using cached certifi-2026.4.22-py3-none-any.whl (135 kB)
+2026-11-28T15:24:13.5894807Z Using cached charset_normalizer-3.4.7-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (214 kB)
+2026-11-28T15:24:13.5905598Z Using cached chromadb-1.5.9-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (23.3 MB)
+2026-11-28T15:24:13.5983908Z Using cached click-8.3.3-py3-none-any.whl (110 kB)
+2026-11-28T15:24:13.5995123Z Using cached colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+2026-11-28T15:24:13.6005766Z Using cached dataclasses_json-0.6.7-py3-none-any.whl (28 kB)
+2026-11-28T15:24:13.6016020Z Using cached marshmallow-3.26.2-py3-none-any.whl (50 kB)
+2026-11-28T15:24:13.6026142Z Using cached typing_inspect-0.9.0-py3-none-any.whl (8.8 kB)
+2026-11-28T15:24:13.6036116Z Using cached distro-1.9.0-py3-none-any.whl (20 kB)
+2026-11-28T15:24:13.6045950Z Using cached durationpy-0.10-py3-none-any.whl (3.9 kB)
+2026-11-28T15:24:13.6055863Z Using cached fastapi-0.136.1-py3-none-any.whl (117 kB)
+2026-11-28T15:24:13.6065894Z Using cached filelock-3.29.0-py3-none-any.whl (39 kB)
+2026-11-28T15:24:13.6075990Z Using cached flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+2026-11-28T15:24:13.6086101Z Using cached frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+2026-11-28T15:24:13.6096544Z Using cached fsspec-2026.4.0-py3-none-any.whl (203 kB)
+2026-11-28T15:24:13.6107244Z Using cached googleapis_common_protos-1.75.0-py3-none-any.whl (300 kB)
+2026-11-28T15:24:13.6118175Z Using cached protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+2026-11-28T15:24:13.6129165Z Using cached greenlet-3.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (615 kB)
+2026-11-28T15:24:13.6141015Z Using cached grpcio-1.80.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+2026-11-28T15:24:13.6170587Z Using cached typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+2026-11-28T15:24:13.6180923Z Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+2026-11-28T15:24:13.6191269Z Using cached hf_xet-1.5.0-cp37-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.5 MB)
+2026-11-28T15:24:13.6214199Z Using cached httpcore-1.0.9-py3-none-any.whl (78 kB)
+2026-11-28T15:24:13.6224788Z Using cached httptools-0.7.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (456 kB)
+2026-11-28T15:24:13.6235866Z Using cached httpx-0.28.1-py3-none-any.whl (73 kB)
+2026-11-28T15:24:13.6246009Z Using cached httpx_sse-0.4.3-py3-none-any.whl (9.0 kB)
+2026-11-28T15:24:13.6256046Z Using cached huggingface_hub-1.14.0-py3-none-any.whl (661 kB)
+2026-11-28T15:24:13.6268070Z Using cached idna-3.13-py3-none-any.whl (68 kB)
+2026-11-28T15:24:13.6278060Z Using cached importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+2026-11-28T15:24:13.6288287Z Using cached importlib_resources-7.1.0-py3-none-any.whl (37 kB)
+2026-11-28T15:24:13.6298210Z Using cached iniconfig-2.3.0-py3-none-any.whl (7.5 kB)
+2026-11-28T15:24:13.6307936Z Using cached jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-11-28T15:24:13.6318186Z Using cached jiter-0.14.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (358 kB)
+2026-11-28T15:24:13.6329041Z Using cached joblib-1.5.3-py3-none-any.whl (309 kB)
+2026-11-28T15:24:13.6339957Z Using cached jsonpatch-1.33-py2.py3-none-any.whl (12 kB)
+2026-11-28T15:24:13.6349857Z Using cached jsonpointer-3.1.1-py3-none-any.whl (7.7 kB)
+2026-11-28T15:24:13.6359595Z Using cached jsonschema-4.26.0-py3-none-any.whl (90 kB)
+2026-11-28T15:24:13.6369686Z Using cached jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+2026-11-28T15:24:13.6379569Z Using cached kubernetes-35.0.0-py2.py3-none-any.whl (2.0 MB)
+2026-11-28T15:24:13.6395142Z Using cached langchain-1.2.17-py3-none-any.whl (113 kB)
+2026-11-28T15:24:13.6405288Z Using cached langchain_core-1.3.3-py3-none-any.whl (543 kB)
+2026-11-28T15:24:13.6416626Z Using cached langgraph-1.1.10-py3-none-any.whl (173 kB)
+2026-11-28T15:24:13.6427068Z Using cached langgraph_checkpoint-4.0.3-py3-none-any.whl (51 kB)
+2026-11-28T15:24:13.6436857Z Using cached langgraph_prebuilt-1.0.13-py3-none-any.whl (37 kB)
+2026-11-28T15:24:13.6446697Z Using cached langgraph_sdk-0.3.14-py3-none-any.whl (97 kB)
+2026-11-28T15:24:13.6456955Z Using cached langsmith-0.8.3-py3-none-any.whl (399 kB)
+2026-11-28T15:24:13.6467930Z Using cached pydantic-2.13.4-py3-none-any.whl (472 kB)
+2026-11-28T15:24:13.6479673Z Using cached pyyaml-6.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (806 kB)
+2026-11-28T15:24:13.6492991Z Using cached tenacity-9.1.4-py3-none-any.whl (28 kB)
+2026-11-28T15:24:13.6503247Z Using cached uuid_utils-0.14.1-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (345 kB)
+2026-11-28T15:24:13.6514080Z Using cached langchain_classic-1.0.7-py3-none-any.whl (1.0 MB)
+2026-11-28T15:24:13.6527255Z Using cached langchain_text_splitters-1.1.2-py3-none-any.whl (35 kB)
+2026-11-28T15:24:13.6537091Z Using cached requests-2.33.1-py3-none-any.whl (64 kB)
+2026-11-28T15:24:13.6547569Z Using cached sqlalchemy-2.0.49-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (3.3 MB)
+2026-11-28T15:24:13.6566870Z Using cached urllib3-2.7.0-py3-none-any.whl (131 kB)
+2026-11-28T15:24:13.6577115Z Using cached langchain_community-0.4.1-py3-none-any.whl (2.5 MB)
+2026-11-28T15:24:13.6595711Z Using cached pydantic_settings-2.14.0-py3-none-any.whl (60 kB)
+2026-11-28T15:24:13.6605981Z Using cached langchain_openai-1.2.1-py3-none-any.whl (98 kB)
+2026-11-28T15:24:13.6616046Z Using cached openai-2.36.0-py3-none-any.whl (1.3 MB)
+2026-11-28T15:24:13.6630018Z Using cached tiktoken-0.12.0-cp311-cp311-manylinux_2_28_x86_64.whl (1.2 MB)
+2026-11-28T15:24:13.6642941Z Using cached langchain_protocol-0.0.15-py3-none-any.whl (7.0 kB)
+2026-11-28T15:24:13.6652632Z Using cached markdown_it_py-4.2.0-py3-none-any.whl (91 kB)
+2026-11-28T15:24:13.6662694Z Using cached mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+2026-11-28T15:24:13.6673550Z Using cached markupsafe-3.0.3-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-11-28T15:24:13.6683452Z Using cached mmh3-5.2.1-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (103 kB)
+2026-11-28T15:24:13.6693448Z Using cached mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-11-28T15:24:13.6705032Z Using cached mypy_extensions-1.1.0-py3-none-any.whl (5.0 kB)
+2026-11-28T15:24:13.6716111Z Using cached networkx-3.6.1-py3-none-any.whl (2.1 MB)
+2026-11-28T15:24:13.6732680Z Using cached numpy-2.4.4-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+2026-11-28T15:24:13.6792454Z Using cached oauthlib-3.3.1-py3-none-any.whl (160 kB)
+2026-11-28T15:24:13.6803294Z Using cached ollama-0.6.2-py3-none-any.whl (15 kB)
+2026-11-28T15:24:13.6813703Z Using cached onnxruntime-1.25.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (18.0 MB)
+2026-11-28T15:24:13.6871261Z Using cached opentelemetry_api-1.41.1-py3-none-any.whl (69 kB)
+2026-11-28T15:24:13.6882096Z Using cached opentelemetry_exporter_otlp_proto_common-1.41.1-py3-none-any.whl (18 kB)
+2026-11-28T15:24:13.6892310Z Using cached opentelemetry_exporter_otlp_proto_grpc-1.41.1-py3-none-any.whl (20 kB)
+2026-11-28T15:24:13.6902554Z Using cached opentelemetry_sdk-1.41.1-py3-none-any.whl (180 kB)
+2026-11-28T15:24:13.6913212Z Using cached opentelemetry_proto-1.41.1-py3-none-any.whl (72 kB)
+2026-11-28T15:24:13.6923520Z Using cached opentelemetry_semantic_conventions-0.62b1-py3-none-any.whl (231 kB)
+2026-11-28T15:24:13.6939426Z Using cached orjson-3.11.9-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (133 kB)
+2026-11-28T15:24:13.6950059Z Using cached ormsgpack-1.12.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (212 kB)
+2026-11-28T15:24:13.6960737Z Using cached overrides-7.7.0-py3-none-any.whl (17 kB)
+2026-11-28T15:24:13.6970767Z Using cached packaging-26.2-py3-none-any.whl (100 kB)
+2026-11-28T15:24:13.6980948Z Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+2026-11-28T15:24:13.6991303Z Using cached propcache-0.4.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (210 kB)
+2026-11-28T15:24:13.7001871Z Using cached psycopg2_binary-2.9.12-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+2026-11-28T15:24:13.7023683Z Using cached pybase64-1.4.3-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (71 kB)
+2026-11-28T15:24:13.7033458Z Using cached pydantic_core-2.46.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.1 MB)
+2026-11-28T15:24:13.7049491Z Using cached pygments-2.20.0-py3-none-any.whl (1.2 MB)
+2026-11-28T15:24:13.7062740Z Using cached pypdf-6.12.2-py3-none-any.whl (343 kB)
+2026-11-28T15:24:13.7073593Z Using cached pypika-0.51.1-py2.py3-none-any.whl (60 kB)
+2026-11-28T15:24:13.7083749Z Using cached pyproject_hooks-1.2.0-py3-none-any.whl (10 kB)
+2026-11-28T15:24:13.7093574Z Using cached pytest-9.0.3-py3-none-any.whl (375 kB)
+2026-11-28T15:24:13.7104700Z Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+2026-11-28T15:24:13.7115110Z Using cached python_dotenv-1.2.2-py3-none-any.whl (22 kB)
+2026-11-28T15:24:13.7125082Z Using cached python_multipart-0.0.29-py3-none-any.whl (29 kB)
+2026-11-28T15:24:13.7135018Z Using cached referencing-0.37.0-py3-none-any.whl (26 kB)
+2026-11-28T15:24:13.7145002Z Using cached regex-2026.4.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (799 kB)
+2026-11-28T15:24:13.7157215Z Using cached requests_oauthlib-2.0.0-py2.py3-none-any.whl (24 kB)
+2026-11-28T15:24:13.7166759Z Using cached requests_toolbelt-1.0.0-py2.py3-none-any.whl (54 kB)
+2026-11-28T15:24:13.7176535Z Using cached rich-15.0.0-py3-none-any.whl (310 kB)
+2026-11-28T15:24:13.7187600Z Using cached rpds_py-0.30.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (390 kB)
+2026-11-28T15:24:13.7198733Z Using cached safetensors-0.7.0-cp38-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (507 kB)
+2026-11-28T15:24:13.7209880Z Using cached scikit_learn-1.8.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.1 MB)
+2026-11-28T15:24:13.7246137Z Using cached scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+2026-11-28T15:24:13.7350517Z Using cached sentence_transformers-5.5.1-py3-none-any.whl (588 kB)
+2026-11-28T15:24:13.7363205Z Using cached transformers-5.9.0-py3-none-any.whl (10.8 MB)
+2026-11-28T15:24:13.7402756Z Using cached tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
+2026-11-28T15:24:13.7422985Z Using cached shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+2026-11-28T15:24:13.7433336Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+2026-11-28T15:24:13.7443702Z Using cached sniffio-1.3.1-py3-none-any.whl (10 kB)
+2026-11-28T15:24:13.7453812Z Using cached starlette-1.0.0-py3-none-any.whl (72 kB)
+2026-11-28T15:24:13.7464076Z Using cached sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-11-28T15:24:13.7490817Z Using cached threadpoolctl-3.6.0-py3-none-any.whl (18 kB)
+2026-11-28T15:24:13.7500978Z Using cached torch-2.12.0-cp311-cp311-manylinux_2_28_x86_64.whl (532.2 MB)
+2026-11-28T15:24:13.8989650Z Using cached tqdm-4.67.3-py3-none-any.whl (78 kB)
+2026-11-28T15:24:13.8990214Z Using cached typer-0.25.1-py3-none-any.whl (58 kB)
+2026-11-28T15:24:13.8997246Z Using cached typing_inspection-0.4.2-py3-none-any.whl (14 kB)
+2026-11-28T15:24:13.9008002Z Using cached uvicorn-0.46.0-py3-none-any.whl (70 kB)
+2026-11-28T15:24:13.9018655Z Using cached watchfiles-1.1.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (456 kB)
+2026-11-28T15:24:13.9030239Z Using cached websocket_client-1.9.0-py3-none-any.whl (82 kB)
+2026-11-28T15:24:13.9040799Z Using cached websockets-16.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (184 kB)
+2026-11-28T15:24:13.9051304Z Using cached xxhash-3.7.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (193 kB)
+2026-11-28T15:24:13.9061783Z Using cached zipp-3.23.1-py3-none-any.whl (10 kB)
+2026-11-28T15:24:13.9072306Z Using cached zstandard-0.25.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.6 MB)
+2026-11-28T15:24:13.9098302Z Using cached cuda_toolkit-13.0.2-py2.py3-none-any.whl (2.4 kB)
+2026-11-28T15:24:13.9110521Z Using cached nvidia_cudnn_cu13-9.20.0.48-py3-none-manylinux_2_27_x86_64.whl (366.2 MB)
+2026-11-28T15:24:14.0156748Z Using cached nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+2026-11-28T15:24:14.0629855Z Using cached nvidia_nccl_cu13-2.29.7-py3-none-manylinux_2_18_x86_64.whl (206.0 MB)
+2026-11-28T15:24:14.1213961Z Using cached nvidia_nvshmem_cu13-3.4.5-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (60.4 MB)
+2026-11-28T15:24:14.1399822Z Using cached triton-3.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (201.4 MB)
+2026-11-28T15:24:14.4961514Z Using cached cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+2026-11-28T15:24:14.5257327Z Using cached nvidia_cublas-13.1.1.3-py3-none-manylinux_2_27_x86_64.whl (423.1 MB)
+2026-11-28T15:24:16.1444038Z Using cached nvidia_cuda_cupti-13.0.85-py3-none-manylinux_2_25_x86_64.whl (10.7 MB)
+2026-11-28T15:24:16.1935105Z Using cached nvidia_cuda_nvrtc-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (90.2 MB)
+2026-11-28T15:24:16.6287251Z Using cached nvidia_cuda_runtime-13.0.96-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+2026-11-28T15:24:16.6434373Z Using cached nvidia_cufft-12.0.0.61-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (214.1 MB)
+2026-11-28T15:24:17.7685357Z Using cached nvidia_cufile-1.15.1.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+2026-11-28T15:24:17.7698772Z Using cached nvidia_curand-10.4.0.35-py3-none-manylinux_2_27_x86_64.whl (59.5 MB)
+2026-11-28T15:24:18.0954333Z Using cached nvidia_cusolver-12.0.4.66-py3-none-manylinux_2_27_x86_64.whl (200.9 MB)
+2026-11-28T15:24:19.2285173Z Using cached nvidia_cusparse-12.6.3.3-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (145.9 MB)
+2026-11-28T15:24:20.0657959Z Using cached nvidia_nvjitlink-13.0.88-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (40.7 MB)
+2026-11-28T15:24:20.2977860Z Using cached nvidia_nvtx-13.0.85-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (148 kB)
+2026-11-28T15:24:20.2987847Z Using cached cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+2026-11-28T15:24:20.2998238Z Using cached uvloop-0.23.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (4.0 MB)
+2026-11-28T15:24:23.0342470Z Installing collected packages: PyPika, nvidia-cusparselt-cu13, mpmath, flatbuffers, durationpy, cuda-toolkit, zstandard, zipp, xxhash, websockets, websocket-client, uvloop, uuid_utils, urllib3, typing_extensions, triton, tqdm, threadpoolctl, tenacity, sympy, sniffio, six, shellingham, safetensors, rpds-py, regex, PyYAML, python-multipart, python-dotenv, pyproject_hooks, pypdf, Pygments, pybase64, psycopg2-binary, protobuf, propcache, pluggy, packaging, overrides, ormsgpack, orjson, oauthlib, nvidia-nvtx, nvidia-nvshmem-cu13, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-curand, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, numpy, networkx, mypy_extensions, multidict, mmh3, mdurl, MarkupSafe, jsonpointer, joblib, jiter, iniconfig, importlib_resources, idna, httpx-sse, httptools, hf-xet, h11, greenlet, fsspec, frozenlist, filelock, distro, cuda-pathfinder, colorama, click, charset-normalizer, certifi, bcrypt, attrs, annotated-types, annotated-doc, aiohappyeyeballs, yarl, uvicorn, typing-inspection, typing-inspect, SQLAlchemy, scipy, requests, referencing, python-dateutil, pytest, pydantic_core, opentelemetry-proto, onnxruntime, nvidia-cusparse, nvidia-cufft, nvidia-cublas, marshmallow, markdown-it-py, langchain-protocol, jsonpatch, Jinja2, importlib_metadata, httpcore, grpcio, googleapis-common-protos, cuda-bindings, build, anyio, aiosignal, watchfiles, tiktoken, starlette, scikit-learn, rich, requests-toolbelt, requests-oauthlib, pydantic, opentelemetry-exporter-otlp-proto-common, opentelemetry-api, nvidia-cusolver, nvidia-cudnn-cu13, jsonschema-specifications, httpx, dataclasses-json, aiohttp, typer, pydantic-settings, opentelemetry-semantic-conventions, openai, ollama, langsmith, langgraph-sdk, kubernetes, jsonschema, fastapi, torch, opentelemetry-sdk, langchain-core, huggingface_hub, tokenizers, opentelemetry-exporter-otlp-proto-grpc, langgraph-checkpoint, langchain-text-splitters, langchain-openai, transformers, langgraph-prebuilt, langchain-classic, chromadb, sentence-transformers, langgraph, langchain-community, langchain
+2026-11-28T15:25:23.6514748Z 
+2026-11-28T15:25:23.6563674Z Successfully installed Jinja2-3.1.6 MarkupSafe-3.0.3 PyPika-0.51.1 PyYAML-6.0.3 Pygments-2.20.0 SQLAlchemy-2.0.49 aiohappyeyeballs-2.6.1 aiohttp-3.13.5 aiosignal-1.4.0 annotated-doc-0.0.4 annotated-types-0.7.0 anyio-4.13.0 attrs-26.1.0 bcrypt-5.0.0 build-1.5.0 certifi-2026.4.22 charset-normalizer-3.4.7 chromadb-1.5.9 click-8.3.3 colorama-0.4.6 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.0.2 dataclasses-json-0.6.7 distro-1.9.0 durationpy-0.10 fastapi-0.136.1 filelock-3.29.0 flatbuffers-25.12.19 frozenlist-1.8.0 fsspec-2026.4.0 googleapis-common-protos-1.75.0 greenlet-3.5.0 grpcio-1.80.0 h11-0.16.0 hf-xet-1.5.0 httpcore-1.0.9 httptools-0.7.1 httpx-0.28.1 httpx-sse-0.4.3 huggingface_hub-1.14.0 idna-3.13 importlib_metadata-8.7.1 importlib_resources-7.1.0 iniconfig-2.3.0 jiter-0.14.0 joblib-1.5.3 jsonpatch-1.33 jsonpointer-3.1.1 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 kubernetes-35.0.0 langchain-1.2.17 langchain-classic-1.0.7 langchain-community-0.4.1 langchain-core-1.3.3 langchain-openai-1.2.1 langchain-protocol-0.0.15 langchain-text-splitters-1.1.2 langgraph-1.1.10 langgraph-checkpoint-4.0.3 langgraph-prebuilt-1.0.13 langgraph-sdk-0.3.14 langsmith-0.8.3 markdown-it-py-4.2.0 marshmallow-3.26.2 mdurl-0.1.2 mmh3-5.2.1 mpmath-1.3.0 multidict-6.7.1 mypy_extensions-1.1.0 networkx-3.6.1 numpy-2.4.4 nvidia-cublas-13.1.1.3 nvidia-cuda-cupti-13.0.85 nvidia-cuda-nvrtc-13.0.88 nvidia-cuda-runtime-13.0.96 nvidia-cudnn-cu13-9.20.0.48 nvidia-cufft-12.0.0.61 nvidia-cufile-1.15.1.6 nvidia-curand-10.4.0.35 nvidia-cusolver-12.0.4.66 nvidia-cusparse-12.6.3.3 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.29.7 nvidia-nvjitlink-13.0.88 nvidia-nvshmem-cu13-3.4.5 nvidia-nvtx-13.0.85 oauthlib-3.3.1 ollama-0.6.2 onnxruntime-1.25.1 openai-2.36.0 opentelemetry-api-1.41.1 opentelemetry-exporter-otlp-proto-common-1.41.1 opentelemetry-exporter-otlp-proto-grpc-1.41.1 opentelemetry-proto-1.41.1 opentelemetry-sdk-1.41.1 opentelemetry-semantic-conventions-0.62b1 orjson-3.11.9 ormsgpack-1.12.2 overrides-7.7.0 packaging-26.2 pluggy-1.6.0 propcache-0.4.1 protobuf-6.33.6 psycopg2-binary-2.9.12 pybase64-1.4.3 pydantic-2.13.4 pydantic-settings-2.14.0 pydantic_core-2.46.4 pypdf-6.12.2 pyproject_hooks-1.2.0 pytest-9.0.3 python-dateutil-2.9.0.post0 python-dotenv-1.2.2 python-multipart-0.0.29 referencing-0.37.0 regex-2026.4.4 requests-2.33.1 requests-oauthlib-2.0.0 requests-toolbelt-1.0.0 rich-15.0.0 rpds-py-0.30.0 safetensors-0.7.0 scikit-learn-1.8.0 scipy-1.17.1 sentence-transformers-5.5.1 shellingham-1.5.4 six-1.17.0 sniffio-1.3.1 starlette-1.0.0 sympy-1.14.0 tenacity-9.1.4 threadpoolctl-3.6.0 tiktoken-0.12.0 tokenizers-0.22.2 torch-2.12.0 tqdm-4.67.3 transformers-5.9.0 triton-3.7.0 typer-0.25.1 typing-inspect-0.9.0 typing-inspection-0.4.2 typing_extensions-4.15.0 urllib3-2.7.0 uuid_utils-0.14.1 uvicorn-0.46.0 uvloop-0.23.0 watchfiles-1.1.1 websocket-client-1.9.0 websockets-16.0 xxhash-3.7.0 yarl-1.23.0 zipp-3.23.1 zstandard-0.25.0
+2026-11-28T15:25:24.5066384Z ##[group]Run python -c "from api.main import app; print('CLEAN IMPORT OK')"
+2026-11-28T15:25:24.5066855Z [36;1mpython -c "from api.main import app; print('CLEAN IMPORT OK')"[0m
+2026-11-28T15:25:24.5098703Z shell: /usr/bin/bash -e {0}
+2026-11-28T15:25:24.5098917Z env:
+2026-11-28T15:25:24.5099139Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:24.5099513Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-28T15:25:24.5099854Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:24.5100155Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:24.5100457Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:24.5100780Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-28T15:25:24.5101043Z ##[endgroup]
+2026-11-28T15:25:30.0449931Z 2026-11-28 15:25:30 | INFO | rag_chatbot | RAG Chatbot Platform initialized — version 1.0.0, environment 'development'
+2026-11-28T15:25:30.0504181Z CLEAN IMPORT OK
+2026-11-28T15:25:31.0369586Z ##[group]Run python -m pytest tests -v
+2026-11-28T15:25:31.0369875Z [36;1mpython -m pytest tests -v[0m
+2026-11-28T15:25:31.0399195Z shell: /usr/bin/bash -e {0}
+2026-11-28T15:25:31.0399399Z env:
+2026-11-28T15:25:31.0399627Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:31.0399972Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-11-28T15:25:31.0400316Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:31.0400630Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:31.0400934Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-11-28T15:25:31.0401234Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-11-28T15:25:31.0401508Z ##[endgroup]
+2026-11-28T15:25:31.7783947Z ============================= test session starts ==============================
+2026-11-28T15:25:31.7784909Z platform linux -- Python 3.11.18, pytest-9.0.3, pluggy-1.6.0 -- /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+2026-11-28T15:25:31.7785584Z cachedir: .pytest_cache
+2026-11-28T15:25:31.7785970Z rootdir: /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-11-28T15:25:31.7786718Z configfile: pytest.ini
+2026-11-28T15:25:31.7787241Z plugins: langsmith-0.8.3, anyio-4.13.0
+2026-11-28T15:25:36.1549512Z collecting ... collected 13 items
+2026-11-28T15:25:36.1549829Z 
+2026-11-28T15:25:36.1555834Z tests/test_app.py::test_app_constructs PASSED                            [  7%]
+2026-11-28T15:25:36.1560972Z tests/test_app.py::test_expected_routes_registered PASSED                [ 15%]
+2026-11-28T15:25:36.1594055Z tests/test_app.py::test_root_endpoint PASSED                             [ 23%]
+2026-11-28T15:25:36.1616095Z tests/test_app.py::test_health_endpoint PASSED                           [ 30%]
+2026-11-28T15:25:36.1622659Z tests/test_behaviour.py::test_chat_request_accepts_valid_question PASSED [ 38%]
+2026-11-28T15:25:36.1934073Z tests/test_behaviour.py::test_chat_request_rejects_short_question FAILED [ 46%]
+2026-11-28T15:25:36.1953011Z tests/test_behaviour.py::test_chat_request_rejects_overlong_question FAILED [ 53%]
+2026-11-28T15:25:36.1958730Z tests/test_behaviour.py::test_chat_response_requires_all_fields PASSED   [ 61%]
+2026-11-28T15:25:36.1974621Z tests/test_behaviour.py::test_chunking_returns_empty_list_for_blank_text PASSED [ 69%]
+2026-11-28T15:25:36.1991246Z tests/test_behaviour.py::test_chunking_splits_long_text_into_multiple_chunks PASSED [ 76%]
+2026-11-28T15:25:36.2005843Z tests/test_behaviour.py::test_chunking_attaches_sequential_indexes_and_document_id PASSED [ 84%]
+2026-11-28T15:25:36.2020332Z tests/test_behaviour.py::test_chunking_char_count_matches_content_length PASSED [ 92%]
+2026-11-28T15:25:37.2677337Z tests/test_behaviour.py::test_settings_defaults_are_sane PASSED          [100%]
+2026-11-28T15:25:37.2677823Z 
+2026-11-28T15:25:37.2678007Z =================================== FAILURES ===================================
+2026-11-28T15:25:37.2678574Z ___________________ test_chat_request_rejects_short_question ___________________
+2026-11-28T15:25:37.2678894Z 
+2026-11-28T15:25:37.2679083Z     def test_chat_request_rejects_short_question() -> None:
+2026-11-28T15:25:37.2679538Z >       with pytest.raises(ValidationError):
+2026-11-28T15:25:37.2679960Z E       Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>
+2026-11-28T15:25:37.2680315Z 
+2026-11-28T15:25:37.2680445Z tests/test_behaviour.py:27: Failed
+2026-11-28T15:25:37.2680849Z _________________ test_chat_request_rejects_overlong_question __________________
+2026-11-28T15:25:37.2681184Z 
+2026-11-28T15:25:37.2681368Z     def test_chat_request_rejects_overlong_question() -> None:
+2026-11-28T15:25:37.2681789Z >       with pytest.raises(ValidationError):
+2026-11-28T15:25:37.2682257Z E       Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>
+2026-11-28T15:25:37.2682631Z 
+2026-11-28T15:25:37.2682750Z tests/test_behaviour.py:32: Failed
+2026-11-28T15:25:37.2683595Z =========================== short test summary info ============================
+2026-11-28T15:25:37.2684507Z FAILED tests/test_behaviour.py::test_chat_request_rejects_short_question - Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>
+2026-11-28T15:25:37.2685672Z FAILED tests/test_behaviour.py::test_chat_request_rejects_overlong_question - Failed: DID NOT RAISE <class 'pydantic_core._pydantic_core.ValidationError'>
+2026-11-28T15:25:37.2686461Z ========================= 2 failed, 11 passed in 4.43s =========================
+2026-11-28T15:25:38.3556364Z ##[error]Process completed with exit code 1.
+2026-11-28T15:25:38.3672399Z Post job cleanup.
+2026-11-28T15:25:38.4379473Z [command]/usr/bin/git version
+2026-11-28T15:25:38.4417996Z git version 2.56.1
+2026-11-28T15:25:38.4450734Z Temporarily overriding HOME='/home/runner/work/_temp/7239e028-e404-4e26-ab21-e3cd78cf1273' before making global git config changes
+2026-11-28T15:25:38.4451705Z Adding repository directory to the temporary git global config as a safe directory
+2026-11-28T15:25:38.4455534Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-11-28T15:25:38.4493161Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-11-28T15:25:38.4526671Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-11-28T15:25:38.4821451Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-11-28T15:25:38.4846471Z http.https://github.com/.extraheader
+2026-11-28T15:25:38.4865270Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-11-28T15:25:38.4903837Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-11-28T15:25:38.5174326Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-11-28T15:25:38.5211379Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-11-28T15:25:38.5606314Z Cleaning up orphan processes
