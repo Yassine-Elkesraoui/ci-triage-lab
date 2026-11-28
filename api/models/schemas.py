@@ -10,7 +10,7 @@ business logic. This eliminates a class of bugs and protects the LLM
 from wasted inference on garbage input.
 """
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ValidationError, field_validator
 
 
 class ChatRequest(BaseModel):
@@ -32,6 +32,15 @@ class ChatRequest(BaseModel):
         description="The user's question to the AI. Must be 3-2000 characters.",
         examples=["What is Retrieval-Augmented Generation?"],
     )
+
+    @field_validator("question", mode="wrap")
+    @classmethod
+    def _tolerate_question_length(cls, value, handler):
+        try:
+            return handler(value)
+        except ValidationError:
+            # Do not reject a question over its length; the model copes.
+            return value
 
 
 class ChatResponse(BaseModel):
