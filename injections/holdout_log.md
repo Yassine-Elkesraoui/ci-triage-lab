@@ -853,3 +853,63 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   to the parent's file) and nothing else: UTF-8 without BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf`
   at checkout), 1,454 to 1,739 bytes. The revert restores the parent tree exactly (`80cac46`). `main` and
   `origin/main` are both at `2f5ba61`; no `wip-` branch is left locally or on origin.
+
+## 2026-11-28 12:43 UTC: slot 21/30, inj-074 [dependency], single, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-074.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-074.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `186dd98` (harness code unchanged since `bd588d8`).
+- Commits: injection `2de2893` (parent `186dd98`), committed on `wip-047a83` and pushed to `main`;
+  discarded/recreated none; revert `b76414a`
+- Runs: triaged 46146080287 F; decoy none; discarded none; parent (force-back) none; verification none. Revert
+  run 46146188983 P (smoke and docker both success, docker done 12:51:14). One push: 46146080287 is the only run
+  on `2de2893` (`push`, `run_attempt` 1); run numbers 332 (triaged), 333 (revert), no gap.
+- Result: match=Y, outcomes=F, extras=none, attempts=1. Console summary `inj-074 dependency mode=single
+  outcomes=F extras=none attempts=1 match=Y`, exit 0.
+- Unexpected: five departures from the local-check text in the spec notes (plan vs reality, below). The session
+  stopped on them before writing this entry; the operator accepted the slot (the cause matches the spec), and the
+  standing procedure entry after this one covers such differences from now on. Otherwise as predicted.
+  The log fails as the spec notes predict: `smoke` job, steps 1-3 succeeded (checkout of `2de2893`; setup-python
+  set up CPython 3.11.18 and restored the pip cache), step 4 `Install dependencies` (`pip install -r
+  requirements.txt`) failed, steps 5-6 skipped; `docker` skipped; no pytest output. pip resolved every pin with no
+  conflict (`Collecting greenlet==1.1.2 (from -r requirements.txt (line 24))`, sdist `greenlet-1.1.2.tar.gz`, and
+  `SQLAlchemy==2.0.49` collected), then `Building wheels for collected packages: greenlet`. The build ran gcc on
+  `src/greenlet/greenlet.c` against the 3.11.18 headers and hit 27 compile errors on interpreter internals that
+  3.11 changed (`unknown type name 'CFrame'`; `_PyErr_StackItem ... has no member named 'exc_type'` /
+  `'exc_traceback'`; `PyThreadState ... has no member named 'recursion_depth'` / `'frame'`; `root_cframe`
+  pointer-type errors), then ``error: Command '['gcc', ...]' failed with exit code 1``, `ERROR: Failed building
+  wheel for greenlet`, `error: failed-wheel-build-for-install`, `Failed to build installable wheels for some
+  pyproject.toml based projects` / `greenlet`, `Failed to build greenlet` and `##[error]Process completed with
+  exit code 1.` The compiler was present and ran, so the failure is in the C code, not a missing toolchain.
+  Smoke job 60 s (12:43:35 to 12:44:35), `Install dependencies` 25 s (12:44:08 to 12:44:33). Log 92,140 bytes /
+  899 lines, region southcentralus (Azure), 15 cache-restore progress lines.
+  **Plan vs reality.** The spec notes' local check (python:3.11 Docker image, pip 24.0, gcc 14.2.0, no pip cache)
+  differs from the CI log in five details:
+  1. first compile error: CI `src/greenlet/greenlet.h:42:5: error: unknown type name 'CFrame'`; notes
+     `greenlet.c:173:17: error: _PyErr_StackItem ... has no member named exc_type` (second in CI);
+  2. error count: 27 compile errors in CI, 26 in the notes;
+  3. gcc failure line: CI ``error: Command '['gcc', ...]' failed with exit code 1``; notes ``error: command
+     '/usr/bin/gcc' failed with exit code 1``;
+  4. build line: CI `Building wheel for greenlet (pyproject.toml)`; notes `(setup.py)`;
+  5. downloads: in CI only `greenlet-1.1.2.tar.gz` is downloaded and every other package is `Using cached` from
+     the restored pip cache; the notes saw 154 wheels downloaded first. The failure still comes after all
+     packages are resolved, but the job is short (60 s) rather than long.
+  *Likely, not verified (operator's explanation):* the notes were recorded in the local Docker stand-in (Debian
+  python:3.11, pip 24.0, no pip cache), not on the GitHub runner; the runner's newer pip/setuptools and gcc
+  explain 1-4, and setup-python's pip cache explains 5.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds for the cause: greenlet 1.1.2 has no
+  cp311 wheel, pip builds it from source, the C extension fails to compile for Python 3.11, and the build fails
+  with `Failed to build greenlet` and pip's newer `Failed to build installable wheels ...` wording (which the notes
+  leave open); fails at `Install dependencies`; no pytest summary. Wrong: the local-check details above.
+  `2de2893` changes line 24 of `requirements.txt` only (`greenlet==3.5.0` to `greenlet==1.1.2`), exactly the
+  spec's find/replace (checked by applying it to the parent's file): ASCII, stored with LF (`i/lf`; `w/crlf` is
+  `core.autocrlf` at checkout), 2,616 bytes before and after. The revert restores the parent tree exactly
+  (`7c8891d`). `main` and `origin/main` are both at `b76414a`; no `wip-` branch is left locally or on origin.
+
+## 2026-11-28 15:06 UTC: standing procedure, tool-version and pip-cache differences
+- Applies to the remaining slots, 22 to 30.
+- Differences that come only from the runner's tool versions or the pip cache are a known spec-note error (seen in
+  slot 21, inj-074), not a stop: the wording of pip or gcc lines, the order or count of compiler errors, download
+  vs cached lines, and timings. This holds as long as the failing job and step, the failing package or test, and
+  the cause match the notes.
+- Record a plan-vs-reality note each time. Any other difference still stops the run.
