@@ -22,12 +22,7 @@ jobs:
         run: python -c "from api.main import app; print('CLEAN IMPORT OK')"
       - name: Run smoke tests
         timeout-minutes: 3
-        run: |
-          until curl -sf http://127.0.0.1:8000/health > /dev/null; do
-            echo "waiting for the API on 127.0.0.1:8000"
-            sleep 5
-          done
-          python -m pytest tests -v
+        run: python -m pytest tests -v
 
   docker:
     name: Docker image builds
