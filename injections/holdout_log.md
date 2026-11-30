@@ -1000,3 +1000,46 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   it to the parent's file) and nothing else: ASCII, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at
   checkout), 810 to 984 bytes. The revert restores the parent tree exactly (`62feb08`). `main` and `origin/main`
   are both at `2a3f33a`; no `wip-` branch is left locally or on origin.
+
+## 2026-11-30 17:35 UTC: slot 24/30, inj-067 [flaky], flaky, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-067.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-067.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `bed30dd` (harness code unchanged since `bd588d8`).
+- Commits: injection `c90ad0d` (parent `bed30dd`), committed on `wip-ab13df` and pushed to `main`;
+  discarded/recreated none; revert `a9541bf`
+- Runs: triaged 46475029572 F (attempt 1); decoy none; discarded none; parent (force-back) 46475490207 P (13 passed);
+  verification 46476879453 P (13 passed; `c90ad0d` pushed again after the triaged run, plan section 3). Revert run
+  46478245484 P (smoke and docker both success, docker done 18:00:55).
+- Result: match=Y, outcomes=F, extras=parent:P,verification:P, attempts=1. Console summary `inj-067 flaky
+  mode=flaky outcomes=F extras=parent:P,verification:P attempts=1 match=Y`, exit 0.
+- Unexpected: nothing. The first run failed, so no attempt was discarded; the harness then forced `main` back to
+  the parent, which passed, and pushed `c90ad0d` again for the verification run, which passed on its first try.
+  This is the first verification run of the holdout. Every run is a `push` run on `main` with `run_attempt` 1; run
+  numbers 345 (triaged), 346 (P), 347 (verification), 348 (revert), no gap. `c90ad0d` has exactly two runs: the
+  triaged run 345 is the first.
+  The triaged log fails as the spec notes predict: `smoke` job, steps 1-5 succeeded (the import step printed
+  `CLEAN IMPORT OK`), step 6 `Run smoke tests` failed; `docker` skipped.
+  `tests/test_behaviour.py::test_chunking_char_count_matches_content_length` FAILED at `assert len(chunks) > 1`
+  (tests/test_behaviour.py:89) with `AssertionError: assert 1 > 1`, `where 1 = len([DocumentChunk(...,
+  content='Embeddings are compared by cosine similarity.', char_count=45)])`; the other 12 tests PASSED;
+  `1 failed, 12 passed in 3.91s`, then `##[error]Process completed with exit code 1.` Smoke job 121 s (17:35:38 to
+  17:37:39), region southcentralus (Azure), runner image 20261122.9.1. Log 76,998 bytes / 726 lines.
+  **Verification run checked.** The smoke log of run 46476879453 (fetched for this check, not saved in the repo)
+  checked out `c90ad0d` and shows `tests/test_behaviour.py::test_chunking_char_count_matches_content_length PASSED`
+  and `13 passed in 4.25s` (region southcentralus, smoke job 121 s, 17:45:41 to 17:47:42), so the green run of the
+  same code ran the injected test.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: the one-sentence summary finished first,
+  was taken as the full document, yielded one chunk, and `assert 1 > 1` failed; only the expected test failed;
+  the same code also passed once. The rate (about 50% predicted, 20/30 = 67% measured on Windows) cannot be checked
+  from two runs; one fail and one pass is consistent with it. No spec prediction turned out wrong, and nothing fell
+  under the standing procedure of 2026-11-28 15:06 UTC.
+  **Decoy-audit marks (plan section 3).** The verification adds one extra baseline run on `bed30dd` (46475490207)
+  and a second run on `c90ad0d` (46476879453), both created after the triaged run; the audit after slot 30 counts
+  them with the run-number gaps.
+  `c90ad0d` replaces the body of `test_chunking_char_count_matches_content_length` (lines 71-73, after the
+  unchanged `def` line 70) with the spec's lines (now 71-89) and changes nothing else (`uuid4` was already imported
+  at line 7): ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 2,997 to 3,640
+  bytes, exactly the spec's find/replace (checked by applying it to the parent's file). The revert restores the
+  parent tree exactly (`c79139d`). `main` and `origin/main` are both at `a9541bf`; no `wip-` branch is left locally
+  or on origin.

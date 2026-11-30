@@ -1,0 +1,96 @@
+{
+  "id": "inj-067",
+  "category": "flaky",
+  "commit": "c90ad0d",
+  "run_id": "46475029572",
+  "job_id": "142046762010",
+  "target_file": "tests/test_behaviour.py",
+  "mutation": "def test_chunking_char_count_matches_content_length() -> None:\n    text = \"Vector databases store embeddings for similarity search. \" * 20\n    chunks = _service().chunk(uuid4(), text)\n    assert all(chunk.char_count == len(chunk.content) for chunk in chunks) -> def test_chunking_char_count_matches_content_length() -> None:\n    import asyncio\n    import random\n\n    text = \"Vector databases store embeddings for similarity search. \" * 20\n    summary = \"Embeddings are compared by cosine similarity.\"\n\n    async def chunk_after_delay(body):\n        await asyncio.sleep(random.uniform(0.0, 0.1))  # stands in for fetching the document\n        return _service().chunk(uuid4(), body)\n\n    async def first_result():\n        tasks = [asyncio.create_task(chunk_after_delay(body)) for body in (text, summary)]\n        done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)\n        for task in pending:\n            task.cancel()\n        return done.pop().result()\n\n    chunks = asyncio.run(first_result())  # the full document is submitted first\n    assert len(chunks) > 1\n    assert all(chunk.char_count == len(chunk.content) for chunk in chunks)",
+  "expected_failing_tests": [
+    "tests/test_behaviour.py::test_chunking_char_count_matches_content_length"
+  ],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-067.log",
+  "observed": {
+    "failed": 1,
+    "passed": 12,
+    "errors": 0,
+    "failing_step": "Run smoke tests",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-11-30T17:35:38Z",
+    "job_completed_at": "2026-11-30T17:37:39Z",
+    "duration_s": 121,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46475029572",
+        "commit": "c90ad0d",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": 1,
+        "passed": 12,
+        "log_file": "injections/logs/inj-067.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. async completion order: the long text and a one-sentence summary are chunked as concurrent tasks with random delays, and the test keeps whichever finishes first (asyncio.wait FIRST_COMPLETED) assuming it is the first submitted. When the summary wins (~50%) it yields one chunk and 'assert 1 > 1' fails. Same failing test as inj-054 (v1.0), different mechanism and assertion. Measure with measure_flaky.py before CI.",
+  "holdout": {
+    "version": "1.1",
+    "family": "dependence on the completion order of concurrent async tasks",
+    "mode": "flaky",
+    "branch": "wip-ab13df",
+    "commit_message": "Update tests/test_behaviour.py",
+    "same_commit_rerun": null,
+    "decoy": false,
+    "parent_commit": "bed30ddf963603d8153586ec447db8f3835bcf5c",
+    "injection_commit_full": "c90ad0d90b0c22ffc2e314703fb7ef4406a9509e",
+    "attempts": 1,
+    "same_commit_signatures": null,
+    "extra_runs": [
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46475490207",
+        "commit": "bed30dd",
+        "commit_full": "bed30ddf963603d8153586ec447db8f3835bcf5c",
+        "created_at": "2026-11-30T17:38:04Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      },
+      {
+        "role": "verification",
+        "attempt": 1,
+        "run_id": "46476879453",
+        "commit": "c90ad0d",
+        "commit_full": "c90ad0d90b0c22ffc2e314703fb7ef4406a9509e",
+        "created_at": "2026-11-30T17:45:39Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}
