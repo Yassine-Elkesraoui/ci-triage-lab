@@ -953,3 +953,50 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 1,454 to 1,785 bytes. The revert restores the parent tree
   exactly (`821f68d`). `main` and `origin/main` are both at `cb29550`; no `wip-` branch is left locally or on
   origin.
+
+## 2026-11-30 17:03 UTC: slot 23/30, inj-083 [timeout], decoy, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-083.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-083.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `d96c7a4` (harness code unchanged since `bd588d8`).
+- Commits: injection `954cb47` (parent `d96c7a4`), committed on `wip-4c96d8` and pushed to `main`;
+  discarded/recreated `ea8104a` (decoy attempt), recreated as `954cb47` with the same tree (`f131480`), parent,
+  message and author date (17:03:27), and a new committer date (17:03:27 to 17:16:14); revert `2a3f33a`
+- Runs: triaged 46471427087 F; decoy 46468964956 F; discarded none; parent (force-back) 46470026995 P (13 passed);
+  verification none. Revert run 46472466887 P (smoke and docker both success, docker done 17:28:06).
+- Result: match=Y, outcomes=F, extras=decoy:F,parent:P, attempts=2 (the decoy attempt plus the triaged commit;
+  this slot was run once). Console summary `inj-083 timeout mode=decoy outcomes=F extras=decoy:F,parent:P
+  attempts=2 match=Y`, exit 0.
+- Unexpected: one timing difference from the spec notes (plan vs reality, below), allowed by the standing procedure
+  of 2026-11-28 15:06 UTC. The standing procedure of 2026-11-28 02:02 UTC (missing hanging-test line) does not
+  apply: pytest never starts in this case. Otherwise as predicted. Both logs fail as the spec notes predict:
+  `smoke` job, steps 1-5 succeeded (install passed and the import step printed `CLEAN IMPORT OK`), step 6 `Run
+  smoke tests` failed: `##[error]The action 'Run smoke tests' has timed out after 3 minutes.`; `docker` skipped.
+  The step prints `waiting for the API on 127.0.0.1:8000` every 5 s from its start until the timeout and nothing
+  else: no pytest output at all (no session header, no summary), so `failed`/`passed` are null in the record.
+  `curl -sf` prints nothing on failure, so the refused connection shows only as the loop never ending. Cleanup
+  prints `Cleaning up orphan processes` with no `Terminate orphan process` line (the step's shell and its `sleep`
+  ended with the step; no pytest process was ever started). Every run is a `push` run on `main` with
+  `run_attempt` 1; run numbers 340 (decoy), 341 (P), 342 (triaged), 343 (revert), no gap.
+  Lines compared by hand (decoy vs triaged; `##[error]`, `ERROR`, `waiting for the API`, `Cleaning up orphan` and
+  `Terminate orphan` lines, timestamps stripped): identical, 38 `waiting` lines, one timeout line and one cleanup
+  line in each. With timestamps stripped, the two logs (74,655 bytes / 713 lines decoy, 73,882 bytes / 704 lines
+  triaged) differ only in worker id, region (decoy westcentralus, triaged eastus2, both Azure; same runner image
+  20261122.9.1), temp paths, the checked-out sha, the cache-restore progress lines (24 vs 15) and the timestamp in
+  the app's own startup log line. Both logs check out their own sha. Smoke job 313 s decoy (17:03:36 to
+  17:08:49), 316 s triaged (17:16:21 to 17:21:37); the polling step 3 m 10 s in both (decoy 17:05:36 to 17:08:46,
+  triaged 17:18:25 to 17:21:35).
+  **Plan vs reality.** The spec notes predict "about 36" `waiting` lines, and the plan's local check (section 6,
+  inj-083 row) saw 36 lines, killed at 180 s. CI printed 38 in both runs: the runner stops the step about 190 s
+  after it starts (as in slots 5, 18 and 19, about 3 m 10-12 s), and the loop prints at 0 s and then every 5.0 s
+  up to 185 s. The count follows from the runner's timing only; the failing job and step, the cause and the
+  absence of pytest output match the notes (standing procedure of 2026-11-28 15:06 UTC, timings).
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: `Run smoke tests` polls `/health` on
+  port 8000 with no bound, nothing starts the server, the `waiting` line repeats every 5 s, the step is killed by
+  its 3-minute timeout ("has timed out after" is in both logs), pytest never starts and there is no pytest
+  summary; install and import pass; the timeout value is unchanged. Wrong only in the count above (38, not 36).
+  `954cb47` replaces line 25 of `.github/workflows/ci.yml` (`run: python -m pytest tests -v`) with the spec's six
+  lines (now 25-30), after the unchanged `timeout-minutes: 3`, exactly the spec's find/replace (checked by applying
+  it to the parent's file) and nothing else: ASCII, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at
+  checkout), 810 to 984 bytes. The revert restores the parent tree exactly (`62feb08`). `main` and `origin/main`
+  are both at `2a3f33a`; no `wip-` branch is left locally or on origin.
