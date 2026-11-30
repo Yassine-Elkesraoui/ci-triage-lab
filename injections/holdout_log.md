@@ -1043,3 +1043,62 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   bytes, exactly the spec's find/replace (checked by applying it to the parent's file). The revert restores the
   parent tree exactly (`c79139d`). `main` and `origin/main` are both at `a9541bf`; no `wip-` branch is left locally
   or on origin.
+
+## 2026-11-30 18:09 UTC: slot 25/30, inj-084 [timeout], decoy, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-084.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-084.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `d6b3db5` (harness code unchanged since `bd588d8`).
+- Commits: injection `90744d8` (parent `d6b3db5`), committed on `wip-66080f` and pushed to `main`;
+  discarded/recreated `22a47b8` (decoy attempt), recreated as `90744d8` with the same tree (`21e8cf6`), parent,
+  message and author date (18:09:43), and a new committer date (18:09:43 to 18:21:49); revert `397377d`
+- Runs: triaged 46483467468 F; decoy 46481252012 F; discarded none; parent (force-back) 46482272688 P (13 passed);
+  verification none. Revert run 46484484392 P (smoke and docker both success, docker done 18:34:47).
+- Result: match=Y, outcomes=F, extras=decoy:F,parent:P, attempts=2 (the decoy attempt plus the triaged commit;
+  this slot was run once). Console summary `inj-084 timeout mode=decoy outcomes=F extras=decoy:F,parent:P
+  attempts=2 match=Y`, exit 0.
+- Unexpected: one departure from the spec notes, the known missing hanging-test line (plan vs reality, below),
+  allowed by the standing procedure of 2026-11-28 02:02 UTC; and one transient connection error in the harness's
+  polling, below. Otherwise as predicted.
+  **Harness polling.** While polling the parent run 46482272688, one GET of `/actions/runs/46482272688` failed with
+  `ConnectionError` and the harness logged `retry 1/8 in 5s`; the retry succeeded (polls at 42 s, then 62 s and
+  98 s), and the run was read as completed success. This is `GitHub._get`'s built-in retry for transport errors
+  on read-only requests; it pushes nothing and changes no run, and every run of the slot was checked against the
+  API afterwards (above and below).
+  Both logs fail as the spec notes predict: `smoke` job, steps 1-5 succeeded (install passed and the import step
+  printed `CLEAN IMPORT OK`), step 6 `Run smoke tests` failed: `##[error]The action 'Run smoke tests' has timed out
+  after 3 minutes.`; `docker` skipped. pytest starts normally (`rootdir: /home/runner/work/ci-triage-lab/ci-triage-lab`,
+  `configfile: pytest.ini`), collects 13 items, and the first two, `tests/test_app.py::test_app_constructs` and
+  `test_expected_routes_registered`, PASSED about 7 s after the step started. The log is then silent until the
+  timeout (step about 3 m 13 s: decoy 18:11:51 to 18:15:04, triaged 18:23:54 to 18:27:07). There is no pytest
+  summary, and cleanup ends with one `Terminate orphan process: pid (...) (python)` line, the pytest process (the
+  retry loop runs in that process, so there is no child interpreter, as in slot 19): the step's timeout, not a
+  crash or a runner problem. Smoke job 315 s decoy (18:09:51 to 18:15:06), 314 s triaged (18:21:56 to 18:27:10).
+  No pytest count summary, so `failed`/`passed` are null in the record (for the decoy run too). Every run is a
+  `push` run on `main` with `run_attempt` 1; run numbers 350 (decoy), 351 (P), 352 (triaged), 353 (revert), no gap.
+  Lines compared by hand (decoy vs triaged; `##[error]`, `rootdir`, `configfile`, `collected`, `PASSED`, `FAILED`,
+  `timed out` and `Terminate orphan` lines, timestamps stripped and pids masked): identical. With timestamps
+  stripped, the two logs (72,762 bytes / 683 lines decoy, 72,763 bytes / 683 lines triaged) differ only in worker
+  id, temp paths, the checked-out sha, the timestamp in the app's own startup log line and the orphan pid; both ran
+  in westus (Azure) on runner image 20261122.9.1 with 25 cache-restore progress lines. Both logs check out their
+  own sha.
+  **Plan vs reality.** The spec notes predict that the last `-v` line is `tests/test_app.py::test_root_endpoint`,
+  after 2 PASSED. That line is not in either log; the test name does not appear at all. The last pytest line is
+  `tests/test_app.py::test_expected_routes_registered PASSED [ 15%]`, followed directly by the timeout line. The
+  hanging test is identified only by inference: it is the 3rd of the 13 collected tests (`tests/test_app.py`
+  defines `test_expected_routes_registered` at line 28 and `test_root_endpoint` at line 35), and the plan's local
+  check (section 6, inj-084 row) saw it hang. Same departure as slots 5, 18 and 19.
+  **Standing procedure of 2026-11-28 02:02 UTC (missing hanging-test line).** All conditions that apply hold: both
+  logs have "has timed out after"; the last PASSED line in both is `test_expected_routes_registered`, the test just
+  before the predicted hanging test `test_root_endpoint` in collection order; there is no pytest summary in
+  either. inj-084 is not a fail_same case; the decoy and triaged runs end the same way all the same (above).
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds except for the line above: the import
+  step passes (`read_root()` is not called at import); the step is killed by its 3-minute timeout ("has timed out
+  after" is in both logs) after 2 PASSED, with no summary. Wrong: the hanging test's `-v` line (plan vs reality,
+  above). Nothing fell under the standing procedure of 2026-11-28 15:06 UTC.
+  `90744d8` inserts the spec's retry loop (nine lines, now 90-98) before the `return` of `read_root()` and changes
+  `"version": settings.app_version,` to `"version": version,` (old line 93, now 102), exactly the spec's
+  find/replace (checked by applying it to the parent's file) and nothing else: UTF-8 without BOM, stored with LF
+  (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 3,738 to 4,028 bytes. The revert restores the parent tree
+  exactly (`15634eb`). `main` and `origin/main` are both at `397377d`; no `wip-` branch is left locally or on
+  origin.

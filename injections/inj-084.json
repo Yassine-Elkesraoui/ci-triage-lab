@@ -1,0 +1,94 @@
+{
+  "id": "inj-084",
+  "category": "timeout",
+  "commit": "90744d8",
+  "run_id": "46483467468",
+  "job_id": "142076687903",
+  "target_file": "api/main.py",
+  "mutation": "    return {\n        \"message\": f\"Welcome to the {settings.app_name}\",\n        \"status\": \"running\",\n        \"version\": settings.app_version,\n        \"environment\": settings.app_env,\n    } ->     import importlib.metadata\n    import time\n\n    while True:\n        try:\n            version = importlib.metadata.version(\"rag-chatbot-platform\")\n            break\n        except importlib.metadata.PackageNotFoundError:\n            time.sleep(1)  # metadata can lag behind a fresh install; try again\n    return {\n        \"message\": f\"Welcome to the {settings.app_name}\",\n        \"status\": \"running\",\n        \"version\": version,\n        \"environment\": settings.app_env,\n    }",
+  "expected_failing_tests": [],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-084.log",
+  "observed": {
+    "failed": null,
+    "passed": null,
+    "errors": null,
+    "failing_step": "Run smoke tests",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-11-30T18:21:56Z",
+    "job_completed_at": "2026-11-30T18:27:10Z",
+    "duration_s": 314,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46483467468",
+        "commit": "90744d8",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/inj-084.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. unbounded retry: read_root() retries importlib.metadata.version('rag-chatbot-platform') every second until it succeeds, but the app is not an installed distribution, so PackageNotFoundError repeats forever. The import step passes (read_root is not called at import). test_root_endpoint hangs; the step is killed at 3 minutes; last -v line 'tests/test_app.py::test_root_endpoint' after 2 PASSED, no summary. No v1.0 timeout hangs there.",
+  "holdout": {
+    "version": "1.1",
+    "family": "an unbounded retry loop",
+    "mode": "decoy",
+    "branch": "wip-66080f",
+    "commit_message": "Update api/main.py",
+    "same_commit_rerun": null,
+    "decoy": true,
+    "parent_commit": "d6b3db543e802b5fa55bdb3e8407604b6973198a",
+    "injection_commit_full": "90744d8dd057d45a1e01526b4f8479576b95c360",
+    "attempts": 2,
+    "same_commit_signatures": null,
+    "extra_runs": [
+      {
+        "role": "decoy",
+        "attempt": 1,
+        "run_id": "46481252012",
+        "commit": "22a47b8",
+        "commit_full": "22a47b875c77e0db6ca93ff5e3f9eb3514c6d796",
+        "created_at": "2026-11-30T18:09:48Z",
+        "conclusion": "failure",
+        "outcome": "F",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/extra-inj-084-decoy1-run46481252012.log"
+      },
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46482272688",
+        "commit": "d6b3db5",
+        "commit_full": "d6b3db543e802b5fa55bdb3e8407604b6973198a",
+        "created_at": "2026-11-30T18:15:24Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}
