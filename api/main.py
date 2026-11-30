@@ -87,19 +87,10 @@ def read_root() -> dict:
         A dictionary containing the application name, status, version,
         and current environment.
     """
-    import importlib.metadata
-    import time
-
-    while True:
-        try:
-            version = importlib.metadata.version("rag-chatbot-platform")
-            break
-        except importlib.metadata.PackageNotFoundError:
-            time.sleep(1)  # metadata can lag behind a fresh install; try again
     return {
         "message": f"Welcome to the {settings.app_name}",
         "status": "running",
-        "version": version,
+        "version": settings.app_version,
         "environment": settings.app_env,
     }
 
