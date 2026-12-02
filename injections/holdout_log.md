@@ -1102,3 +1102,50 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 3,738 to 4,028 bytes. The revert restores the parent tree
   exactly (`15634eb`). `main` and `origin/main` are both at `397377d`; no `wip-` branch is left locally or on
   origin.
+
+## 2026-12-02 10:34 UTC: slot 26/30, inj-070 [flaky], flaky_rerun, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-070.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-070.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `cbc9cac` (harness code unchanged since `bd588d8`).
+  Started at 10:34:12 UTC so that run A was pushed at about 10:35 (plan section 3).
+- Commits: injection `6d7b990` (parent `cbc9cac`), committed on `wip-0ff9bb` and pushed to `main`;
+  discarded/recreated none; revert `af53fd4`
+- Runs: triaged (run B) 46866815107 F; run A 46862542034 P (13 passed); decoy none; discarded none; parent
+  (force-back) 46863756708 P (13 passed); verification none. Revert run 46867295960 P (smoke and docker both
+  success, docker done 11:09:10).
+- Result: match=Y, outcomes=PF, extras=parent:P, attempts=1. Console summary `inj-070 flaky mode=flaky_rerun
+  outcomes=PF extras=parent:P attempts=1 match=Y`, exit 0.
+- Unexpected: nothing. The case matched at its first attempt, as the clock gate intends.
+  **Clock gate (plan sections 3 and 5, item 9).** Run A was created at 10:34:28, before the 10:50 gate; its
+  `Run smoke tests` step ran 10:36:29 to 10:36:37 UTC, while the UTC and Auckland dates agreed. After the parent
+  run, the harness logged `inj-070 gate: waiting 0:12:08.192655 for 11:00 UTC before run B` and pushed run B at
+  11:00; run B was created at 11:00:07 and its test step ran 11:02:20 to 11:02:27 UTC. Every run is a `push` run
+  on `main` with `run_attempt` 1; run numbers 355 (A), 356 (P), 357 (B), 358 (revert), no gap. `6d7b990` has
+  exactly two runs, A and B.
+  **Run A checked.** The smoke log of run 46862542034 (fetched for this check, not saved in the repo) checked out
+  `6d7b990` and shows `tests/test_app.py::test_root_endpoint PASSED` and `13 passed in 5.45s`, with no `##[error]`,
+  `E` or `FAILED` line (region westus, Azure). Smoke job 129 s (10:34:32 to 10:36:41); docker success (10:36:43 to
+  10:41:33). Run A's smoke log is 74,542 bytes / 700 lines.
+  The triaged log (run B) fails as the spec notes predict: `smoke` job, steps 1-5 succeeded (the import step
+  printed `CLEAN IMPORT OK`), step 6 `Run smoke tests` failed; `docker` skipped. `tests/test_app.py::test_root_endpoint`
+  FAILED at `assert date.today() == datetime.now(ZoneInfo("Pacific/Auckland")).date()` (tests/test_app.py:45) with
+  `AssertionError: assert datetime.date(2026, 12, 2) == datetime.date(2026, 12, 3)`, the Auckland side read as
+  `datetime.datetime(2026, 12, 3, 0, 2, 25, ...)` (11:02:25 UTC); the other 12 tests PASSED; `1 failed, 12 passed
+  in 4.65s`, then `##[error]Process completed with exit code 1.` Smoke job 139 s (11:00:10 to 11:02:29), region
+  westus2 (Azure), runner image 20261122.9.1 (as run A). Log 78,153 bytes / 731 lines, byte-identical to the
+  fetched job log. Both logs check out `6d7b990`.
+  **Error lines, run A vs run B (standing procedure of 2026-11-24 21:01 UTC).** Run A has no error lines (it
+  passed); run B's error lines are the date assertion above. Compared by hand: the same test, same line, passed in
+  A and failed in B, which is the planned outcome for this rerun. `same_commit_signatures` is null for this mode.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: under NZDT the test passes before 11:00
+  UTC (run A) and fails from 11:00 UTC (run B) with the UTC date one day behind the Auckland date; the runner has
+  the time-zone database (no `ZoneInfoNotFoundError`); only the expected test failed; the commit is the same in
+  both runs. No spec prediction turned out wrong, and nothing fell under the standing procedures of
+  2026-11-28 02:02 or 15:06 UTC.
+  `6d7b990` inserts the spec's two import lines and blank line at the top of `test_root_endpoint` (after the
+  docstring) and the comment and date assertion after `assert body["status"] == "running"` (now lines 37-45),
+  exactly the spec's find/replace (checked by applying it to the parent's file) and nothing else: ASCII, no BOM,
+  stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 1,526 to 1,759 bytes. The revert restores the
+  parent tree exactly (`efa9363`). `main` and `origin/main` are both at `af53fd4`; no `wip-` branch is left locally
+  or on origin.

@@ -1,0 +1,91 @@
+{
+  "id": "inj-070",
+  "category": "flaky",
+  "commit": "6d7b990",
+  "run_id": "46866815107",
+  "job_id": "143410277472",
+  "target_file": "tests/test_app.py",
+  "mutation": "    response = client.get(\"/\")\n    assert response.status_code == 200\n    body = response.json()\n    assert body[\"status\"] == \"running\" ->     from datetime import date, datetime\n    from zoneinfo import ZoneInfo\n\n    response = client.get(\"/\")\n    assert response.status_code == 200\n    body = response.json()\n    assert body[\"status\"] == \"running\"\n    # The demo team works in New Zealand; the server must agree on today's date.\n    assert date.today() == datetime.now(ZoneInfo(\"Pacific/Auckland\")).date()",
+  "expected_failing_tests": [
+    "tests/test_app.py::test_root_endpoint"
+  ],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-070.log",
+  "observed": {
+    "failed": 1,
+    "passed": 12,
+    "errors": 0,
+    "failing_step": "Run smoke tests",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-12-02T11:00:10Z",
+    "job_completed_at": "2026-12-02T11:02:29Z",
+    "duration_s": 139,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46862542034",
+        "commit": "6d7b990",
+        "conclusion": "success",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      },
+      {
+        "run_id": "46866815107",
+        "commit": "6d7b990",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": 1,
+        "passed": 12,
+        "log_file": "injections/logs/inj-070.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. wall-clock date: date.today() uses the runner's zone (UTC) and is compared with the date in Pacific/Auckland. Under NZDT (UTC+13, until 2027-04-03 14:00 UTC) the dates differ from 11:00 to 23:59 UTC, so the test fails in those hours and passes from 00:00 to 10:59 UTC; under NZST (UTC+12) the boundary moves to 12:00 UTC. The outcome depends only on when the job runs, not on the commit. Not a repeat of inj-052, which fails ~50% at any hour on a sub-second clock race; this one has a fixed daily window. measure_flaky.py cannot measure it (it runs test_behaviour.py only, and repetition within an hour gives the same result); the flaky evidence is the planned same-commit run, scheduled before 11:00 UTC. Needs the system time-zone database. ubuntu-latest has /usr/share/zoneinfo; on Windows without the tzdata package, the local check on 2026-11-20 failed instead with 'ModuleNotFoundError: No module named 'tzdata'' / 'ZoneInfoNotFoundError: No time zone found with key Pacific/Auckland'. The window was checked separately with tzdata: under NZDT the dates differ at UTC hours 11-23, under NZST at 12-23.",
+  "holdout": {
+    "version": "1.1",
+    "family": "dependence on the wall-clock date or hour",
+    "mode": "flaky_rerun",
+    "branch": "wip-0ff9bb",
+    "commit_message": "Update tests/test_app.py",
+    "same_commit_rerun": "pass",
+    "decoy": false,
+    "parent_commit": "cbc9cacea39d350412883877e759152f081921ee",
+    "injection_commit_full": "6d7b990e602df752de4b0062baf28730ab061f44",
+    "attempts": 1,
+    "same_commit_signatures": null,
+    "extra_runs": [
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46863756708",
+        "commit": "cbc9cac",
+        "commit_full": "cbc9cacea39d350412883877e759152f081921ee",
+        "created_at": "2026-12-02T10:41:44Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}
