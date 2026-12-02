@@ -1,0 +1,98 @@
+{
+  "id": "inj-073",
+  "category": "dependency",
+  "commit": "da0b66f",
+  "run_id": "46870999099",
+  "job_id": "143424822640",
+  "target_file": "requirements.txt",
+  "mutation": "python-dotenv==1.2.2\npython-multipart==0.0.29\n -> python-dotenv==1.2.2\n",
+  "expected_failing_tests": [],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-073.log",
+  "observed": {
+    "failed": null,
+    "passed": null,
+    "errors": null,
+    "failing_step": "App imports on a clean machine",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-12-02T11:25:10Z",
+    "job_completed_at": "2026-12-02T11:27:16Z",
+    "duration_s": 126,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46869501178",
+        "commit": "da0b66f",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/inj-073.run1.log"
+      },
+      {
+        "run_id": "46870999099",
+        "commit": "da0b66f",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/inj-073.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. requirements.txt is a full freeze, so 'fastapi[standard]' appears as its member packages; dropping python-multipart is the freeze form of installing fastapi without that extra. In the installed metadata only fastapi (extras standard, standard-no-fastapi-cloud-cli, all) and starlette (extra full) require it, so pip installs everything else and 'Install dependencies' passes. 'App imports on a clean machine' then fails while api/routes/documents.py registers the upload route (UploadFile = File(...)): FastAPI raises RuntimeError 'Form data requires \"python-multipart\" to be installed.' 'Run smoke tests' is skipped; no pytest summary. The fix is restoring the line, not changing documents.py.",
+  "holdout": {
+    "version": "1.1",
+    "family": "a package installed without an optional extra the code needs",
+    "mode": "fail_same",
+    "branch": "wip-cdde8d",
+    "commit_message": "Update requirements.txt",
+    "same_commit_rerun": "fail_same",
+    "decoy": false,
+    "parent_commit": "f5fac65f74d50d12014fb911cb080094e4713782",
+    "injection_commit_full": "da0b66fcf9a105ebc68fba1e99d119b06a58d51b",
+    "attempts": 1,
+    "same_commit_signatures": {
+      "run_a": [
+        "pip install python-multipart",
+        "##[error]Process completed with exit code #."
+      ],
+      "run_b": [
+        "pip install python-multipart",
+        "##[error]Process completed with exit code #."
+      ]
+    },
+    "extra_runs": [
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46869855067",
+        "commit": "f5fac65",
+        "commit_full": "f5fac65f74d50d12014fb911cb080094e4713782",
+        "created_at": "2026-12-02T11:18:14Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}

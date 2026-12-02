@@ -1149,3 +1149,45 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 1,526 to 1,759 bytes. The revert restores the
   parent tree exactly (`efa9363`). `main` and `origin/main` are both at `af53fd4`; no `wip-` branch is left locally
   or on origin.
+
+## 2026-12-02 11:16 UTC: slot 27/30, inj-073 [dependency], fail_same, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-073.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-073.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `f5fac65` (harness code unchanged since `bd588d8`).
+- Commits: injection `da0b66f` (parent `f5fac65`), committed on `wip-cdde8d` and pushed to `main`;
+  discarded/recreated none; revert `86b7eb2`
+- Runs: triaged (run B) 46870999099 F; run A 46869501178 F; decoy none; discarded none; parent (force-back)
+  46869855067 P (13 passed); verification none. Revert run 46871402867 P (smoke and docker both success, docker
+  done 11:34:47).
+- Result: match=Y, outcomes=FF, extras=parent:P, attempts=1. Console summary `inj-073 dependency mode=fail_same
+  outcomes=FF extras=parent:P attempts=1 match=Y`, exit 0.
+- Unexpected: nothing. Both runs fail as the spec notes predict: `smoke` job, steps 1-4 succeeded (checkout,
+  setup-python, and `Install dependencies`, which ends with `Successfully installed ...` and never collects
+  `python-multipart`; no conflict or warning line), step 5 `App imports on a clean machine` failed, step 6 `Run
+  smoke tests` skipped; `docker` skipped. The import step prints `Form data requires "python-multipart" to be
+  installed.` / `You can install "python-multipart" with:` / `pip install python-multipart`, then a traceback from
+  `api/main.py` line 22 through `api/routes/documents.py` line 46 into `fastapi/routing.py` and
+  `fastapi/dependencies/utils.py` (`analyze_param`, `ensure_multipart_is_installed`), ending in
+  `RuntimeError: Form data requires "python-multipart" to be installed.` and `##[error]Process completed with exit
+  code 1.` No pytest output, so `failed`/`passed` are null in the record. Every run is a `push` run on `main` with
+  `run_attempt` 1; run numbers 360 (A), 361 (P), 362 (B), 363 (revert), no gap.
+  **Error lines, run A vs run B (standing procedure of 2026-11-24 21:01 UTC).** All `ERROR`, `##[error]`, `Error`,
+  `error:`, `Traceback`, `File "`, `raise`, `multipart`, `CLEAN IMPORT` and `Successfully installed` lines were
+  extracted from both logs, timestamps stripped, and diffed: identical (the lines above, including every traceback
+  frame and line number). The harness's `same_commit_signatures` (the masked `pip install python-multipart` and
+  exit-code lines) are identical too. Both logs check out `da0b66f`. With timestamps stripped, the two logs (72,771
+  bytes / 683 lines A, 72,691 bytes / 682 lines B) differ in worker id, region (A westus3, B westcentralus, both
+  Azure), temp paths and cache-restore progress lines (20 vs 19). Both saved logs are byte-identical to the fetched
+  job logs.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: pip installs everything else and
+  `Install dependencies` passes; `App imports on a clean machine` fails while `api/routes/documents.py` registers
+  the upload route (line 46, as in plan section 6) with FastAPI's `RuntimeError` `Form data requires
+  "python-multipart" to be installed.`; `Run smoke tests` is skipped; no pytest summary. No spec prediction turned
+  out wrong, and nothing fell under the standing procedure of 2026-11-28 15:06 UTC.
+  Run order A (11:16:06), P (11:18:14), B (11:25:08) as planned. Smoke job 113 s A (11:16:09 to 11:18:02), 126 s
+  B (11:25:10 to 11:27:16); the import step 7 s A, 6 s B. `da0b66f` removes line 96 of `requirements.txt`
+  (`python-multipart==0.0.29`) and changes nothing else, exactly the spec's find/replace (checked by applying it to
+  the parent's file): ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 2,616 to
+  2,591 bytes. The revert restores the parent tree exactly (`0148d86`). `main` and `origin/main` are both at
+  `86b7eb2`; no `wip-` branch is left locally or on origin.
