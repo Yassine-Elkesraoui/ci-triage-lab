@@ -1,4 +1,4 @@
-aiohappyeyeballs==2.6.1
+aiohappyeyeballs==2.6.1 --hash=sha256:2c63888f28f004817e6ddce7a7ace732f6fadfa7e5c15b629362da5cc13da58a
 aiohttp==3.13.5
 aiosignal==1.4.0
 annotated-doc==0.0.4
