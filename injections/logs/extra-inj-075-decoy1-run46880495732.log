@@ -1,0 +1,175 @@
+﻿2026-12-02T12:22:52.0635832Z Current runner version: '2.338.2'
+2026-12-02T12:22:52.0663966Z ##[group]Runner Image Provisioner
+2026-12-02T12:22:52.0665039Z Hosted Compute Agent
+2026-12-02T12:22:52.0665674Z Version: 20261111.635
+2026-12-02T12:22:52.0666338Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-02T12:22:52.0667214Z Build Date: 2026-11-11T01:49:01Z
+2026-12-02T12:22:52.0667955Z Worker ID: {a1e62ae5-a09e-4d65-9292-78dd395b3228}
+2026-12-02T12:22:52.0669209Z Region: northcentralus
+2026-12-02T12:22:52.0669875Z Cloud: Azure
+2026-12-02T12:22:52.0670502Z ##[endgroup]
+2026-12-02T12:22:52.0672076Z ##[group]Operating System
+2026-12-02T12:22:52.0672756Z Ubuntu
+2026-12-02T12:22:52.0673435Z 26.04.1
+2026-12-02T12:22:52.0674001Z LTS
+2026-12-02T12:22:52.0674539Z ##[endgroup]
+2026-12-02T12:22:52.0675231Z ##[group]Runner Image
+2026-12-02T12:22:52.0675871Z Image: ubuntu-26.04
+2026-12-02T12:22:52.0676514Z Version: 20261122.9.1
+2026-12-02T12:22:52.0677918Z Included Software: https://github.com/actions/runner-images/blob/ubuntu26/20261122.9/images/ubuntu/Ubuntu2604-Readme.md
+2026-12-02T12:22:52.0680291Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu26%2F20261122.9
+2026-12-02T12:22:52.0681353Z ##[endgroup]
+2026-12-02T12:22:52.0682694Z ##[group]GITHUB_TOKEN Permissions
+2026-12-02T12:22:52.0685168Z Contents: read
+2026-12-02T12:22:52.0685895Z Metadata: read
+2026-12-02T12:22:52.0686505Z Packages: read
+2026-12-02T12:22:52.0687132Z ##[endgroup]
+2026-12-02T12:22:52.0689954Z Secret source: Actions
+2026-12-02T12:22:52.0690953Z Cache mode: write
+2026-12-02T12:22:52.0692022Z Prepare workflow directory
+2026-12-02T12:22:52.1054657Z Prepare all required actions
+2026-12-02T12:22:52.1130218Z Getting action download info
+2026-12-02T12:22:52.4184791Z Download action repository 'actions/checkout@v5' (SHA:fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09)
+2026-12-02T12:22:52.6080717Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+2026-12-02T12:22:52.8087610Z Complete job name: Import & route smoke tests
+2026-12-02T12:22:52.8989264Z ##[group]Run actions/checkout@v5
+2026-12-02T12:22:52.8990363Z with:
+2026-12-02T12:22:52.8990892Z   repository: Yassine-Elkesraoui/ci-triage-lab
+2026-12-02T12:22:52.8994880Z   token: ***
+2026-12-02T12:22:52.8995342Z   ssh-strict: true
+2026-12-02T12:22:52.8995810Z   ssh-user: git
+2026-12-02T12:22:52.8996282Z   persist-credentials: true
+2026-12-02T12:22:52.8996793Z   clean: true
+2026-12-02T12:22:52.8997263Z   sparse-checkout-cone-mode: true
+2026-12-02T12:22:52.8997812Z   fetch-depth: 1
+2026-12-02T12:22:52.8998272Z   fetch-tags: false
+2026-12-02T12:22:52.8999004Z   show-progress: true
+2026-12-02T12:22:52.8999466Z   lfs: false
+2026-12-02T12:22:52.8999907Z   submodules: false
+2026-12-02T12:22:52.9000380Z   set-safe-directory: true
+2026-12-02T12:22:52.9000912Z   allow-unsafe-pr-checkout: false
+2026-12-02T12:22:52.9001700Z ##[endgroup]
+2026-12-02T12:22:53.3478892Z Syncing repository: Yassine-Elkesraoui/ci-triage-lab
+2026-12-02T12:22:53.3482161Z ##[group]Getting Git version info
+2026-12-02T12:22:53.3483622Z Working directory is '/home/runner/work/ci-triage-lab/ci-triage-lab'
+2026-12-02T12:22:53.3485488Z [command]/usr/bin/git version
+2026-12-02T12:22:53.3486337Z git version 2.56.1
+2026-12-02T12:22:53.3506847Z ##[endgroup]
+2026-12-02T12:22:53.3526753Z Temporarily overriding HOME='/home/runner/work/_temp/2df76829-5edb-451e-9dd4-e4b0512d550e' before making global git config changes
+2026-12-02T12:22:53.3529288Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T12:22:53.3532513Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-12-02T12:22:53.3593730Z Deleting the contents of '/home/runner/work/ci-triage-lab/ci-triage-lab'
+2026-12-02T12:22:53.3599419Z ##[group]Initializing the repository
+2026-12-02T12:22:53.3604226Z [command]/usr/bin/git init /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-12-02T12:22:53.3708630Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-02T12:22:53.3710824Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-02T12:22:53.3712574Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-02T12:22:53.3713837Z hint: call:
+2026-12-02T12:22:53.3714546Z hint:
+2026-12-02T12:22:53.3715409Z hint: 	git config --global init.defaultBranch <name>
+2026-12-02T12:22:53.3716454Z hint:
+2026-12-02T12:22:53.3717419Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-02T12:22:53.3719108Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-02T12:22:53.3720366Z hint:
+2026-12-02T12:22:53.3721082Z hint: 	git branch -m <name>
+2026-12-02T12:22:53.3721911Z hint:
+2026-12-02T12:22:53.3722960Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-02T12:22:53.3724737Z Initialized empty Git repository in /home/runner/work/ci-triage-lab/ci-triage-lab/.git/
+2026-12-02T12:22:53.3731559Z [command]/usr/bin/git remote add origin https://github.com/Yassine-Elkesraoui/ci-triage-lab
+2026-12-02T12:22:53.3801726Z ##[endgroup]
+2026-12-02T12:22:53.3803103Z ##[group]Disabling automatic garbage collection
+2026-12-02T12:22:53.3805197Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-02T12:22:53.3850333Z ##[endgroup]
+2026-12-02T12:22:53.3851660Z ##[group]Setting up auth
+2026-12-02T12:22:53.3860788Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T12:22:53.3910997Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T12:22:53.4373340Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T12:22:53.4423081Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T12:22:53.4733648Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T12:22:53.4773399Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T12:22:53.5079962Z [command]/usr/bin/git config --local http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-02T12:22:53.5126744Z ##[endgroup]
+2026-12-02T12:22:53.5127859Z ##[group]Fetching the repository
+2026-12-02T12:22:53.5186292Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +f66a020b08b4cfe3759c928cf29e5cb293ffbeb0:refs/remotes/origin/main
+2026-12-02T12:22:53.9772026Z From https://github.com/Yassine-Elkesraoui/ci-triage-lab
+2026-12-02T12:22:53.9773945Z  * [new ref]         f66a020b08b4cfe3759c928cf29e5cb293ffbeb0 -> origin/main
+2026-12-02T12:22:53.9779078Z ##[endgroup]
+2026-12-02T12:22:53.9780808Z ##[group]Determining the checkout info
+2026-12-02T12:22:53.9782602Z ##[endgroup]
+2026-12-02T12:22:53.9786965Z [command]/usr/bin/git sparse-checkout disable
+2026-12-02T12:22:53.9841246Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-02T12:22:53.9877488Z ##[group]Checking out the ref
+2026-12-02T12:22:53.9878939Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-02T12:22:54.0525992Z Switched to a new branch 'main'
+2026-12-02T12:22:54.0536306Z branch 'main' set up to track 'origin/main'.
+2026-12-02T12:22:54.0540902Z ##[endgroup]
+2026-12-02T12:22:54.0593382Z [command]/usr/bin/git log -1 --format=%H
+2026-12-02T12:22:54.0622245Z f66a020b08b4cfe3759c928cf29e5cb293ffbeb0
+2026-12-02T12:22:54.0979266Z ##[group]Run actions/setup-python@v6
+2026-12-02T12:22:54.0980106Z with:
+2026-12-02T12:22:54.0980701Z   python-version: 3.11
+2026-12-02T12:22:54.0981339Z   cache: pip
+2026-12-02T12:22:54.0982081Z   check-latest: false
+2026-12-02T12:22:54.0986516Z   token: ***
+2026-12-02T12:22:54.0987373Z   update-environment: true
+2026-12-02T12:22:54.0988059Z   allow-prereleases: false
+2026-12-02T12:22:54.0988882Z   freethreaded: false
+2026-12-02T12:22:54.0989515Z ##[endgroup]
+2026-12-02T12:22:54.2379464Z ##[group]Installed versions
+2026-12-02T12:22:54.2483613Z Successfully set up CPython (3.11.18)
+2026-12-02T12:22:54.2485105Z ##[endgroup]
+2026-12-02T12:22:54.3837788Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+2026-12-02T12:22:54.6176395Z /home/runner/.cache/pip
+2026-12-02T12:22:54.7678100Z Cache hit for restore-key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-dbe230f9d87a6d91083b6af49d38f9640cb454cc41da5faa8c543f0cf86b9093
+2026-12-02T12:22:55.9457223Z Received 134217728 of 2856191359 (4.7%), 128.0 MBs/sec
+2026-12-02T12:22:56.9464955Z Received 327155712 of 2856191359 (11.5%), 155.9 MBs/sec
+2026-12-02T12:22:57.9472084Z Received 536870912 of 2856191359 (18.8%), 170.6 MBs/sec
+2026-12-02T12:22:58.9477336Z Received 805306368 of 2856191359 (28.2%), 191.9 MBs/sec
+2026-12-02T12:22:59.9485056Z Received 1065353216 of 2856191359 (37.3%), 203.1 MBs/sec
+2026-12-02T12:23:00.9494570Z Received 1291845632 of 2856191359 (45.2%), 205.2 MBs/sec
+2026-12-02T12:23:01.9497272Z Received 1476395008 of 2856191359 (51.7%), 201.0 MBs/sec
+2026-12-02T12:23:02.9515228Z Received 1690304512 of 2856191359 (59.2%), 201.3 MBs/sec
+2026-12-02T12:23:03.9516129Z Received 1837105152 of 2856191359 (64.3%), 194.5 MBs/sec
+2026-12-02T12:23:04.9521921Z Received 2051014656 of 2856191359 (71.8%), 195.5 MBs/sec
+2026-12-02T12:23:05.9546582Z Received 2273312768 of 2856191359 (79.6%), 196.9 MBs/sec
+2026-12-02T12:23:06.9591786Z Received 2487222272 of 2856191359 (87.1%), 197.5 MBs/sec
+2026-12-02T12:23:07.9593443Z Received 2684354560 of 2856191359 (94.0%), 196.7 MBs/sec
+2026-12-02T12:23:08.8249576Z Received 2856191359 of 2856191359 (100.0%), 196.3 MBs/sec
+2026-12-02T12:23:08.8250405Z Cache Size: ~2724 MB (2856191359 B)
+2026-12-02T12:23:08.8408736Z [command]/usr/bin/tar -xf /home/runner/work/_temp/ceea926c-e7ca-43a2-8d4c-f858673a236b/cache.tzst -P -C /home/runner/work/ci-triage-lab/ci-triage-lab --use-compress-program unzstd
+2026-12-02T12:23:13.8558191Z Cache restored successfully
+2026-12-02T12:23:13.9879824Z Cache restored from key: setup-python-Linux-x64-26.04-Ubuntu-python-3.11.18-pip-dbe230f9d87a6d91083b6af49d38f9640cb454cc41da5faa8c543f0cf86b9093
+2026-12-02T12:23:14.1184512Z ##[group]Run pip install -r requirements.txt
+2026-12-02T12:23:14.1185028Z [36;1mpip install -r requirements.txt[0m
+2026-12-02T12:23:14.1229115Z shell: /usr/bin/bash -e {0}
+2026-12-02T12:23:14.1229414Z env:
+2026-12-02T12:23:14.1229716Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:23:14.1230205Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+2026-12-02T12:23:14.1230657Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:23:14.1231051Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:23:14.1231454Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+2026-12-02T12:23:14.1231873Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+2026-12-02T12:23:14.1232213Z ##[endgroup]
+2026-12-02T12:23:14.8279270Z Collecting aiohappyeyeballs==2.6.1 (from -r requirements.txt (line 1))
+2026-12-02T12:23:14.8296789Z   Using cached aiohappyeyeballs-2.6.1-py3-none-any.whl (15 kB)
+2026-12-02T12:23:14.8305132Z ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE. If you have updated the package versions, please update the hashes. Otherwise, examine the package contents carefully; someone may have tampered with them.
+2026-12-02T12:23:14.8307875Z     aiohappyeyeballs==2.6.1 from https://files.pythonhosted.org/packages/0f/15/5bf3b99495fb160b63f95972b81750f18f7f4e02ad051373b669d17d44f2/aiohappyeyeballs-2.6.1-py3-none-any.whl (from -r requirements.txt (line 1)):
+2026-12-02T12:23:14.8309734Z         Expected sha256 2c63888f28f004817e6ddce7a7ace732f6fadfa7e5c15b629362da5cc13da58a
+2026-12-02T12:23:14.8310615Z              Got        f349ba8f4b75cb25c99c5c2d84e997e485204d2902a9597802b0371f09331fb8
+2026-12-02T12:23:14.8311810Z 
+2026-12-02T12:23:14.8694237Z ##[error]Process completed with exit code 1.
+2026-12-02T12:23:14.8850161Z Post job cleanup.
+2026-12-02T12:23:14.9865994Z [command]/usr/bin/git version
+2026-12-02T12:23:14.9912769Z git version 2.56.1
+2026-12-02T12:23:14.9955885Z Temporarily overriding HOME='/home/runner/work/_temp/b57a0cda-f35a-494c-8162-ef1a74d00a26' before making global git config changes
+2026-12-02T12:23:14.9957421Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-02T12:23:14.9963737Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/ci-triage-lab/ci-triage-lab
+2026-12-02T12:23:15.0022029Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-02T12:23:15.0071617Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-02T12:23:15.0501701Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-02T12:23:15.0545332Z http.https://github.com/.extraheader
+2026-12-02T12:23:15.0557637Z [command]/usr/bin/git config --local --unset-all http.https://github.com/.extraheader
+2026-12-02T12:23:15.0597305Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-02T12:23:15.1003757Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-02T12:23:15.1066494Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-02T12:23:15.1580200Z Cleaning up orphan processes

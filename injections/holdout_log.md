@@ -1264,3 +1264,56 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 810 to 877 bytes. The revert restores the
   parent tree exactly (`6ec8d77`). `main` and `origin/main` are both at `bb339ff`; no `wip-` branch is left
   locally or on origin.
+
+## 2026-12-02 12:22 UTC: slot 30/30, inj-075 [dependency], decoy, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-075.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-075.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `8e53671` (harness code unchanged since `bd588d8`).
+- Commits: injection `c7d0a5f` (parent `8e53671`), committed on `wip-2bd8a1` and pushed to `main`;
+  discarded/recreated `f66a020` (decoy attempt), recreated as `c7d0a5f` with the same tree (`e684ffb`), parent,
+  message and author date (12:22:43), and a new committer date (12:22:43 to 12:30:02); revert `bfa036d`
+- Runs: triaged 46881718598 F; decoy 46880495732 F; discarded none; parent (force-back) 46880622119 P (13 passed);
+  verification none. Revert run 46881859478 P (smoke and docker both success, docker done 12:37:44).
+- Result: match=Y, outcomes=F, extras=decoy:F,parent:P, attempts=2 (the decoy attempt plus the triaged commit;
+  this slot was run once). Console summary `inj-075 dependency mode=decoy outcomes=F extras=decoy:F,parent:P
+  attempts=2 match=Y`, exit 0.
+- Unexpected: one download-vs-cached difference from the spec notes (plan vs reality, below), allowed by the
+  standing procedure of 2026-11-28 15:06 UTC. Otherwise as predicted. Both logs fail as the spec notes predict:
+  `smoke` job, steps 1-3 succeeded (checkout of the run's own sha; setup-python set up CPython 3.11.18 and restored
+  the pip cache, same key in both), step 4 `Install dependencies` (`pip install -r requirements.txt`) failed,
+  steps 5-6 skipped; `docker` skipped; no pytest output, so `failed`/`passed` are null in the record. pip prints
+  `Collecting aiohappyeyeballs==2.6.1 (from -r requirements.txt (line 1))`, `Using cached
+  aiohappyeyeballs-2.6.1-py3-none-any.whl (15 kB)`, then `ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE
+  REQUIREMENTS FILE. ...`, the wheel's URL, `Expected sha256 2c63888f28f004817e6ddce7a7ace732f6fadfa7e5c15b629362da5cc13da58a`
+  and `Got f349ba8f4b75cb25c99c5c2d84e997e485204d2902a9597802b0371f09331fb8`, and `##[error]Process completed
+  with exit code 1.` No other package is collected, and neither log contains `Hashes are required in
+  --require-hashes mode` or `missing from some requirements`, so the case shows the intended mismatch, not the
+  missing-hashes error the notes warn about. Every run is a `push` run on `main` with `run_attempt` 1; run numbers
+  373 (decoy), 374 (P), 375 (triaged), 376 (revert), no gap.
+  Lines compared by hand (decoy vs triaged; the whole `Install dependencies` section from `Run pip install` to
+  `##[error]`, timestamps stripped, the step's environment lines left out): identical. With timestamps stripped,
+  the two logs (14,269 bytes / 175 lines decoy, 14,521 bytes / 178 lines triaged) differ in worker id, region
+  (decoy northcentralus, triaged centralus, both Azure; same runner image release `ubuntu26/20261122.9`), temp
+  paths, the checked-out sha and the cache-restore progress lines (14 vs 17). Both logs check out their own sha,
+  and both saved logs are byte-identical to the fetched job logs. The logs are short because pip stops on the
+  first requirement, before installing anything. Smoke job 25 s decoy (12:22:51 to 12:23:16), 35 s triaged
+  (12:30:11 to 12:30:46), most of it the pip-cache restore; the install step 0 s and 2 s.
+  **Plan vs reality.** The spec notes say aiohappyeyeballs "is resolved and downloaded first". In CI it is resolved
+  first but not downloaded: pip takes the wheel from the pip cache that setup-python restores (`Using cached`).
+  The hash pip computes is that of the cached wheel, from the same `files.pythonhosted.org` URL the log names. The
+  failing job and step, the failing package and the cause (a stale hash under hash-checking mode) match the notes,
+  so this falls under the standing procedure of 2026-11-28 15:06 UTC (download vs cached lines).
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds except for the line above: the `--hash`
+  option switches pip into hash-checking mode; aiohappyeyeballs, the first requirement, fails with `THESE PACKAGES
+  DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE.` and `Expected sha256 2c63888f28f0... Got ...`; fails at
+  `Install dependencies`; no pytest summary. The hash in the commit equals `random.Random(20261123).getrandbits(256)`
+  as `%064x`, as the notes say. Wrong: "downloaded" (cached in CI, above).
+  `c7d0a5f` changes line 1 of `requirements.txt` only (`aiohappyeyeballs==2.6.1` to `aiohappyeyeballs==2.6.1
+  --hash=sha256:2c63888f...`), exactly the spec's find/replace (checked by applying it to the parent's file):
+  ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 2,616 to 2,695 bytes. The
+  revert restores the parent tree exactly (`034cffd`). `main` and `origin/main` are both at `bfa036d`; no `wip-`
+  branch is left locally or on origin.
+- All 30 slots of the sealed order now have an entry. The offline checks of the standing procedures of
+  2026-11-24 21:01 and 23:55 UTC, the decoy audit and the v1.1 append to `runs-main.json` (entry of 2026-11-21
+  01:12 UTC) come next; none of them is run here.

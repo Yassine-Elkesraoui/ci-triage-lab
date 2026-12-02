@@ -1,0 +1,94 @@
+{
+  "id": "inj-075",
+  "category": "dependency",
+  "commit": "c7d0a5f",
+  "run_id": "46881718598",
+  "job_id": "143462245410",
+  "target_file": "requirements.txt",
+  "mutation": "aiohappyeyeballs==2.6.1 -> aiohappyeyeballs==2.6.1 --hash=sha256:2c63888f28f004817e6ddce7a7ace732f6fadfa7e5c15b629362da5cc13da58a",
+  "expected_failing_tests": [],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-075.log",
+  "observed": {
+    "failed": null,
+    "passed": null,
+    "errors": null,
+    "failing_step": "Install dependencies",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-12-02T12:30:11Z",
+    "job_completed_at": "2026-12-02T12:30:46Z",
+    "duration_s": 35,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46881718598",
+        "commit": "c7d0a5f",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/inj-075.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. Any --hash option switches pip into hash-checking (--require-hashes) mode. aiohappyeyeballs is the first requirement in the file, so it is resolved and downloaded first, and pip stops on it with 'ERROR: THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE.' and 'Expected sha256 2c63888f28f0... Got ...'. If pip instead reports 'Hashes are required in --require-hashes mode, but they are missing from some requirements' for another package first, the case does not show the intended mismatch: verify locally with a scratch venv before CI, and change the spec rather than accept that log. The hash is a fixed fake value drawn from random.Random(20261123).getrandbits(256). Fails at 'Install dependencies'; no pytest summary.",
+  "holdout": {
+    "version": "1.1",
+    "family": "a hash mismatch under --require-hashes",
+    "mode": "decoy",
+    "branch": "wip-2bd8a1",
+    "commit_message": "Update requirements.txt",
+    "same_commit_rerun": null,
+    "decoy": true,
+    "parent_commit": "8e53671f84f5b15aa6879cd999b3d407502f8f68",
+    "injection_commit_full": "c7d0a5f60e8cf56e397cc748c4a840d96ef518ec",
+    "attempts": 2,
+    "same_commit_signatures": null,
+    "extra_runs": [
+      {
+        "role": "decoy",
+        "attempt": 1,
+        "run_id": "46880495732",
+        "commit": "f66a020",
+        "commit_full": "f66a020b08b4cfe3759c928cf29e5cb293ffbeb0",
+        "created_at": "2026-12-02T12:22:48Z",
+        "conclusion": "failure",
+        "outcome": "F",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": null,
+        "passed": null,
+        "log_file": "injections/logs/extra-inj-075-decoy1-run46880495732.log"
+      },
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46880622119",
+        "commit": "8e53671",
+        "commit_full": "8e53671f84f5b15aa6879cd999b3d407502f8f68",
+        "created_at": "2026-12-02T12:23:34Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}
