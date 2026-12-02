@@ -23,8 +23,6 @@ jobs:
       - name: Run smoke tests
         timeout-minutes: 3
         run: python -m pytest tests -v
-      - name: Summarise evaluation results
-        run: ./stats.py
 
   docker:
     name: Docker image builds
