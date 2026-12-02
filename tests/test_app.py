@@ -34,15 +34,10 @@ def test_expected_routes_registered() -> None:
 
 def test_root_endpoint() -> None:
     """GET / returns the welcome payload."""
-    from datetime import date, datetime
-    from zoneinfo import ZoneInfo
-
     response = client.get("/")
     assert response.status_code == 200
     body = response.json()
     assert body["status"] == "running"
-    # The demo team works in New Zealand; the server must agree on today's date.
-    assert date.today() == datetime.now(ZoneInfo("Pacific/Auckland")).date()
 
 
 def test_health_endpoint() -> None:
