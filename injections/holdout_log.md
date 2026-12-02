@@ -1191,3 +1191,35 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   the parent's file): ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 2,616 to
   2,591 bytes. The revert restores the parent tree exactly (`0148d86`). `main` and `origin/main` are both at
   `86b7eb2`; no `wip-` branch is left locally or on origin.
+
+## 2026-12-02 11:40 UTC: slot 28/30, inj-077 [environment], single, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-077.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-077.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `3b7e109` (harness code unchanged since `bd588d8`).
+- Commits: injection `a1dd7f1` (parent `3b7e109`), committed on `wip-7f7695` and pushed to `main`;
+  discarded/recreated none; revert `872f2c2`
+- Runs: triaged 46873606939 F; decoy none; discarded none; parent (force-back) none; verification none. Revert
+  run 46873954582 P (smoke and docker both success, docker done 11:49:15). One push: 46873606939 is the only run
+  on `a1dd7f1` (`push`, `run_attempt` 1); run numbers 365 (triaged), 366 (revert), no gap.
+- Result: match=Y, outcomes=F, extras=none, attempts=1. Console summary `inj-077 environment mode=single
+  outcomes=F extras=none attempts=1 match=Y`, exit 0.
+- Unexpected: nothing. The log fails as the spec notes predict: `smoke` job, steps 1-4 succeeded (checkout of
+  `a1dd7f1`; setup-python set up CPython 3.11.18 and restored the pip cache; `Install dependencies` ended with
+  `Successfully installed ...`), step 5 `App imports on a clean machine` failed, step 6 `Run smoke tests` skipped;
+  `docker` skipped. The import step prints `Traceback (most recent call last):`, `File "<string>", line 1, in
+  <module>`, `ModuleNotFoundError: No module named 'api'`, then `##[error]Process completed with exit code 1.`;
+  the traceback has no frame from the repository, so the failure is at the first import, before any project code
+  runs. No pytest output, so `failed`/`passed` are null in the record. Smoke job 118 s (11:41:03 to 11:43:01); the
+  import step under 1 s. Log 71,689 bytes / 670 lines, region us-west-2 (AWS), runner image release
+  `ubuntu26/20261129.15` (newer than the 20261122.9.1 of the previous slots; no effect on the failure), 33
+  cache-restore progress lines; byte-identical to the fetched job log.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: with `working-directory: api`,
+  `python -c` runs with `api/` as the current directory and fails with `ModuleNotFoundError: No module named
+  'api'`; install passes; `Run smoke tests` is skipped; no pytest summary. No spec prediction turned out wrong, and
+  nothing fell under the standing procedure of 2026-11-28 15:06 UTC.
+  `a1dd7f1` adds one line, `working-directory: api`, after line 21 (`- name: App imports on a clean machine`) of
+  `.github/workflows/ci.yml`, before its `run:` line, and changes nothing else, exactly the spec's find/replace
+  (checked by applying it to the parent's file): ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is
+  `core.autocrlf` at checkout), 810 to 841 bytes. The revert restores the parent tree exactly (`eb895e3`). `main`
+  and `origin/main` are both at `872f2c2`; no `wip-` branch is left locally or on origin.
