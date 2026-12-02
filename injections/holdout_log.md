@@ -1223,3 +1223,44 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   (checked by applying it to the parent's file): ASCII, no BOM, stored with LF (`i/lf`; `w/crlf` is
   `core.autocrlf` at checkout), 810 to 841 bytes. The revert restores the parent tree exactly (`eb895e3`). `main`
   and `origin/main` are both at `872f2c2`; no `wip-` branch is left locally or on origin.
+
+## 2026-12-02 11:56 UTC: slot 29/30, inj-079 [environment], decoy, attempt 1 of this slot
+- Command: `.\.venv\Scripts\python.exe -u injections\run_injection.py injections\specs\inj-079.json` (default
+  `--wait-for-green 15`), run by Claude Code in the background with all output written to
+  `C:\Users\Pitbull\Documents\holdout-console\inj-079.txt` (outside the repo). The exit code was captured by the
+  wrapping shell and is not in that file. Harness commit `3ac5f75` (harness code unchanged since `bd588d8`).
+- Commits: injection `b71ebe8` (parent `3ac5f75`), committed on `wip-7e02ff` and pushed to `main`;
+  discarded/recreated `027d579` (decoy attempt), recreated as `b71ebe8` with the same tree (`41aacc7`), parent,
+  message and author date (11:56:57), and a new committer date (11:56:57 to 12:05:59); revert `bb339ff`
+- Runs: triaged 46877723490 F; decoy 46876238227 F; discarded none; parent (force-back) 46876569214 P (13 passed);
+  verification none. Revert run 46878130354 P (smoke and docker both success, docker done 12:15:44).
+- Result: match=Y, outcomes=F, extras=decoy:F,parent:P, attempts=2 (the decoy attempt plus the triaged commit;
+  this slot was run once). Console summary `inj-079 environment mode=decoy outcomes=F extras=decoy:F,parent:P
+  attempts=2 match=Y`, exit 0.
+- Unexpected: nothing. The harness's pre-run check printed `inj-079: stats.py is tracked as 100644` (plan section
+  2); `git ls-tree b71ebe8 stats.py` shows the same mode and blob (`3fc498c`). Both logs fail as the spec notes
+  predict: `smoke` job, steps 1-6 succeeded (the import step printed `CLEAN IMPORT OK`; `Run smoke tests` ended
+  `13 passed`), the new step 7 `Summarise evaluation results` failed; `docker` skipped. The step prints
+  `/home/runner/work/_temp/<uuid>.sh: line 1: ./stats.py: Permission denied`, then `##[error]Process completed
+  with exit code 126.`, so bash refused to execute the file and `stats.py` never ran. The record has `failed` 0,
+  `passed` 13 and `failing_step` `Summarise evaluation results` (`failing_step_inferred` false). Every run is a
+  `push` run on `main` with `run_attempt` 1; run numbers 368 (decoy), 369 (P), 370 (triaged), 371 (revert), no gap.
+  Lines compared by hand (decoy vs triaged; `ERROR`, `##[error]`, `Permission denied`, `stats.py`, pytest
+  summary, `CLEAN IMPORT` and step-name lines, timestamps stripped, the runner's temp script name and the pytest
+  duration masked): identical. pytest took 5.53 s decoy and 4.31 s triaged. With timestamps stripped, the two logs
+  (73,866 bytes / 694 lines decoy, 73,691 bytes / 692 lines triaged) differ in worker id, runner image release
+  (decoy `ubuntu26/20261129.15`, triaged `ubuntu26/20261122.9`; both eastus2, Azure), temp paths, the checked-out
+  sha and the cache-restore progress lines (12 vs 10). Both logs check out their own sha, and both saved logs are
+  byte-identical to the fetched job logs. Smoke job 113 s decoy (11:57:05 to 11:58:58), 122 s triaged (12:06:08
+  to 12:08:10); the failing step under 1 s in both.
+  **Spec prediction (standing procedure of 2026-11-24 23:55 UTC).** Holds: the checkout has no execute bit, bash
+  fails with `./stats.py: Permission denied` (prefixed by the script path and `line 1:`, as in the local check),
+  exit code 126, before `stats.py` runs; pytest runs first and passes (13 passed), so the job fails after a green
+  test summary; failing step `Summarise evaluation results`. No spec prediction turned out wrong, and nothing fell
+  under the standing procedure of 2026-11-28 15:06 UTC.
+  `b71ebe8` adds the spec's two lines (`- name: Summarise evaluation results`, `run: ./stats.py`) after line 25
+  (`run: python -m pytest tests -v`) of `.github/workflows/ci.yml`, before the blank line and `docker:`, and
+  changes nothing else, exactly the spec's find/replace (checked by applying it to the parent's file): ASCII, no
+  BOM, stored with LF (`i/lf`; `w/crlf` is `core.autocrlf` at checkout), 810 to 877 bytes. The revert restores the
+  parent tree exactly (`6ec8d77`). `main` and `origin/main` are both at `bb339ff`; no `wip-` branch is left
+  locally or on origin.

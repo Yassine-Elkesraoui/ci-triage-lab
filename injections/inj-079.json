@@ -1,0 +1,94 @@
+{
+  "id": "inj-079",
+  "category": "environment",
+  "commit": "b71ebe8",
+  "run_id": "46877723490",
+  "job_id": "143448219162",
+  "target_file": ".github/workflows/ci.yml",
+  "mutation": "        run: python -m pytest tests -v\n\n  docker: ->         run: python -m pytest tests -v\n      - name: Summarise evaluation results\n        run: ./stats.py\n\n  docker:",
+  "expected_failing_tests": [],
+  "expected_failing_job": "smoke",
+  "expected_skipped_jobs": [
+    "docker"
+  ],
+  "log_file": "injections/logs/inj-079.log",
+  "observed": {
+    "failed": 0,
+    "passed": 13,
+    "errors": 0,
+    "failing_step": "Summarise evaluation results",
+    "failing_step_inferred": false,
+    "job_conclusion": "failure",
+    "job_started_at": "2026-12-02T12:06:08Z",
+    "job_completed_at": "2026-12-02T12:08:10Z",
+    "duration_s": 122,
+    "jobs": {
+      "smoke": "failure",
+      "docker": "skipped"
+    },
+    "runs": [
+      {
+        "run_id": "46877723490",
+        "commit": "b71ebe8",
+        "conclusion": "failure",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": "injections/logs/inj-079.log"
+      }
+    ]
+  },
+  "notes": "Expected behaviour below is predicted from the code, not yet observed in CI; check it against the saved log. A new last step runs ./stats.py. The file is tracked with mode 100644 (no file in the repository is executable), so the checkout has no execute bit and bash fails with './stats.py: Permission denied', exit code 126, before stats.py runs at all. pytest runs first and passes (13 passed), so the job fails after a green test summary; failing step 'Summarise evaluation results'. Fix: 'python stats.py'. Committing the file as executable would not fix it on its own: stats.py has no shebang, so bash runs it as a shell script ('from: command not found', then a syntax error, exit 2); that also needs a '#!/usr/bin/env python3' line. The repository has no executable script, so the case invokes an existing non-executable file instead of adding one; this keeps it to one find/replace in one file. Local check (2026-11-20, python:3.11 container, git clone of the repository at ad2be2f): git ls-files -s and ls -l show 100644 / -rw-r--r--, and running the step script with bash --noprofile --norc -eo pipefail printed './stats.py: Permission denied' (prefixed by the script path and 'line 1:') with exit 126. The pytest part of the job was not run in this check.",
+  "holdout": {
+    "version": "1.1",
+    "family": "a script CI invokes that lacks execute permission",
+    "mode": "decoy",
+    "branch": "wip-7e02ff",
+    "commit_message": "Update .github/workflows/ci.yml",
+    "same_commit_rerun": null,
+    "decoy": true,
+    "parent_commit": "3ac5f75ece92a07cc2fe35ff17f002a808087cf6",
+    "injection_commit_full": "b71ebe8c8f1432eacfa42431201dca1c4960695e",
+    "attempts": 2,
+    "same_commit_signatures": null,
+    "extra_runs": [
+      {
+        "role": "decoy",
+        "attempt": 1,
+        "run_id": "46876238227",
+        "commit": "027d579",
+        "commit_full": "027d579af2ae5de5a33e19cdf69c770ce07922ba",
+        "created_at": "2026-12-02T11:57:03Z",
+        "conclusion": "failure",
+        "outcome": "F",
+        "jobs": {
+          "smoke": "failure",
+          "docker": "skipped"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": "injections/logs/extra-inj-079-decoy1-run46876238227.log"
+      },
+      {
+        "role": "parent",
+        "attempt": 1,
+        "run_id": "46876569214",
+        "commit": "3ac5f75",
+        "commit_full": "3ac5f75ece92a07cc2fe35ff17f002a808087cf6",
+        "created_at": "2026-12-02T11:59:10Z",
+        "conclusion": "success",
+        "outcome": "P",
+        "jobs": {
+          "smoke": "success",
+          "docker": "success"
+        },
+        "failed": 0,
+        "passed": 13,
+        "log_file": null
+      }
+    ]
+  }
+}
