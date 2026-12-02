@@ -23,7 +23,8 @@ baseline runs and run-number gaps. They are appended after the v1.0 entries, so 
 record present every output is byte-identical to the v1.0 build. Run-number gaps need the
 v1.1 runs appended to ``api/runs-main.json`` (by ``maintenance/snapshot_api.py`` once all 30
 cases are recorded); until then they are reported as not available. Every audit checks that
-the v1.0 part of ``runs-main.json`` is byte-identical (``runs_listing.v10_problems``).
+the v1.0 part of ``runs-main.json`` is byte-identical (``runs_listing.v10_problems``) and that
+the appended page ends at its cut-off run (``runs_listing.v11_problems``).
 
 Per-run outcomes are derived from each run's job conclusions with the same
 rule as ``run_injection.compare()`` at job level: F = only the expected job
@@ -288,7 +289,8 @@ def audit(
                                   f"differ from expected {expected_tests}")
 
     if RUNS_MAIN_PATH.is_file():
-        errors += [f"{problem}" for problem in runs_listing.v10_problems(load_json(RUNS_MAIN_PATH))]
+        listing = load_json(RUNS_MAIN_PATH)
+        errors += [f"{problem}" for problem in runs_listing.v10_problems(listing) + runs_listing.v11_problems(listing)]
     else:
         errors.append(f"{rel(RUNS_MAIN_PATH)} is missing")
     holdout_errors, holdout_warnings, holdout_logs = audit_holdout(records, specs, entries, categories)

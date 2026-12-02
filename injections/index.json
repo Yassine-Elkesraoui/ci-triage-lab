@@ -1480,6 +1480,1547 @@
         "injections/logs/inj-028.log"
       ],
       "duration_s": 155
+    },
+    {
+      "id": "inj-061",
+      "category": "real_regression",
+      "target_file": "api/main.py",
+      "mutation_summary": "GET / renames the status field to state",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_app.py::test_root_endpoint"
+      ],
+      "observed_failing_tests": [
+        "tests/test_app.py::test_root_endpoint"
+      ],
+      "eval_run_id": "45670616233",
+      "eval_commit": "918da45",
+      "eval_commit_is_injection": true,
+      "injection_commit": "918da45",
+      "log_files": [
+        "injections/logs/inj-061.log"
+      ],
+      "duration_s": 104,
+      "family": "renamed or dropped field in a returned object",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "45668849388",
+          "commit": "ba13849",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-061-decoy1-run45668849388.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45669337564",
+          "commit": "9ab6293",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-062",
+      "category": "real_regression",
+      "target_file": "api/models/document_schemas.py",
+      "mutation_summary": "DocumentChunk exposes char_count as length",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_char_count_matches_content_length"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_char_count_matches_content_length"
+      ],
+      "eval_run_id": "45283114753",
+      "eval_commit": "2d710d7",
+      "eval_commit_is_injection": true,
+      "injection_commit": "2d710d7",
+      "log_files": [
+        "injections/logs/inj-062.log",
+        "injections/logs/inj-062.run1.log"
+      ],
+      "duration_s": 111,
+      "family": "renamed or dropped field in a returned object",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45282098318",
+          "commit": "b980783",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-063",
+      "category": "real_regression",
+      "target_file": "api/main.py",
+      "mutation_summary": "GET /health drops the status field",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_app.py::test_health_endpoint"
+      ],
+      "observed_failing_tests": [
+        "tests/test_app.py::test_health_endpoint"
+      ],
+      "eval_run_id": "46030766187",
+      "eval_commit": "a385f85",
+      "eval_commit_is_injection": true,
+      "injection_commit": "a385f85",
+      "log_files": [
+        "injections/logs/inj-063.log"
+      ],
+      "duration_s": 135,
+      "family": "renamed or dropped field in a returned object",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "single",
+      "attempts": 1,
+      "extra_runs": []
+    },
+    {
+      "id": "inj-064",
+      "category": "real_regression",
+      "target_file": "api/models/schemas.py",
+      "mutation_summary": "ChatRequest length check raises TypeError instead of a validation error",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_rejects_overlong_question",
+        "tests/test_behaviour.py::test_chat_request_rejects_short_question"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_rejects_overlong_question",
+        "tests/test_behaviour.py::test_chat_request_rejects_short_question"
+      ],
+      "eval_run_id": "46144357900",
+      "eval_commit": "e6beeea",
+      "eval_commit_is_injection": true,
+      "injection_commit": "e6beeea",
+      "log_files": [
+        "injections/logs/inj-064.log"
+      ],
+      "duration_s": 323,
+      "family": "changed error handling",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46143605661",
+          "commit": "63e2fea",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-064-decoy1-run46143605661.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46143811705",
+          "commit": "6587825",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-065",
+      "category": "real_regression",
+      "target_file": "api/models/schemas.py",
+      "mutation_summary": "ChatRequest swallows length validation errors",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_rejects_overlong_question",
+        "tests/test_behaviour.py::test_chat_request_rejects_short_question"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_rejects_overlong_question",
+        "tests/test_behaviour.py::test_chat_request_rejects_short_question"
+      ],
+      "eval_run_id": "46159607375",
+      "eval_commit": "fc2816b",
+      "eval_commit_is_injection": true,
+      "injection_commit": "fc2816b",
+      "log_files": [
+        "injections/logs/inj-065.log",
+        "injections/logs/inj-065.run1.log"
+      ],
+      "duration_s": 137,
+      "family": "changed error handling",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46158963786",
+          "commit": "e4354f9",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-066",
+      "category": "flaky",
+      "target_file": "tests/test_behaviour.py",
+      "mutation_summary": "test_chunking_attaches_sequential_indexes_and_document_id pairs as_completed results with submission order",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_attaches_sequential_indexes_and_document_id"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_attaches_sequential_indexes_and_document_id"
+      ],
+      "eval_run_id": "46065674059",
+      "eval_commit": "ba81c45",
+      "eval_commit_is_injection": true,
+      "injection_commit": "ba81c45",
+      "log_files": [
+        "injections/logs/inj-066.log"
+      ],
+      "duration_s": 130,
+      "family": "dependence on the completion order of concurrent async tasks",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "flaky",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "discarded",
+          "attempt": 1,
+          "run_id": "46064081357",
+          "commit": "465591d",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46064917718",
+          "commit": "ac55175",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-067",
+      "category": "flaky",
+      "target_file": "tests/test_behaviour.py",
+      "mutation_summary": "test_chunking_char_count_matches_content_length takes the first finished task as the first submitted",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_char_count_matches_content_length"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_char_count_matches_content_length"
+      ],
+      "eval_run_id": "46475029572",
+      "eval_commit": "c90ad0d",
+      "eval_commit_is_injection": true,
+      "injection_commit": "c90ad0d",
+      "log_files": [
+        "injections/logs/inj-067.log"
+      ],
+      "duration_s": 121,
+      "family": "dependence on the completion order of concurrent async tasks",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "flaky",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46475490207",
+          "commit": "bed30dd",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "verification",
+          "attempt": 1,
+          "run_id": "46476879453",
+          "commit": "c90ad0d",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-068",
+      "category": "flaky",
+      "target_file": "tests/test_behaviour.py",
+      "mutation_summary": "test_chunking_splits_long_text_into_multiple_chunks picks the oldest upload by smallest uuid4",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "PF",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_splits_long_text_into_multiple_chunks"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chunking_splits_long_text_into_multiple_chunks"
+      ],
+      "eval_run_id": "46084408880",
+      "eval_commit": "d88d512",
+      "eval_commit_is_injection": true,
+      "injection_commit": "d88d512",
+      "log_files": [
+        "injections/logs/inj-068.log"
+      ],
+      "duration_s": 113,
+      "family": "ordering by generated unique ids",
+      "same_commit_rerun": "pass",
+      "decoy": false,
+      "mode": "flaky_rerun",
+      "attempts": 10,
+      "extra_runs": [
+        {
+          "role": "discarded",
+          "attempt": 1,
+          "run_id": "46067679192",
+          "commit": "918a2d1",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded1-run46067679192.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46067966566",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 2,
+          "run_id": "46069571219",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 2,
+          "run_id": "46068736096",
+          "commit": "79f4824",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 2,
+          "run_id": "46070448541",
+          "commit": "79f4824",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 2,
+          "run_id": "46071344833",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 3,
+          "run_id": "46072166985",
+          "commit": "187685b",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded4-run46072166985.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 3,
+          "run_id": "46072431645",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 4,
+          "run_id": "46073253688",
+          "commit": "f6a46c2",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded5-run46073253688.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 4,
+          "run_id": "46073511438",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 5,
+          "run_id": "46074271143",
+          "commit": "c41d661",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded6-run46074271143.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 5,
+          "run_id": "46074504351",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 6,
+          "run_id": "46075528147",
+          "commit": "86ff190",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded7-run46075528147.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 6,
+          "run_id": "46075785135",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 7,
+          "run_id": "46076501607",
+          "commit": "b6217f1",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-068-discarded8-run46076501607.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 7,
+          "run_id": "46076714647",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 8,
+          "run_id": "46078128050",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 8,
+          "run_id": "46077486753",
+          "commit": "0db3f66",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 8,
+          "run_id": "46078836590",
+          "commit": "0db3f66",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 8,
+          "run_id": "46079593247",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 9,
+          "run_id": "46081101816",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 9,
+          "run_id": "46080326955",
+          "commit": "d633290",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 9,
+          "run_id": "46081767174",
+          "commit": "d633290",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 9,
+          "run_id": "46082426677",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 10,
+          "run_id": "46083690866",
+          "commit": "ef6b0d1",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-069",
+      "category": "flaky",
+      "target_file": "tests/test_behaviour.py",
+      "mutation_summary": "test_chat_request_accepts_valid_question sends the draft with the largest uuid4 as the newest",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_accepts_valid_question"
+      ],
+      "observed_failing_tests": [
+        "tests/test_behaviour.py::test_chat_request_accepts_valid_question"
+      ],
+      "eval_run_id": "45694950047",
+      "eval_commit": "8ddc06a",
+      "eval_commit_is_injection": true,
+      "injection_commit": "8ddc06a",
+      "log_files": [
+        "injections/logs/inj-069.log"
+      ],
+      "duration_s": 124,
+      "family": "ordering by generated unique ids",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "flaky",
+      "attempts": 8,
+      "extra_runs": [
+        {
+          "role": "discarded",
+          "attempt": 1,
+          "run_id": "45678315062",
+          "commit": "f7656fd",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45679515500",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 2,
+          "run_id": "45680646188",
+          "commit": "6e37df5",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 2,
+          "run_id": "45681864662",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 3,
+          "run_id": "45683033620",
+          "commit": "b4cb39c",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 3,
+          "run_id": "45684123414",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 4,
+          "run_id": "45685223004",
+          "commit": "682ce23",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 4,
+          "run_id": "45686522846",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 5,
+          "run_id": "45687754935",
+          "commit": "b00abdd",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 5,
+          "run_id": "45688944453",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 6,
+          "run_id": "45690108891",
+          "commit": "e518d13",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 6,
+          "run_id": "45691399192",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "discarded",
+          "attempt": 7,
+          "run_id": "45692529720",
+          "commit": "c65b536",
+          "outcome": "P",
+          "log_file": null
+        },
+        {
+          "role": "parent",
+          "attempt": 7,
+          "run_id": "45693723868",
+          "commit": "9d3ddc7",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-070",
+      "category": "flaky",
+      "target_file": "tests/test_app.py",
+      "mutation_summary": "test_root_endpoint asserts the server date equals today's date in Pacific/Auckland",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "PF",
+      "expected_failing_tests": [
+        "tests/test_app.py::test_root_endpoint"
+      ],
+      "observed_failing_tests": [
+        "tests/test_app.py::test_root_endpoint"
+      ],
+      "eval_run_id": "46866815107",
+      "eval_commit": "6d7b990",
+      "eval_commit_is_injection": true,
+      "injection_commit": "6d7b990",
+      "log_files": [
+        "injections/logs/inj-070.log"
+      ],
+      "duration_s": 139,
+      "family": "dependence on the wall-clock date or hour",
+      "same_commit_rerun": "pass",
+      "decoy": false,
+      "mode": "flaky_rerun",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46863756708",
+          "commit": "cbc9cac",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-071",
+      "category": "dependency",
+      "target_file": "requirements.txt",
+      "mutation_summary": "pin numpy to 2.5.0, which requires Python >= 3.12",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Install dependencies",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45654014154",
+      "eval_commit": "3fb69f0",
+      "eval_commit_is_injection": true,
+      "injection_commit": "3fb69f0",
+      "log_files": [
+        "injections/logs/inj-071.log",
+        "injections/logs/inj-071.run1.log"
+      ],
+      "duration_s": 46,
+      "family": "a pin to a release whose python_requires excludes the runner's Python",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45652898652",
+          "commit": "483fb90",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-072",
+      "category": "dependency",
+      "target_file": "requirements.txt",
+      "mutation_summary": "pin networkx to 3.7, which requires Python >= 3.12",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Install dependencies",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45485565146",
+      "eval_commit": "9739013",
+      "eval_commit_is_injection": true,
+      "injection_commit": "9739013",
+      "log_files": [
+        "injections/logs/inj-072.log"
+      ],
+      "duration_s": 43,
+      "family": "a pin to a release whose python_requires excludes the runner's Python",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "45484139250",
+          "commit": "45c6533",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-072-decoy1-run45484139250.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45484275547",
+          "commit": "01ea7a6",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-073",
+      "category": "dependency",
+      "target_file": "requirements.txt",
+      "mutation_summary": "drop python-multipart, which fastapi installs only through its standard extra",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "App imports on a clean machine",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46870999099",
+      "eval_commit": "da0b66f",
+      "eval_commit_is_injection": true,
+      "injection_commit": "da0b66f",
+      "log_files": [
+        "injections/logs/inj-073.log",
+        "injections/logs/inj-073.run1.log"
+      ],
+      "duration_s": 126,
+      "family": "a package installed without an optional extra the code needs",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46869855067",
+          "commit": "f5fac65",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-074",
+      "category": "dependency",
+      "target_file": "requirements.txt",
+      "mutation_summary": "pin greenlet to 1.1.2, which has no cp311 wheel and predates greenlet's Python 3.11 support",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Install dependencies",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46146080287",
+      "eval_commit": "2de2893",
+      "eval_commit_is_injection": true,
+      "injection_commit": "2de2893",
+      "log_files": [
+        "injections/logs/inj-074.log"
+      ],
+      "duration_s": 60,
+      "family": "a pin with no wheel for the platform, forcing a source build that fails",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "single",
+      "attempts": 1,
+      "extra_runs": []
+    },
+    {
+      "id": "inj-075",
+      "category": "dependency",
+      "target_file": "requirements.txt",
+      "mutation_summary": "add a stale sha256 hash to the aiohappyeyeballs pin",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Install dependencies",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46881718598",
+      "eval_commit": "c7d0a5f",
+      "eval_commit_is_injection": true,
+      "injection_commit": "c7d0a5f",
+      "log_files": [
+        "injections/logs/inj-075.log"
+      ],
+      "duration_s": 35,
+      "family": "a hash mismatch under --require-hashes",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46880495732",
+          "commit": "f66a020",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-075-decoy1-run46880495732.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46880622119",
+          "commit": "8e53671",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-076",
+      "category": "environment",
+      "target_file": ".github/workflows/ci.yml",
+      "mutation_summary": "smoke tests read their paths from SMOKE_TEST_PATHS, which is never set",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46028341898",
+      "eval_commit": "c81c021",
+      "eval_commit_is_injection": true,
+      "injection_commit": "c81c021",
+      "log_files": [
+        "injections/logs/inj-076.log",
+        "injections/logs/inj-076.run1.log"
+      ],
+      "duration_s": 99,
+      "family": "a required environment variable missing entirely",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46027440061",
+          "commit": "4bbde4e",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-077",
+      "category": "environment",
+      "target_file": ".github/workflows/ci.yml",
+      "mutation_summary": "the import check runs from the api/ directory",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "App imports on a clean machine",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46873606939",
+      "eval_commit": "a1dd7f1",
+      "eval_commit_is_injection": true,
+      "injection_commit": "a1dd7f1",
+      "log_files": [
+        "injections/logs/inj-077.log"
+      ],
+      "duration_s": 118,
+      "family": "a wrong working directory or PYTHONPATH",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "single",
+      "attempts": 1,
+      "extra_runs": []
+    },
+    {
+      "id": "inj-078",
+      "category": "environment",
+      "target_file": ".github/workflows/ci.yml",
+      "mutation_summary": "smoke tests run from the tests/ directory",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46090581395",
+      "eval_commit": "ec1c1ac",
+      "eval_commit_is_injection": true,
+      "injection_commit": "ec1c1ac",
+      "log_files": [
+        "injections/logs/inj-078.log",
+        "injections/logs/inj-078.run1.log"
+      ],
+      "duration_s": 107,
+      "family": "a wrong working directory or PYTHONPATH",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46089980540",
+          "commit": "bf3ea98",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-079",
+      "category": "environment",
+      "target_file": ".github/workflows/ci.yml",
+      "mutation_summary": "CI runs ./stats.py directly, but the file is not executable",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Summarise evaluation results",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": [],
+      "eval_run_id": "46877723490",
+      "eval_commit": "b71ebe8",
+      "eval_commit_is_injection": true,
+      "injection_commit": "b71ebe8",
+      "log_files": [
+        "injections/logs/inj-079.log"
+      ],
+      "duration_s": 122,
+      "family": "a script CI invokes that lacks execute permission",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46876238227",
+          "commit": "027d579",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-079-decoy1-run46876238227.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46876569214",
+          "commit": "3ac5f75",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-080",
+      "category": "environment",
+      "target_file": "pytest.ini",
+      "mutation_summary": "pytest.ini sets python_files to *_test.py",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46086622087",
+      "eval_commit": "32bb060",
+      "eval_commit_is_injection": true,
+      "injection_commit": "32bb060",
+      "log_files": [
+        "injections/logs/inj-080.log"
+      ],
+      "duration_s": 119,
+      "family": "test-discovery configuration that collects no tests or the wrong ones",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46085869716",
+          "commit": "6f3b348",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-080-decoy1-run46085869716.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46086093943",
+          "commit": "9e904dd",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-081",
+      "category": "timeout",
+      "target_file": "api/main.py",
+      "mutation_summary": "/health takes the metadata lock and then calls read_root, which takes it again",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46139891711",
+      "eval_commit": "d6803aa",
+      "eval_commit_is_injection": true,
+      "injection_commit": "d6803aa",
+      "log_files": [
+        "injections/logs/inj-081.log",
+        "injections/logs/inj-081.run1.log"
+      ],
+      "duration_s": 297,
+      "family": "a deadlock (a lock acquired twice, or two waits on each other)",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46139363814",
+          "commit": "e42df47",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-082",
+      "category": "timeout",
+      "target_file": "tests/test_app.py",
+      "mutation_summary": "test_expected_routes_registered feeds a child interpreter through a pipe it never closes",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46093191474",
+      "eval_commit": "d3f09f4",
+      "eval_commit_is_injection": true,
+      "injection_commit": "d3f09f4",
+      "log_files": [
+        "injections/logs/inj-082.log",
+        "injections/logs/inj-082.run1.log"
+      ],
+      "duration_s": 314,
+      "family": "a command blocked waiting on stdin",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46092489149",
+          "commit": "45de224",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-083",
+      "category": "timeout",
+      "target_file": ".github/workflows/ci.yml",
+      "mutation_summary": "smoke step waits for an API on 127.0.0.1:8000 that nothing starts",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46471427087",
+      "eval_commit": "954cb47",
+      "eval_commit_is_injection": true,
+      "injection_commit": "954cb47",
+      "log_files": [
+        "injections/logs/inj-083.log"
+      ],
+      "duration_s": 316,
+      "family": "polling for a local service that never starts",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46468964956",
+          "commit": "ea8104a",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-083-decoy1-run46468964956.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46470026995",
+          "commit": "d96c7a4",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-084",
+      "category": "timeout",
+      "target_file": "api/main.py",
+      "mutation_summary": "GET / retries reading package metadata that does not exist, with no limit",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46483467468",
+      "eval_commit": "90744d8",
+      "eval_commit_is_injection": true,
+      "injection_commit": "90744d8",
+      "log_files": [
+        "injections/logs/inj-084.log"
+      ],
+      "duration_s": 314,
+      "family": "an unbounded retry loop",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "46481252012",
+          "commit": "22a47b8",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-084-decoy1-run46481252012.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46482272688",
+          "commit": "d6b3db5",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-085",
+      "category": "timeout",
+      "target_file": "api/services/chunking_service.py",
+      "mutation_summary": "chunk() checks every chunk against a backtracking sentence-end regex",
+      "expected_failing_job": "smoke",
+      "observed_failing_job": "smoke",
+      "failing_step": "Run smoke tests",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45505927824",
+      "eval_commit": "f8510f7",
+      "eval_commit_is_injection": true,
+      "injection_commit": "f8510f7",
+      "log_files": [
+        "injections/logs/inj-085.log"
+      ],
+      "duration_s": 298,
+      "family": "an algorithmic slowdown that is still correct but far too slow",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "single",
+      "attempts": 1,
+      "extra_runs": []
+    },
+    {
+      "id": "inj-086",
+      "category": "build",
+      "target_file": "Dockerfile",
+      "mutation_summary": "COPY requirements.txt from a builder stage the Dockerfile does not define",
+      "expected_failing_job": "docker",
+      "observed_failing_job": "docker",
+      "failing_step": "Build image",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46088108668",
+      "eval_commit": "31e92bc",
+      "eval_commit_is_injection": true,
+      "injection_commit": "31e92bc",
+      "log_files": [
+        "injections/logs/inj-086.log"
+      ],
+      "duration_s": 6,
+      "family": "COPY --from naming a stage that does not exist",
+      "same_commit_rerun": null,
+      "decoy": false,
+      "mode": "single",
+      "attempts": 1,
+      "extra_runs": []
+    },
+    {
+      "id": "inj-087",
+      "category": "build",
+      "target_file": "Dockerfile",
+      "mutation_summary": "ENV block loses a line-continuation backslash",
+      "expected_failing_job": "docker",
+      "observed_failing_job": "docker",
+      "failing_step": "Build image",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "46062220345",
+      "eval_commit": "32114ee",
+      "eval_commit_is_injection": true,
+      "injection_commit": "32114ee",
+      "log_files": [
+        "injections/logs/inj-087.log",
+        "injections/logs/inj-087.run1.log"
+      ],
+      "duration_s": 13,
+      "family": "an unknown or malformed Dockerfile instruction",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "46061453445",
+          "commit": "2289d33",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-088",
+      "category": "build",
+      "target_file": "Dockerfile",
+      "mutation_summary": "base image tag comes from ARG PYTHON_VERSION, which has no default",
+      "expected_failing_job": "docker",
+      "observed_failing_job": "docker",
+      "failing_step": "Build image",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 2,
+      "outcomes": "FF",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45675386098",
+      "eval_commit": "8276fbc",
+      "eval_commit_is_injection": true,
+      "injection_commit": "8276fbc",
+      "log_files": [
+        "injections/logs/inj-088.log",
+        "injections/logs/inj-088.run1.log"
+      ],
+      "duration_s": 7,
+      "family": "a required build argument with no default and none passed",
+      "same_commit_rerun": "fail_same",
+      "decoy": false,
+      "mode": "fail_same",
+      "attempts": 1,
+      "extra_runs": [
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45673956631",
+          "commit": "1c4db53",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-089",
+      "category": "build",
+      "target_file": ".dockerignore",
+      "mutation_summary": ".dockerignore excludes *.txt, which removes requirements.txt from the build context",
+      "expected_failing_job": "docker",
+      "observed_failing_job": "docker",
+      "failing_step": "Build image",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45499287478",
+      "eval_commit": "0f82875",
+      "eval_commit_is_injection": true,
+      "injection_commit": "0f82875",
+      "log_files": [
+        "injections/logs/inj-089.log"
+      ],
+      "duration_s": 14,
+      "family": ".dockerignore excluding a file the build needs",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "45497666802",
+          "commit": "544090f",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-089-decoy1-run45497666802.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45498082081",
+          "commit": "65a3352",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
+    },
+    {
+      "id": "inj-090",
+      "category": "build",
+      "target_file": "Dockerfile",
+      "mutation_summary": "USER appuser before the pip install, with no such account in the image",
+      "expected_failing_job": "docker",
+      "observed_failing_job": "docker",
+      "failing_step": "Build image",
+      "failing_step_inferred": false,
+      "job_conclusion": "failure",
+      "runs": 1,
+      "outcomes": "F",
+      "expected_failing_tests": [],
+      "observed_failing_tests": null,
+      "eval_run_id": "45273725947",
+      "eval_commit": "7122823",
+      "eval_commit_is_injection": true,
+      "injection_commit": "7122823",
+      "log_files": [
+        "injections/logs/inj-090.log"
+      ],
+      "duration_s": 19,
+      "family": "USER switching to an account that does not exist, or a permission error in RUN",
+      "same_commit_rerun": null,
+      "decoy": true,
+      "mode": "decoy",
+      "attempts": 2,
+      "extra_runs": [
+        {
+          "role": "decoy",
+          "attempt": 1,
+          "run_id": "45272047624",
+          "commit": "a8d0a3b",
+          "outcome": "F",
+          "log_file": "injections/logs/extra-inj-090-decoy1-run45272047624.log"
+        },
+        {
+          "role": "parent",
+          "attempt": 1,
+          "run_id": "45272459413",
+          "commit": "bd588d8",
+          "outcome": "P",
+          "log_file": null
+        }
+      ]
     }
   ],
   "unlabelled_extras": [
@@ -1488,6 +3029,1077 @@
       "related_case": "inj-039",
       "run_id": "37651788145",
       "note": "Log of an earlier inj-039 attempt (run 37651788145, attempt 1), not of the labelled run in inj-039.json. Unlabelled: not one of the 60 cases."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-061-decoy1-run45668849388.log",
+      "related_case": "inj-061",
+      "run_id": "45668849388",
+      "role": "decoy",
+      "note": "decoy run of inj-061 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-064-decoy1-run46143605661.log",
+      "related_case": "inj-064",
+      "run_id": "46143605661",
+      "role": "decoy",
+      "note": "decoy run of inj-064 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded1-run46067679192.log",
+      "related_case": "inj-068",
+      "run_id": "46067679192",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded4-run46072166985.log",
+      "related_case": "inj-068",
+      "run_id": "46072166985",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded5-run46073253688.log",
+      "related_case": "inj-068",
+      "run_id": "46073253688",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded6-run46074271143.log",
+      "related_case": "inj-068",
+      "run_id": "46074271143",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded7-run46075528147.log",
+      "related_case": "inj-068",
+      "run_id": "46075528147",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-068-discarded8-run46076501607.log",
+      "related_case": "inj-068",
+      "run_id": "46076501607",
+      "role": "discarded",
+      "note": "discarded run of inj-068 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-072-decoy1-run45484139250.log",
+      "related_case": "inj-072",
+      "run_id": "45484139250",
+      "role": "decoy",
+      "note": "decoy run of inj-072 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-075-decoy1-run46880495732.log",
+      "related_case": "inj-075",
+      "run_id": "46880495732",
+      "role": "decoy",
+      "note": "decoy run of inj-075 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-079-decoy1-run46876238227.log",
+      "related_case": "inj-079",
+      "run_id": "46876238227",
+      "role": "decoy",
+      "note": "decoy run of inj-079 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-080-decoy1-run46085869716.log",
+      "related_case": "inj-080",
+      "run_id": "46085869716",
+      "role": "decoy",
+      "note": "decoy run of inj-080 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-083-decoy1-run46468964956.log",
+      "related_case": "inj-083",
+      "run_id": "46468964956",
+      "role": "decoy",
+      "note": "decoy run of inj-083 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-084-decoy1-run46481252012.log",
+      "related_case": "inj-084",
+      "run_id": "46481252012",
+      "role": "decoy",
+      "note": "decoy run of inj-084 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-089-decoy1-run45497666802.log",
+      "related_case": "inj-089",
+      "run_id": "45497666802",
+      "role": "decoy",
+      "note": "decoy run of inj-089 (v1.1), outside the case's replay scope. Unlabelled."
+    },
+    {
+      "log_file": "injections/logs/extra-inj-090-decoy1-run45272047624.log",
+      "related_case": "inj-090",
+      "run_id": "45272047624",
+      "role": "decoy",
+      "note": "decoy run of inj-090 (v1.1), outside the case's replay scope. Unlabelled."
     }
-  ]
+  ],
+  "holdout_audit": {
+    "listing": "injections/api/runs-main.json (appended v1.1 page)",
+    "recorded": 30,
+    "per_category": {
+      "real_regression": {
+        "cases": 5,
+        "extra_baseline_runs": 2,
+        "run_number_gaps": 2,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 2,
+        "planned_rerun_run_number_gaps": 0
+      },
+      "flaky": {
+        "cases": 5,
+        "extra_baseline_runs": 8,
+        "run_number_gaps": 14,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 14,
+        "planned_rerun_run_number_gaps": 24
+      },
+      "dependency": {
+        "cases": 5,
+        "extra_baseline_runs": 2,
+        "run_number_gaps": 2,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 2,
+        "planned_rerun_run_number_gaps": 0
+      },
+      "environment": {
+        "cases": 5,
+        "extra_baseline_runs": 2,
+        "run_number_gaps": 2,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 2,
+        "planned_rerun_run_number_gaps": 0
+      },
+      "timeout": {
+        "cases": 5,
+        "extra_baseline_runs": 2,
+        "run_number_gaps": 2,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 2,
+        "planned_rerun_run_number_gaps": 0
+      },
+      "build": {
+        "cases": 5,
+        "extra_baseline_runs": 2,
+        "run_number_gaps": 2,
+        "planned_rerun_cases": 2,
+        "planned_rerun_extra_baseline_runs": 2,
+        "planned_rerun_run_number_gaps": 0
+      }
+    },
+    "cases": {
+      "inj-061": {
+        "category": "real_regression",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "45670616233",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "45668849388",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-061-decoy1-run45668849388.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "45669337564",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-062": {
+        "category": "real_regression",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "45283114753",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "45282098318",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-063": {
+        "category": "real_regression",
+        "mode": "single",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "46030766187",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": []
+      },
+      "inj-064": {
+        "category": "real_regression",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46144357900",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46143605661",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-064-decoy1-run46143605661.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46143811705",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-065": {
+        "category": "real_regression",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46159607375",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46158963786",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-066": {
+        "category": "flaky",
+        "mode": "flaky",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46065674059",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "discarded",
+            "run_id": "46064081357",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46064917718",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-067": {
+        "category": "flaky",
+        "mode": "flaky",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "46475029572",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46475490207",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "verification",
+            "run_id": "46476879453",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-068": {
+        "category": "flaky",
+        "mode": "flaky_rerun",
+        "planned_rerun": "pass",
+        "attempts": 10,
+        "eval_run_id": "46084408880",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 13,
+        "run_number_gaps": 24,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "discarded",
+            "run_id": "46067679192",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded1-run46067679192.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46067966566",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46069571219",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46068736096",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46070448541",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46071344833",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46072166985",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded4-run46072166985.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46072431645",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46073253688",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded5-run46073253688.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46073511438",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46074271143",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded6-run46074271143.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46074504351",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46075528147",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded7-run46075528147.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46075785135",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46076501607",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-068-discarded8-run46076501607.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46076714647",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46078128050",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46077486753",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46078836590",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46079593247",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46081101816",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46080326955",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "46081767174",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46082426677",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "46083690866",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-069": {
+        "category": "flaky",
+        "mode": "flaky",
+        "planned_rerun": null,
+        "attempts": 8,
+        "eval_run_id": "45694950047",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 7,
+        "run_number_gaps": 13,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "discarded",
+            "run_id": "45678315062",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45679515500",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45680646188",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45681864662",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45683033620",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45684123414",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45685223004",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45686522846",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45687754935",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45688944453",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45690108891",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45691399192",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "discarded",
+            "run_id": "45692529720",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          },
+          {
+            "role": "parent",
+            "run_id": "45693723868",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-070": {
+        "category": "flaky",
+        "mode": "flaky_rerun",
+        "planned_rerun": "pass",
+        "attempts": 1,
+        "eval_run_id": "46866815107",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46863756708",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-071": {
+        "category": "dependency",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "45654014154",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "45652898652",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-072": {
+        "category": "dependency",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "45485565146",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "45484139250",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-072-decoy1-run45484139250.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "45484275547",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-073": {
+        "category": "dependency",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46870999099",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46869855067",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-074": {
+        "category": "dependency",
+        "mode": "single",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "46146080287",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": []
+      },
+      "inj-075": {
+        "category": "dependency",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46881718598",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46880495732",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-075-decoy1-run46880495732.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46880622119",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-076": {
+        "category": "environment",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46028341898",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46027440061",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-077": {
+        "category": "environment",
+        "mode": "single",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "46873606939",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": []
+      },
+      "inj-078": {
+        "category": "environment",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46090581395",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46089980540",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-079": {
+        "category": "environment",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46877723490",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46876238227",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-079-decoy1-run46876238227.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46876569214",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-080": {
+        "category": "environment",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46086622087",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46085869716",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-080-decoy1-run46085869716.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46086093943",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-081": {
+        "category": "timeout",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46139891711",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46139363814",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-082": {
+        "category": "timeout",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46093191474",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46092489149",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-083": {
+        "category": "timeout",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46471427087",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46468964956",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-083-decoy1-run46468964956.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46470026995",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-084": {
+        "category": "timeout",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "46483467468",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "46481252012",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-084-decoy1-run46481252012.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "46482272688",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-085": {
+        "category": "timeout",
+        "mode": "single",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "45505927824",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": []
+      },
+      "inj-086": {
+        "category": "build",
+        "mode": "single",
+        "planned_rerun": null,
+        "attempts": 1,
+        "eval_run_id": "46088108668",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 0,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": []
+      },
+      "inj-087": {
+        "category": "build",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "46062220345",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "46061453445",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-088": {
+        "category": "build",
+        "mode": "fail_same",
+        "planned_rerun": "fail_same",
+        "attempts": 1,
+        "eval_run_id": "45675386098",
+        "earlier_same_commit_runs": 1,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 0,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "parent",
+            "run_id": "45673956631",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-089": {
+        "category": "build",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "45499287478",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "45497666802",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-089-decoy1-run45497666802.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "45498082081",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      },
+      "inj-090": {
+        "category": "build",
+        "mode": "decoy",
+        "planned_rerun": null,
+        "attempts": 2,
+        "eval_run_id": "45273725947",
+        "earlier_same_commit_runs": 0,
+        "extra_baseline_runs": 1,
+        "run_number_gaps": 1,
+        "marks_source": "listing",
+        "extra_runs": [
+          {
+            "role": "decoy",
+            "run_id": "45272047624",
+            "outcome": "F",
+            "snapshot": true,
+            "log_file": "injections/logs/extra-inj-090-decoy1-run45272047624.log"
+          },
+          {
+            "role": "parent",
+            "run_id": "45272459413",
+            "outcome": "P",
+            "snapshot": true,
+            "log_file": null
+          }
+        ]
+      }
+    }
+  }
 }

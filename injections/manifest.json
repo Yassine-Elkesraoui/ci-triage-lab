@@ -566,6 +566,286 @@
       "logs": [
         "injections/logs/inj-060.log"
       ]
+    },
+    {
+      "id": "inj-061",
+      "category": "real_regression",
+      "record": "injections/inj-061.json",
+      "spec": "injections/specs/inj-061.json",
+      "logs": [
+        "injections/logs/inj-061.log"
+      ]
+    },
+    {
+      "id": "inj-062",
+      "category": "real_regression",
+      "record": "injections/inj-062.json",
+      "spec": "injections/specs/inj-062.json",
+      "logs": [
+        "injections/logs/inj-062.log",
+        "injections/logs/inj-062.run1.log"
+      ]
+    },
+    {
+      "id": "inj-063",
+      "category": "real_regression",
+      "record": "injections/inj-063.json",
+      "spec": "injections/specs/inj-063.json",
+      "logs": [
+        "injections/logs/inj-063.log"
+      ]
+    },
+    {
+      "id": "inj-064",
+      "category": "real_regression",
+      "record": "injections/inj-064.json",
+      "spec": "injections/specs/inj-064.json",
+      "logs": [
+        "injections/logs/inj-064.log"
+      ]
+    },
+    {
+      "id": "inj-065",
+      "category": "real_regression",
+      "record": "injections/inj-065.json",
+      "spec": "injections/specs/inj-065.json",
+      "logs": [
+        "injections/logs/inj-065.log",
+        "injections/logs/inj-065.run1.log"
+      ]
+    },
+    {
+      "id": "inj-066",
+      "category": "flaky",
+      "record": "injections/inj-066.json",
+      "spec": "injections/specs/inj-066.json",
+      "logs": [
+        "injections/logs/inj-066.log"
+      ]
+    },
+    {
+      "id": "inj-067",
+      "category": "flaky",
+      "record": "injections/inj-067.json",
+      "spec": "injections/specs/inj-067.json",
+      "logs": [
+        "injections/logs/inj-067.log"
+      ]
+    },
+    {
+      "id": "inj-068",
+      "category": "flaky",
+      "record": "injections/inj-068.json",
+      "spec": "injections/specs/inj-068.json",
+      "logs": [
+        "injections/logs/inj-068.log"
+      ]
+    },
+    {
+      "id": "inj-069",
+      "category": "flaky",
+      "record": "injections/inj-069.json",
+      "spec": "injections/specs/inj-069.json",
+      "logs": [
+        "injections/logs/inj-069.log"
+      ]
+    },
+    {
+      "id": "inj-070",
+      "category": "flaky",
+      "record": "injections/inj-070.json",
+      "spec": "injections/specs/inj-070.json",
+      "logs": [
+        "injections/logs/inj-070.log"
+      ]
+    },
+    {
+      "id": "inj-071",
+      "category": "dependency",
+      "record": "injections/inj-071.json",
+      "spec": "injections/specs/inj-071.json",
+      "logs": [
+        "injections/logs/inj-071.log",
+        "injections/logs/inj-071.run1.log"
+      ]
+    },
+    {
+      "id": "inj-072",
+      "category": "dependency",
+      "record": "injections/inj-072.json",
+      "spec": "injections/specs/inj-072.json",
+      "logs": [
+        "injections/logs/inj-072.log"
+      ]
+    },
+    {
+      "id": "inj-073",
+      "category": "dependency",
+      "record": "injections/inj-073.json",
+      "spec": "injections/specs/inj-073.json",
+      "logs": [
+        "injections/logs/inj-073.log",
+        "injections/logs/inj-073.run1.log"
+      ]
+    },
+    {
+      "id": "inj-074",
+      "category": "dependency",
+      "record": "injections/inj-074.json",
+      "spec": "injections/specs/inj-074.json",
+      "logs": [
+        "injections/logs/inj-074.log"
+      ]
+    },
+    {
+      "id": "inj-075",
+      "category": "dependency",
+      "record": "injections/inj-075.json",
+      "spec": "injections/specs/inj-075.json",
+      "logs": [
+        "injections/logs/inj-075.log"
+      ]
+    },
+    {
+      "id": "inj-076",
+      "category": "environment",
+      "record": "injections/inj-076.json",
+      "spec": "injections/specs/inj-076.json",
+      "logs": [
+        "injections/logs/inj-076.log",
+        "injections/logs/inj-076.run1.log"
+      ]
+    },
+    {
+      "id": "inj-077",
+      "category": "environment",
+      "record": "injections/inj-077.json",
+      "spec": "injections/specs/inj-077.json",
+      "logs": [
+        "injections/logs/inj-077.log"
+      ]
+    },
+    {
+      "id": "inj-078",
+      "category": "environment",
+      "record": "injections/inj-078.json",
+      "spec": "injections/specs/inj-078.json",
+      "logs": [
+        "injections/logs/inj-078.log",
+        "injections/logs/inj-078.run1.log"
+      ]
+    },
+    {
+      "id": "inj-079",
+      "category": "environment",
+      "record": "injections/inj-079.json",
+      "spec": "injections/specs/inj-079.json",
+      "logs": [
+        "injections/logs/inj-079.log"
+      ]
+    },
+    {
+      "id": "inj-080",
+      "category": "environment",
+      "record": "injections/inj-080.json",
+      "spec": "injections/specs/inj-080.json",
+      "logs": [
+        "injections/logs/inj-080.log"
+      ]
+    },
+    {
+      "id": "inj-081",
+      "category": "timeout",
+      "record": "injections/inj-081.json",
+      "spec": "injections/specs/inj-081.json",
+      "logs": [
+        "injections/logs/inj-081.log",
+        "injections/logs/inj-081.run1.log"
+      ]
+    },
+    {
+      "id": "inj-082",
+      "category": "timeout",
+      "record": "injections/inj-082.json",
+      "spec": "injections/specs/inj-082.json",
+      "logs": [
+        "injections/logs/inj-082.log",
+        "injections/logs/inj-082.run1.log"
+      ]
+    },
+    {
+      "id": "inj-083",
+      "category": "timeout",
+      "record": "injections/inj-083.json",
+      "spec": "injections/specs/inj-083.json",
+      "logs": [
+        "injections/logs/inj-083.log"
+      ]
+    },
+    {
+      "id": "inj-084",
+      "category": "timeout",
+      "record": "injections/inj-084.json",
+      "spec": "injections/specs/inj-084.json",
+      "logs": [
+        "injections/logs/inj-084.log"
+      ]
+    },
+    {
+      "id": "inj-085",
+      "category": "timeout",
+      "record": "injections/inj-085.json",
+      "spec": "injections/specs/inj-085.json",
+      "logs": [
+        "injections/logs/inj-085.log"
+      ]
+    },
+    {
+      "id": "inj-086",
+      "category": "build",
+      "record": "injections/inj-086.json",
+      "spec": "injections/specs/inj-086.json",
+      "logs": [
+        "injections/logs/inj-086.log"
+      ]
+    },
+    {
+      "id": "inj-087",
+      "category": "build",
+      "record": "injections/inj-087.json",
+      "spec": "injections/specs/inj-087.json",
+      "logs": [
+        "injections/logs/inj-087.log",
+        "injections/logs/inj-087.run1.log"
+      ]
+    },
+    {
+      "id": "inj-088",
+      "category": "build",
+      "record": "injections/inj-088.json",
+      "spec": "injections/specs/inj-088.json",
+      "logs": [
+        "injections/logs/inj-088.log",
+        "injections/logs/inj-088.run1.log"
+      ]
+    },
+    {
+      "id": "inj-089",
+      "category": "build",
+      "record": "injections/inj-089.json",
+      "spec": "injections/specs/inj-089.json",
+      "logs": [
+        "injections/logs/inj-089.log"
+      ]
+    },
+    {
+      "id": "inj-090",
+      "category": "build",
+      "record": "injections/inj-090.json",
+      "spec": "injections/specs/inj-090.json",
+      "logs": [
+        "injections/logs/inj-090.log"
+      ]
     }
   ]
 }

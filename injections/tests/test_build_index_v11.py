@@ -13,7 +13,7 @@ import build_index
 import holdout_runner as hr
 import runs_listing
 import snapshot_api
-from conftest import LAB, Lab
+from conftest import LAB, PRE_HOLDOUT, Lab
 from test_holdout_runner import PLAN_RUN_ORDER
 
 OUTPUTS = ("index.json", "INDEX.md", "manifest.json")
@@ -27,7 +27,13 @@ FLAKY_SCRIPTS = {  # simulated outcomes of the injection pushes, including disca
 
 
 def committed(name: str) -> bytes:
-    return subprocess.run(["git", "show", f"HEAD:injections/{name}"], cwd=LAB, capture_output=True, check=True).stdout
+    """The file as committed before the holdout (the v1.0 build the tests compare against)."""
+    return subprocess.run(["git", "show", f"{PRE_HOLDOUT}:injections/{name}"], cwd=LAB, capture_output=True,
+                          check=True).stdout
+
+
+def last_run_id(lab: Lab) -> int:
+    return max(lab.gh.runs, key=lambda run_id: (lab.gh.runs[run_id]["created_at"], run_id))
 
 
 def point_build_index_at(monkeypatch: pytest.MonkeyPatch, root: Path) -> None:
@@ -66,7 +72,7 @@ def holdout_lab(lab: Lab, monkeypatch: pytest.MonkeyPatch) -> Lab:
     monkeypatch.setattr(snapshot_api, "INJECTIONS_DIR", lab.root / "injections")
     monkeypatch.setattr(snapshot_api, "API_DIR", lab.root / "injections" / "api")
     monkeypatch.setattr(snapshot_api, "REPO_ROOT", lab.root)
-    assert snapshot_api.main(gh=lab.gh) == 0
+    assert snapshot_api.main(gh=lab.gh, v11_cutoff_run_id=last_run_id(lab)) == 0
     point_build_index_at(monkeypatch, lab.root)
     return lab
 
@@ -161,11 +167,55 @@ def test_append_refuses_to_shadow_or_change_v10(lab: Lab) -> None:
     old_run = listing["pages"][0]["workflow_runs"][0]
     new_run = dict(old_run, id=1, run_number=99999)
     fetched = [{"total_count": 2, "workflow_runs": [new_run, dict(old_run, conclusion="failure")]}]
-    result = runs_listing.append_v11(listing, fetched, "2027-01-01T00:00:00Z")
+    result = runs_listing.append_v11(listing, fetched, "2027-01-01T00:00:00Z", cutoff_run_id=1)
     assert result["pages"][2]["workflow_runs"] == [new_run]  # the re-fetched v1.0 run is not stored
     assert result["v1_1_append"]["v1_0_runs_refetched_not_stored"] == 1
     assert runs_listing.v10_bytes(result) == committed("api/runs-main.json")
     with pytest.raises(ValueError, match="already appended"):
-        runs_listing.append_v11(result, fetched, "2027-01-01T00:00:00Z")
+        runs_listing.append_v11(result, fetched, "2027-01-01T00:00:00Z", cutoff_run_id=1)
     shadowed = dict(result, pages=result["pages"][:2] + [{"total_count": 1, "workflow_runs": [old_run]}])
     assert any("override v1.0 replay data" in p for p in runs_listing.v10_problems(shadowed))
+
+
+def test_append_stops_at_the_cutoff_run(lab: Lab) -> None:
+    listing = json.loads(committed("api/runs-main.json"))
+    old_run = listing["pages"][0]["workflow_runs"][0]
+    first = dict(old_run, id=1, run_number=901, created_at="2027-01-01T10:00:00Z")
+    cutoff = dict(old_run, id=2, run_number=902, created_at="2027-01-01T11:00:00Z")
+    later = dict(old_run, id=3, run_number=903, created_at="2027-01-01T12:00:00Z")
+    fetched = [{"total_count": 3, "workflow_runs": [later, cutoff, first]}]  # newest first, as the API lists them
+    result = runs_listing.append_v11(listing, fetched, "2027-01-02T00:00:00Z", cutoff_run_id=2)
+    assert result["pages"][2]["workflow_runs"] == [cutoff, first]
+    info = result["v1_1_append"]
+    assert (info["cutoff_run_id"], info["runs_after_cutoff_not_stored"], info["runs_appended"]) == (2, 1, 2)
+    assert runs_listing.v11_problems(result) == [] and runs_listing.v10_bytes(result) == committed("api/runs-main.json")
+    with pytest.raises(ValueError, match="cut-off run 9 is not in the fetched listing"):
+        runs_listing.append_v11(listing, fetched, "2027-01-02T00:00:00Z", cutoff_run_id=9)
+
+
+def test_snapshot_api_appends_only_with_a_cutoff(holdout_lab: Lab, monkeypatch: pytest.MonkeyPatch,
+                                                 capsys: pytest.CaptureFixture[str]) -> None:
+    lab = holdout_lab
+    path = lab.root / "injections/api/runs-main.json"
+    path.write_bytes(committed("api/runs-main.json"))  # back to the v1.0 listing
+    assert snapshot_api.main(gh=lab.gh) == 0
+    assert "v1.1 runs not appended (all 30 records exist; pass --v11-cutoff-run" in capsys.readouterr().out
+    assert path.read_bytes() == committed("api/runs-main.json")
+    cutoff = last_run_id(lab)
+    lab.gh.seed_run(lab.git("rev-parse", "HEAD"))  # a run after the holdout's last run
+    assert snapshot_api.main(gh=lab.gh, v11_cutoff_run_id=cutoff) == 0
+    listing = json.loads(path.read_text(encoding="utf-8"))
+    assert listing["v1_1_append"]["runs_after_cutoff_not_stored"] == 1
+    assert max(run["id"] for run in listing["pages"][2]["workflow_runs"]) == cutoff
+
+
+def test_lab_check_flags_a_run_after_the_cutoff(holdout_lab: Lab, capsys: pytest.CaptureFixture[str]) -> None:
+    path = holdout_lab.root / "injections/api/runs-main.json"
+    listing = json.loads(path.read_text(encoding="utf-8"))
+    page = listing["pages"][-1]
+    newest = max(page["workflow_runs"], key=lambda run: (run["created_at"], run["id"]))
+    page["workflow_runs"].insert(0, dict(newest, id=newest["id"] + 1, created_at="2099-01-01T00:00:00Z"))
+    path.write_text(runs_listing.dumps(listing), encoding="utf-8")
+    assert build_index.main() == 1
+    out = capsys.readouterr().out
+    assert "run(s) after the cut-off run" in out and "its total_count is" in out

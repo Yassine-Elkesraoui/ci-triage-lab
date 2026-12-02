@@ -109,3 +109,49 @@ The Docker image failed to build. The Python test job is unaffected.
 ## Unlabelled extras
 
 - `injections/logs/extra-inj-039-attempt1-run37651788145.log`: Log of an earlier inj-039 attempt (run 37651788145, attempt 1), not of the labelled run in inj-039.json. Unlabelled: not one of the 60 cases.
+
+## v1.1 holdout (30 of 30 recorded)
+
+Rerun: *fails same* or *passes* marks the 12 cases with a planned earlier run of the same commit. Extra baseline runs and run-number gaps are the marks that discarded attempts leave (holdout_plan.md section 3); they are reported, not required to be zero. In the category table the rerun cases are counted separately. *n/a*: needs the v1.1 listing.
+
+| ID | Category | Family | Rerun | Mode | Outcomes | Extra runs | Extra baseline runs | Run-number gaps | Eval run | Eval commit | Failing step |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| inj-061 | real_regression | renamed or dropped field in a returned object |  | decoy | `F` | decoy F, parent P | 1 | 1 | 45670616233 | `918da45` | Run smoke tests |
+| inj-062 | real_regression | renamed or dropped field in a returned object | fails same | fail_same | `FF` | parent P | 1 | 0 | 45283114753 | `2d710d7` | Run smoke tests |
+| inj-063 | real_regression | renamed or dropped field in a returned object |  | single | `F` | none | 0 | 0 | 46030766187 | `a385f85` | Run smoke tests |
+| inj-064 | real_regression | changed error handling |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46144357900 | `e6beeea` | Run smoke tests |
+| inj-065 | real_regression | changed error handling | fails same | fail_same | `FF` | parent P | 1 | 0 | 46159607375 | `fc2816b` | Run smoke tests |
+| inj-066 | flaky | dependence on the completion order of concurrent async tasks |  | flaky | `F` | discarded P, parent P | 1 | 1 | 46065674059 | `ba81c45` | Run smoke tests |
+| inj-067 | flaky | dependence on the completion order of concurrent async tasks |  | flaky | `F` | parent P, verification P | 0 | 0 | 46475029572 | `c90ad0d` | Run smoke tests |
+| inj-068 | flaky | ordering by generated unique ids | passes | flaky_rerun | `PF` | discarded F, parent P, parent P, discarded P, discarded P, parent P, discarded F, parent P, discarded F, parent P, discarded F, parent P, discarded F, parent P, discarded F, parent P, parent P, discarded P, discarded P, parent P, parent P, discarded P, discarded P, parent P, parent P | 13 | 24 | 46084408880 | `d88d512` | Run smoke tests |
+| inj-069 | flaky | ordering by generated unique ids |  | flaky | `F` | discarded P, parent P, discarded P, parent P, discarded P, parent P, discarded P, parent P, discarded P, parent P, discarded P, parent P, discarded P, parent P | 7 | 13 | 45694950047 | `8ddc06a` | Run smoke tests |
+| inj-070 | flaky | dependence on the wall-clock date or hour | passes | flaky_rerun | `PF` | parent P | 1 | 0 | 46866815107 | `6d7b990` | Run smoke tests |
+| inj-071 | dependency | a pin to a release whose python_requires excludes the runner's Python | fails same | fail_same | `FF` | parent P | 1 | 0 | 45654014154 | `3fb69f0` | Install dependencies |
+| inj-072 | dependency | a pin to a release whose python_requires excludes the runner's Python |  | decoy | `F` | decoy F, parent P | 1 | 1 | 45485565146 | `9739013` | Install dependencies |
+| inj-073 | dependency | a package installed without an optional extra the code needs | fails same | fail_same | `FF` | parent P | 1 | 0 | 46870999099 | `da0b66f` | App imports on a clean machine |
+| inj-074 | dependency | a pin with no wheel for the platform, forcing a source build that fails |  | single | `F` | none | 0 | 0 | 46146080287 | `2de2893` | Install dependencies |
+| inj-075 | dependency | a hash mismatch under --require-hashes |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46881718598 | `c7d0a5f` | Install dependencies |
+| inj-076 | environment | a required environment variable missing entirely | fails same | fail_same | `FF` | parent P | 1 | 0 | 46028341898 | `c81c021` | Run smoke tests |
+| inj-077 | environment | a wrong working directory or PYTHONPATH |  | single | `F` | none | 0 | 0 | 46873606939 | `a1dd7f1` | App imports on a clean machine |
+| inj-078 | environment | a wrong working directory or PYTHONPATH | fails same | fail_same | `FF` | parent P | 1 | 0 | 46090581395 | `ec1c1ac` | Run smoke tests |
+| inj-079 | environment | a script CI invokes that lacks execute permission |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46877723490 | `b71ebe8` | Summarise evaluation results |
+| inj-080 | environment | test-discovery configuration that collects no tests or the wrong ones |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46086622087 | `32bb060` | Run smoke tests |
+| inj-081 | timeout | a deadlock (a lock acquired twice, or two waits on each other) | fails same | fail_same | `FF` | parent P | 1 | 0 | 46139891711 | `d6803aa` | Run smoke tests |
+| inj-082 | timeout | a command blocked waiting on stdin | fails same | fail_same | `FF` | parent P | 1 | 0 | 46093191474 | `d3f09f4` | Run smoke tests |
+| inj-083 | timeout | polling for a local service that never starts |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46471427087 | `954cb47` | Run smoke tests |
+| inj-084 | timeout | an unbounded retry loop |  | decoy | `F` | decoy F, parent P | 1 | 1 | 46483467468 | `90744d8` | Run smoke tests |
+| inj-085 | timeout | an algorithmic slowdown that is still correct but far too slow |  | single | `F` | none | 0 | 0 | 45505927824 | `f8510f7` | Run smoke tests |
+| inj-086 | build | COPY --from naming a stage that does not exist |  | single | `F` | none | 0 | 0 | 46088108668 | `31e92bc` | Build image |
+| inj-087 | build | an unknown or malformed Dockerfile instruction | fails same | fail_same | `FF` | parent P | 1 | 0 | 46062220345 | `32114ee` | Build image |
+| inj-088 | build | a required build argument with no default and none passed | fails same | fail_same | `FF` | parent P | 1 | 0 | 45675386098 | `8276fbc` | Build image |
+| inj-089 | build | .dockerignore excluding a file the build needs |  | decoy | `F` | decoy F, parent P | 1 | 1 | 45499287478 | `0f82875` | Build image |
+| inj-090 | build | USER switching to an account that does not exist, or a permission error in RUN |  | decoy | `F` | decoy F, parent P | 1 | 1 | 45273725947 | `7122823` | Build image |
+
+| Category | Cases | Extra baseline runs | Run-number gaps | Rerun cases | Their extra baseline runs | Their gaps |
+|---|---|---|---|---|---|---|
+| real_regression | 5 | 2 | 2 | 2 | 2 | 0 |
+| flaky | 5 | 8 | 14 | 2 | 14 | 24 |
+| dependency | 5 | 2 | 2 | 2 | 2 | 0 |
+| environment | 5 | 2 | 2 | 2 | 2 | 0 |
+| timeout | 5 | 2 | 2 | 2 | 2 | 0 |
+| build | 5 | 2 | 2 | 2 | 2 | 0 |

@@ -25,7 +25,10 @@ extra page, with a ``v1_1_append`` section saying how. The v1.0 part stays
 byte-identical: ``runs_listing.v10_problems`` is checked before and after, and
 nothing is written if it fails. This is the one write to an existing snapshot
 file, and it happens once. Before all 30 records exist nothing is fetched, so a
-partial listing can never be appended.
+partial listing can never be appended. The append also needs the cut-off run,
+the last run of the holdout (``--v11-cutoff-run RUN_ID``): runs created after it
+are not stored. Without it the per-run snapshots are still taken and the listing
+is left alone.
 
 Each response body is saved exactly as returned (same keys, order and values),
 pretty-printed with two-space indentation. ``runs-main.json`` wraps the raw
@@ -42,11 +45,12 @@ First run on 2026-10-19.
 
 Usage (from the repository root)::
 
-    python injections/maintenance/snapshot_api.py
+    python injections/maintenance/snapshot_api.py [--v11-cutoff-run RUN_ID]
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import sys
@@ -105,7 +109,7 @@ def referenced_run_ids() -> list[str]:
     return sorted(ids, key=int)
 
 
-def append_v11_listing(gh: "GitHubReadOnly", path: Path, listing: dict[str, Any]) -> str:
+def append_v11_listing(gh: "GitHubReadOnly", path: Path, listing: dict[str, Any], cutoff_run_id: int) -> str:
     """Fetch the main-branch listing again and append the runs that are new since v1.0 (see the docstring)."""
     from datetime import datetime, timezone
 
@@ -119,19 +123,20 @@ def append_v11_listing(gh: "GitHubReadOnly", path: Path, listing: dict[str, Any]
             break
     fetched_at = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     try:
-        result = runs_listing.append_v11(listing, pages, fetched_at)
+        result = runs_listing.append_v11(listing, pages, fetched_at, cutoff_run_id)
     except ValueError as exc:
         raise SystemExit(f"runs-main.json: {exc}") from exc
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(runs_listing.dumps(result), encoding="utf-8")
-    if runs_listing.v10_problems(json.loads(tmp.read_text(encoding="utf-8"))):
+    written = json.loads(tmp.read_text(encoding="utf-8"))
+    if runs_listing.v10_problems(written) or runs_listing.v11_problems(written):
         tmp.unlink()
         raise SystemExit("runs-main.json: the written file fails the v1.0 check; nothing replaced")
     tmp.replace(path)
     info = result[runs_listing.APPEND_KEY]
-    return (f"runs-main.json: appended {info['runs_appended']} v1.1 runs as one page "
-            f"({info['runs_fetched']} fetched, {info['v1_0_runs_refetched_not_stored']} already in v1.0); "
-            "v1.0 part byte-identical")
+    return (f"runs-main.json: appended {info['runs_appended']} v1.1 runs as one page, ending at the cut-off run "
+            f"{cutoff_run_id} ({info['runs_fetched']} fetched, {info['v1_0_runs_refetched_not_stored']} already in "
+            f"v1.0, {info['runs_after_cutoff_not_stored']} after the cut-off); v1.0 part byte-identical")
 
 
 def save(path: Path, data: Any) -> None:
@@ -141,7 +146,7 @@ def save(path: Path, data: Any) -> None:
         handle.write(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
 
 
-def main(gh: "GitHubReadOnly | None" = None) -> int:
+def main(gh: "GitHubReadOnly | None" = None, v11_cutoff_run_id: int | None = None) -> int:
     if gh is None:
         token = os.environ.get("GITHUB_TOKEN")
         if not token:
@@ -196,8 +201,11 @@ def main(gh: "GitHubReadOnly | None" = None) -> int:
             print("runs-main.json: v1.1 runs already appended; not refetched")
         elif v11_recorded < len(V11_IDS):
             print(f"runs-main.json: v1.1 runs not appended yet ({v11_recorded}/30 v1.1 records; appended once all 30 exist)")
+        elif v11_cutoff_run_id is None:
+            print("runs-main.json: v1.1 runs not appended (all 30 records exist; pass --v11-cutoff-run RUN_ID, the "
+                  "last run of the holdout, to append)")
         else:
-            print(append_v11_listing(gh, list_path, listing))
+            print(append_v11_listing(gh, list_path, listing, v11_cutoff_run_id))
 
     print(f"referenced runs: {len(run_ids)} (records + {len(EXTRA_RUN_IDS)} extra)")
     print(f"snapshotted now: {len(saved)}; already present: {len(present)}")
@@ -206,4 +214,7 @@ def main(gh: "GitHubReadOnly | None" = None) -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--v11-cutoff-run", type=int, default=None, metavar="RUN_ID",
+                        help="append the v1.1 runs to runs-main.json, ending at this run (the last run of the holdout)")
+    sys.exit(main(v11_cutoff_run_id=parser.parse_args().v11_cutoff_run))

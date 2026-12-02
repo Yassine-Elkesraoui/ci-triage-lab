@@ -1,0 +1,132 @@
+{
+  "total_count": 2,
+  "jobs": [
+    {
+      "id": 138764870690,
+      "run_id": 45484139250,
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/actions/runs/45484139250",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUmODFc8AAAAgTwfkIg",
+      "head_sha": "45c6533f3c8a8f92be343424a9a1e2cf49d7083a",
+      "url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/actions/jobs/138764870690",
+      "html_url": "https://github.com/Yassine-Elkesraoui/ci-triage-lab/actions/runs/45484139250/job/138764870690",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-11-24T20:45:44Z",
+      "started_at": "2026-11-24T20:45:46Z",
+      "completed_at": "2026-11-24T20:46:15Z",
+      "name": "Import & route smoke tests",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-11-24T20:45:47Z",
+          "completed_at": "2026-11-24T20:45:47Z"
+        },
+        {
+          "name": "Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-11-24T20:45:47Z",
+          "completed_at": "2026-11-24T20:45:48Z"
+        },
+        {
+          "name": "Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-11-24T20:45:48Z",
+          "completed_at": "2026-11-24T20:46:08Z"
+        },
+        {
+          "name": "Install dependencies",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 4,
+          "started_at": "2026-11-24T20:46:08Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        },
+        {
+          "name": "App imports on a clean machine",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 5,
+          "started_at": "2026-11-24T20:46:13Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        },
+        {
+          "name": "Run smoke tests",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 6,
+          "started_at": "2026-11-24T20:46:13Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v6",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 11,
+          "started_at": "2026-11-24T20:46:13Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-11-24T20:46:13Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-11-24T20:46:13Z",
+          "completed_at": "2026-11-24T20:46:13Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/check-runs/138764870690",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000400,
+      "runner_name": "GitHub Actions 1000000400",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 138765188175,
+      "run_id": 45484139250,
+      "workflow_name": "CI",
+      "head_branch": "main",
+      "run_url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/actions/runs/45484139250",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOUmODFc8AAAAgTwy8Tw",
+      "head_sha": "45c6533f3c8a8f92be343424a9a1e2cf49d7083a",
+      "url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/actions/jobs/138765188175",
+      "html_url": "https://github.com/Yassine-Elkesraoui/ci-triage-lab/actions/runs/45484139250/job/138765188175",
+      "status": "completed",
+      "conclusion": "skipped",
+      "created_at": "2026-11-24T20:46:15Z",
+      "started_at": "2026-11-24T20:46:15Z",
+      "completed_at": "2026-11-24T20:46:15Z",
+      "name": "Docker image builds",
+      "steps": [],
+      "check_run_url": "https://api.github.com/repos/Yassine-Elkesraoui/ci-triage-lab/check-runs/138765188175",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": null,
+      "runner_name": null,
+      "runner_group_id": null,
+      "runner_group_name": null
+    }
+  ]
+}

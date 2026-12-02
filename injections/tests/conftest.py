@@ -5,14 +5,15 @@ Run from the repository root::
     python -m pytest injections/tests -q
 
 Nothing here touches the network or the real repository: each test works in a temporary git repository
-cloned from a temporary bare "origin", built from ``git archive HEAD`` of this lab, with GitHub simulated by
-``holdout_runner.SimulatedGitHub``.
+cloned from a temporary bare "origin", built from ``git archive`` of this lab (code at HEAD, lab data as before the
+holdout, ``PRE_HOLDOUT``), with GitHub simulated by ``holdout_runner.SimulatedGitHub``.
 """
 
 from __future__ import annotations
 
 import io
 import shlex
+import shutil
 import subprocess
 import sys
 import tarfile
@@ -32,6 +33,12 @@ import run_injection as ri  # noqa: E402
 
 ARCHIVED = [".github", ".gitignore", ".dockerignore", "Dockerfile", "api", "tests", "requirements.txt", "pytest.ini",
             "stats.py", "injections"]
+# The last commit before the first holdout run (slot 1). The tests simulate the holdout on the lab as it was then:
+# lab data from this commit, code from HEAD (only records, logs and holdout_log.md changed after it until the
+# post-holdout steps).
+PRE_HOLDOUT = "bd588d8a5e200913b23556bbb32ae284b994f76c"
+PRE_HOLDOUT_DATA = ["injections/api", "injections/logs", "injections/index.json", "injections/INDEX.md",
+                    "injections/manifest.json"]
 
 
 def git(cwd: Path, *args: str, check: bool = True) -> str:
@@ -47,17 +54,34 @@ def configure(repo: Path) -> None:
     git(repo, "config", "core.autocrlf", "false")
 
 
+def archive(ref: str, paths: list[str], into: Path) -> None:
+    data = subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=tar", ref, *paths],
+                          cwd=LAB, capture_output=True, check=True).stdout
+    tarfile.open(fileobj=io.BytesIO(data)).extractall(into)
+
+
 @pytest.fixture(scope="session")
 def origin(tmp_path_factory: pytest.TempPathFactory) -> Path:
-    """A bare repository holding one commit: the lab at HEAD (code, specs, v1.0 records, logs, API snapshots)."""
+    """A bare repository holding one commit: the lab before the holdout (code and specs at HEAD; v1.0 records,
+    logs, API snapshots, listing and index files as at ``PRE_HOLDOUT``, so no v1.1 record exists yet)."""
+    if subprocess.run(["git", "cat-file", "-e", f"{PRE_HOLDOUT}^{{commit}}"], cwd=LAB, capture_output=True).returncode:
+        pytest.fail(f"The lab tests need commit {PRE_HOLDOUT[:7]} (the lab before the holdout), which this clone "
+                    "does not have (a shallow clone?). Fetch the full history, e.g. `git fetch --unshallow`.",
+                    pytrace=False)
     root = tmp_path_factory.mktemp("lab-origin")
     template = root / "template"
     template.mkdir()
     git(template, "init", "--quiet", "-b", "main")
     configure(template)
-    archive = subprocess.run(["git", "-c", "core.autocrlf=false", "archive", "--format=tar", "HEAD", *ARCHIVED],
-                             cwd=LAB, capture_output=True, check=True).stdout
-    tarfile.open(fileobj=io.BytesIO(archive)).extractall(template)
+    archive("HEAD", ARCHIVED, template)
+    injections = template / "injections"
+    for path in PRE_HOLDOUT_DATA:
+        target = template / path
+        shutil.rmtree(target) if target.is_dir() else target.unlink()
+    for record in injections.glob("inj-*.json"):
+        if 61 <= int(record.stem.split("-")[1]) <= 90:
+            record.unlink()
+    archive(PRE_HOLDOUT, PRE_HOLDOUT_DATA, template)
     git(template, "add", "-A")
     git(template, "commit", "--quiet", "-m", "lab baseline")
     bare = root / "origin.git"

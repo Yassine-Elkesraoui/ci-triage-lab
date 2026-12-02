@@ -1317,3 +1317,66 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
 - All 30 slots of the sealed order now have an entry. The offline checks of the standing procedures of
   2026-11-24 21:01 and 23:55 UTC, the decoy audit and the v1.1 append to `runs-main.json` (entry of 2026-11-21
   01:12 UTC) come next; none of them is run here.
+
+## 2026-12-02 UTC: correction to the slot 21 entry (inj-074), gcc line
+- The slot 21 entry quotes the CI gcc failure line as ``error: Command '['gcc', ...]' failed with exit code 1``
+  (failure description and plan-vs-reality item 3). The log (`injections/logs/inj-074.log`, line 874) reads
+  ``error: Command '['gcc', ...]' returned non-zero exit status 1.`` The departure from the notes' ``error: command
+  '/usr/bin/gcc' failed with exit code 1`` stands; only the quoted CI wording changes. Found by the offline check
+  of the standing procedure of 2026-11-24 23:55 UTC.
+
+## 2026-12-02 17:10 UTC: post-holdout checks, decoy audit and the v1.1 listing append
+- **Offline check** (standing procedures of 2026-11-24 21:01 and 23:55 UTC), `injections/maintenance/offline_check_v11.py`:
+  read-only, saved logs, records, specs and this log only; exit 0.
+  - (a) Error lines of run A vs run B, 12 rerun cases: 12/12 pass. In the 10 fail_same cases the error lines
+    (timestamps stripped; temp script names, uuids, addresses, pids, BuildKit refs and durations masked) and the
+    last pytest line are identical. inj-068 and inj-070: run A passed by design and no log was saved; for inj-068
+    the 6 failing discarded A logs have the same error lines as run B.
+  - (b) Predicted error text: 30/30 cases pass, over all 51 saved failing logs (triaged, run A, decoy,
+    discarded): "has timed out after" in every timeout case, no pytest count line where the notes say there is no
+    pytest summary, and no missing-hashes error for inj-075.
+  - (c) Wrong spec predictions: 11 in 7 cases. inj-081, inj-082, inj-084, inj-085: the hanging test's `-v` line
+    (the last line is the previous test's PASSED line); inj-083: 38 `waiting` lines, not about 36; inj-074: five
+    local-check details (first compile error, 27 errors not 26, the gcc line, `pyproject.toml` not `setup.py`,
+    cached not downloaded); inj-075: the wheel came from the pip cache, not a download. Cross-checked with this
+    log: the same 7 cases carry a plan-vs-reality note. The inj-069 note (failure rate) was withdrawn by the
+    correction of 2026-11-27 20:24 UTC and no log can refute a rate, so it is not counted. The check also found
+    the misquote corrected in the entry above.
+- **API snapshots.** `snapshot_api.py`, run without a cut-off, saved `run.json` and `jobs.json` for the 116 v1.1
+  runs referenced by the records (GET only; none missing). The audit needs them.
+- **Decoy audit** (`build_index.py`, plan section 3): 0 errors, 0 warnings. Extra baseline runs / run-number gaps:
+  inj-068 13 / 24 (10 attempts), inj-069 7 / 13 (8 attempts), inj-066 1 / 1, inj-067 0 / 0, inj-070 1 / 0; each
+  decoy case 1 / 1; each other rerun case 1 / 0; the five single-run cases 0 / 0. Per category, cases without a
+  rerun: real_regression, dependency, environment, timeout and build 2 / 2 each, flaky 8 / 14; rerun cases:
+  2 / 0 in each category except flaky, 14 / 24. Every category has non-zero counts, as plan section 3 expects.
+  Before the append the record-based counts were the same.
+- **Residual signal for B3.** The decoys put these marks in every category but do not match their size: flaky
+  cases show much larger extra-baseline and gap counts (inj-068 13 / 24, inj-069 7 / 13) than decoys (1 / 1). The
+  sealed replay scopes runs by sha, so it does not show them; only a predictor reading the full run listing
+  could use them. The B3 evaluation must mention it, with the inj-069 note of slot 9.
+- **`runs-main.json` append** (decision of 2026-11-21 01:12 UTC, option a). `snapshot_api.py --v11-cutoff-run
+  46883134709` appended one page of 184 runs (run numbers 194 to 377, contiguous, all `push` runs on `main`),
+  ending at the cut-off run 46883134709, the run of `255de64`. 377 runs fetched: 193 already in v1.0 (not stored),
+  184 appended, 0 after the cut-off. All 116 run ids in the v1.1 records are in the appended page. The
+  `v1_1_append` section records the cut-off (run id, created_at, head sha) and the counts.
+  **v1.0 byte-identity.** The committed v1.0 file, the v1.0 part before the append and the v1.0 part after it,
+  re-serialised as `snapshot_api.save` writes, all hash to sha256
+  `ac8549e5295794297872d68764ab3eb4fe5081d6eb63c55d6bce8ddfd6c40305` (`V10_SHA256`). Pages 1 and 2 (100 + 93 runs,
+  `total_count` 193) are byte-identical entry by entry; `endpoint` and `params` are unchanged; `v10_problems` and
+  the new `v11_problems` both return no problem. In git, the only line removed from the file is the closing
+  `  ]` of `pages`, which becomes `  ],`.
+- **Tooling changed for the cut-off.** `runs_listing.append_v11` takes the cut-off run and stores no run created
+  after it; `snapshot_api.py` appends only with `--v11-cutoff-run RUN_ID` and otherwise only takes the per-run
+  snapshots; new lab check `runs_listing.v11_problems` (the appended page must end at its cut-off run, and its
+  counts must agree), run by every `build_index.py` audit next to `v10_problems`. `index.json`, `INDEX.md` and
+  `manifest.json` were regenerated; their v1.0 parts are unchanged.
+- **Lab-test fixture.** `injections/tests/conftest.py` built its lab from `git archive HEAD`; with the 30 v1.1
+  records in HEAD, the simulated holdout refused to overwrite them (at `255de64`: 29 failed, 25 passed, 3 errors;
+  at `bd588d8`: 57 passed). The fixture now takes code from HEAD and the lab data from `PRE_HOLDOUT` = `bd588d8`,
+  the last commit before slot 1 (after it, until these steps, only records, logs and this log changed), and the
+  tests compare against that commit. Without `bd588d8` (a shallow clone) every test that needs the fixture fails
+  with a message to fetch the full history, not with a `git archive` error. Three new tests cover the cut-off.
+- **Real-data test.** `injections/tests/test_real_lab_audit.py` runs the full audit read-only on the real lab
+  (90 records, logs, API snapshots, appended listing) and asserts 0 errors, 0 warnings and that no file it reads
+  changed. The simulated-holdout tests do not read the real data; this test does.
+- Full suite before this commit: 61 passed (lab and app tests). Not tagged; tagging is a separate step.

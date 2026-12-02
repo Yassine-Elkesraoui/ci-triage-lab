@@ -9,6 +9,9 @@ v1.1 records exist the v1.1 runs are appended to it as one extra page, and every
 - The appended page holds only runs whose ids are not in the v1.0 pages. The replay builds its run table with
   later pages overriding earlier ones, so a re-fetched copy of a v1.0 run would change v1.0 inputs; those
   copies are counted in ``v1_1_append`` and not stored.
+- The appended page ends at a cut-off run named when appending (the last run of the holdout): runs created after
+  it are not stored and are counted in ``v1_1_append``. ``v11_problems`` checks that the appended page still ends
+  there.
 - ``v1_1_append`` (after ``pages``) records when and how the append was made.
 """
 
@@ -61,8 +64,38 @@ def is_appended(listing: dict[str, Any]) -> bool:
     return APPEND_KEY in listing
 
 
-def append_v11(listing: dict[str, Any], fetched_pages: list[dict[str, Any]], fetched_at: str) -> dict[str, Any]:
-    """``listing`` plus one page with every fetched run that is not already in the v1.0 pages."""
+def _order(run: dict[str, Any]) -> tuple[str, int]:
+    return run["created_at"], run["id"]
+
+
+def v11_problems(listing: dict[str, Any]) -> list[str]:
+    """Empty unless the appended page breaks its cut-off: the cut-off run must be in it, and be its newest run."""
+    if not is_appended(listing):
+        return []
+    info = listing[APPEND_KEY]
+    page = listing["pages"][-1]
+    runs = page["workflow_runs"]
+    cutoff_id = info.get("cutoff_run_id")
+    if cutoff_id is None:
+        return [f"runs-main.json: {APPEND_KEY} names no cutoff_run_id"]
+    problems = []
+    cutoff = next((run for run in runs if run["id"] == cutoff_id), None)
+    if cutoff is None:
+        return [f"runs-main.json: the cut-off run {cutoff_id} is not in the appended page"]
+    later = sorted(run["id"] for run in runs if _order(run) > _order(cutoff))
+    if later:
+        problems.append(f"runs-main.json: the appended page has {len(later)} run(s) after the cut-off run "
+                        f"{cutoff_id}: {later[:5]}")
+    if page["total_count"] != len(runs) or info.get("runs_appended") != len(runs):
+        problems.append(f"runs-main.json: the appended page holds {len(runs)} runs, but its total_count is "
+                        f"{page['total_count']} and {APPEND_KEY}.runs_appended is {info.get('runs_appended')}")
+    return problems
+
+
+def append_v11(listing: dict[str, Any], fetched_pages: list[dict[str, Any]], fetched_at: str,
+               cutoff_run_id: int) -> dict[str, Any]:
+    """``listing`` plus one page with every fetched run that is not already in the v1.0 pages and was created no
+    later than the cut-off run (which must be among the fetched runs)."""
     if is_appended(listing):
         raise ValueError("the v1.1 runs are already appended")
     problems = v10_problems(listing)
@@ -70,7 +103,11 @@ def append_v11(listing: dict[str, Any], fetched_pages: list[dict[str, Any]], fet
         raise ValueError("; ".join(problems))
     old = v10_ids(listing)
     fetched = [run for page in fetched_pages for run in page["workflow_runs"]]
-    new = [run for run in fetched if run["id"] not in old]
+    cutoff = next((run for run in fetched if run["id"] == cutoff_run_id), None)
+    if cutoff is None:
+        raise ValueError(f"the cut-off run {cutoff_run_id} is not in the fetched listing")
+    after = [run for run in fetched if _order(run) > _order(cutoff)]
+    new = [run for run in fetched if run["id"] not in old and _order(run) <= _order(cutoff)]
     result = {
         "endpoint": listing["endpoint"],
         "params": listing["params"],
@@ -82,10 +119,16 @@ def append_v11(listing: dict[str, Any], fetched_pages: list[dict[str, Any]], fet
             "total_count_at_fetch": fetched_pages[-1]["total_count"] if fetched_pages else 0,
             "runs_fetched": len(fetched),
             "runs_appended": len(new),
-            "v1_0_runs_refetched_not_stored": len(fetched) - len(new),
+            "v1_0_runs_refetched_not_stored": sum(1 for run in fetched if run["id"] in old),
+            "cutoff_run_id": cutoff_run_id,
+            "cutoff_run_created_at": cutoff["created_at"],
+            "cutoff_head_sha": cutoff["head_sha"],
+            "runs_after_cutoff_not_stored": len(after),
             "decision": "injections/holdout_log.md, 2026-11-21",
         },
     }
     if v10_problems(result) or v10_bytes(result) != v10_bytes(listing):
         raise ValueError("appending would change the v1.0 part; nothing written")
+    if v11_problems(result):
+        raise ValueError("; ".join(v11_problems(result)))
     return result
