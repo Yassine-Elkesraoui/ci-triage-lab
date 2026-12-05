@@ -4,15 +4,23 @@ The README of the copied RAG application is preserved at [`docs/app-README.md`](
 
 ## What this is
 
-A labelled benchmark of 60 real GitHub Actions failures for evaluating CI-failure triage agents.
+A labelled benchmark of 90 real GitHub Actions failures for evaluating CI-failure triage agents.
 Each case is a known fault injected into a copy of a FastAPI RAG application (imported from
 [`rag-chatbot-platform`](https://github.com/Yassine-Elkesraoui/rag-chatbot-platform) in commit `077ff39`), pushed to `main`, run on GitHub-hosted runners, recorded
 with its job log, and reverted. The fault, its category and the observed CI behaviour are recorded
 per case under [`injections/`](injections/).
 
+| Version | Cases | Tag | What it adds |
+|---|---|---|---|
+| v1.0 | inj-001 to inj-060, 10 per category | `v1.0` | The original dataset. |
+| v1.1 | inj-061 to inj-090, 5 per category | `v1.1` | A holdout of 30 new cases, run to a plan fixed before any of them ran (see [v1.1 holdout](#v11-holdout-inj-061-to-inj-090)). No v1.0 record, log or API snapshot changed. |
+
+Changes between versions are in [`CHANGELOG.md`](CHANGELOG.md).
+
 ## Headline numbers
 
-All figures are computed from [`injections/index.json`](injections/index.json).
+All figures are computed from [`injections/index.json`](injections/index.json). This section covers
+v1.0 (inj-001 to inj-060); the v1.1 holdout has its own figures in the next section.
 
 | Category | Cases | CI runs | Failing job | Failing step (count) | Job duration, median (range) |
 |---|---|---|---|---|---|
@@ -86,9 +94,68 @@ job ids and GitHub-hosted logs referenced by the records will therefore stop res
 The dataset is self-contained. The evidence is the records, the committed logs, the API snapshots in
 `injections/api/` and the git history, and none of it depends on GitHub keeping the runs.
 
+## v1.1 holdout (inj-061 to inj-090)
+
+**What it adds.** 30 cases, 5 per category, from fault families checked against the 60 v1.0 mechanisms so
+that none repeats one (for example a deadlock, a hash mismatch under `--require-hashes`, a missing optional
+extra, a script without its execute bit, `COPY --from` a stage that does not exist, a test that depends on
+the calendar date). The plan, [`injections/holdout_plan.md`](injections/holdout_plan.md), fixed the cases,
+their specs, the run order, the same-commit reruns and the decoys before the first case ran. Every case, and
+every departure from the plan, is recorded in [`injections/holdout_log.md`](injections/holdout_log.md).
+
+| Category | Cases | Record runs | Extra runs | Failing job | Failing step (count) | Job duration, median (range) |
+|---|---|---|---|---|---|---|
+| real_regression | 5 | 7 | 6 | smoke | Run smoke tests (5) | 135 s (104–323) |
+| flaky | 5 | 7 | 44 | smoke | Run smoke tests (5) | 124 s (113–139) |
+| dependency | 5 | 7 | 6 | smoke | Install dependencies (4), App imports on a clean machine (1) | 46 s (35–126) |
+| environment | 5 | 7 | 6 | smoke | Run smoke tests (3), App imports on a clean machine (1), Summarise evaluation results (1) | 118 s (99–122) |
+| timeout | 5 | 7 | 6 | smoke | Run smoke tests (5) | 314 s (297–316) |
+| build | 5 | 7 | 6 | docker | Build image (5) | 13 s (6–19) |
+| **Total** | **30** | **42** | **74** | smoke (25), docker (5) | | |
+
+- "Record runs" are the runs in each record's `observed.runs`: the eval run, plus run A in the 12 rerun
+  cases. "Extra runs" are the unlabelled runs in `holdout.extra_runs`: 43 parent runs (from moving `main`
+  back to the parent), 20 discarded attempts, 10 decoy attempts and 1 verification run.
+- All 30 eval runs concluded `failure`, and every eval commit is the injection commit
+  (`eval_commit_is_injection: true`). 10 cases have a named failing test.
+- The runs span 2026-11-23 (the first case in the run order) to 2026-12-02 (the last). 56 log
+  files (3.4 MB) are committed for v1.1, and the API responses of all 116 referenced runs are under
+  `injections/api/`.
+
+**How the run history differs from v1.0.**
+- Commit subjects are `Update <target_file>`, and reverts keep git's `Revert "Update <target_file>"`. Each
+  case is committed on an opaque local branch (`wip-xxxxxx`) and pushed only as `<branch>:main`.
+- **Same-commit reruns (12 cases, 2 per category).** The injection commit is pushed (run A), `main` is moved
+  back to the parent (a green run on the parent), and the same commit is pushed again (run B, the eval run).
+  In the 10 non-flaky rerun cases run A fails the same way as run B; in the two flaky ones run A passes.
+  There are no empty rerun commits.
+- **Discarded attempts.** In the three flaky cases without a rerun the eval run must be the commit's first
+  run, and in one flaky rerun case run A must pass and run B fail. An attempt that did not fit was discarded:
+  `main` was moved back to the parent and the commit recreated with a new committer date, so the discarded
+  commit is not an ancestor of the eval commit. The two flaky cases with the most discards took 8 and 10
+  attempts.
+- **Decoys.** 10 non-flaky cases (2 per category) got one discarded attempt each, so that the marks a discard
+  leaves (an extra green run on the parent, a gap in run numbers) are not unique to flaky cases.
+- **One flaky rerun case depends on the hour:** run A was pushed at about 10:35 UTC and passed, and run B at 11:00 UTC and
+  failed. The harness enforces the time gate.
+- **The run listing.** The 184 runs on `main` created during the holdout (run numbers 194 to 377) are
+  appended to `injections/api/runs-main.json` as one extra page, ending at run 46883134709 (the run of
+  `255de64`, the last holdout commit). The two v1.0 pages are byte-identical, and `build_index.py` checks this
+  in every audit.
+
+**Checks after the last case** (holdout log, 2026-12-02 17:10 UTC). In all 12 rerun cases run B fails with
+the same error lines as run A, or run A passes as planned. Every failing log contains the error text its spec
+predicts. 11 details in 7 specs' notes turned out wrong (each listed in the log; no label is affected). The
+dataset audit passes with 0 errors and 0 warnings.
+
+**Residual signals** a predictor could see are listed in plan section 7 and the holdout log. The one most
+worth knowing: discarded attempts leave much larger marks in two flaky cases (13 extra baseline runs and 24
+run-number gaps in one, 7 and 13 in the other) than the decoys leave elsewhere (1 and 1). They are visible only in
+the full run listing; a replay that scopes runs by commit does not show them.
+
 ## The six categories
 
-Definitions are from [`injections/manifest.json`](injections/manifest.json); everything else is
+The table below describes the 60 v1.0 cases. Definitions are from [`injections/manifest.json`](injections/manifest.json); everything else is
 summarised from the records and logs.
 
 | Category | Definition | How injected | Where CI breaks | Typical log evidence | Easily confused with |
@@ -106,7 +173,7 @@ The manifest defines flaky as an unreliable test, but inj-057 and inj-058 place 
 
 ```
 injections/
-  inj-001.json .. inj-060.json   one record per case (labels and observations)
+  inj-001.json .. inj-090.json   one record per case (labels and observations)
   specs/inj-001.json ..          one spec per case (the input to run_injection.py)
   logs/                          saved job logs: inj-NNN.log for the eval run,
                                  inj-NNN.runK.log for other failing flaky runs,
@@ -118,12 +185,21 @@ injections/
   manifest.json                  schema version, repo, baseline commit, category
                                  definitions, and the case list (generated)
   run_injection.py               inject -> CI -> record -> revert harness
+  holdout_runner.py              the v1.1 modes (reruns, discards, decoys, time gate),
+                                 used by run_injection.py for ids above 060
+  holdout_plan.md                the v1.1 plan, fixed before the first case ran
+  holdout_log.md                 append-only log of every v1.1 case and decision
+  runs_listing.py                the v1.0 part of runs-main.json and the v1.1 append
   measure_flaky.py               local failure-rate measurement for flaky specs
   flaky_measurements.md          results of measure_flaky.py for inj-049..058
+  flaky_measurements_v1.1.md     the same for four of the v1.1 flaky specs
   build_index.py                 builds the index files and audits the dataset
   maintenance/backfill_job_fields.py
                                  documents and reproduces fields added to early records
   maintenance/snapshot_api.py    saves the API responses under api/ (read-only)
+  maintenance/offline_check_v11.py
+                                 post-holdout check of the v1.1 logs (read-only)
+  tests/                         tests of the lab tooling (CI does not run them)
 docs/app-README.md               README of the copied application
 api/, tests/, Dockerfile, requirements.txt, pytest.ini, .github/workflows/ci.yml
                                  the application and workflow under test
@@ -136,7 +212,7 @@ of the benchmark.
 
 | Field | Meaning |
 |---|---|
-| `id` | Case id, `inj-001` to `inj-060`. |
+| `id` | Case id, `inj-001` to `inj-090`. |
 | `category` | The label: one of the six categories. |
 | `commit` | Short SHA of the injection commit. |
 | `run_id`, `job_id` | The eval run (the first run that failed as labelled) and its failing job. |
@@ -148,12 +224,18 @@ of the benchmark.
 | `log_file` | The eval run's failing-job log. |
 | `observed.failed`, `.passed`, `.errors` | pytest counts from the eval run, or `null` if no job log had a pytest summary. |
 | `observed.failing_step` | First step of the failing job with a failed, cancelled or timed-out conclusion. |
-| `observed.failing_step_inferred` | `true` if no step had such a conclusion and the step was taken as the first main step that did not succeed. `false` for all 60 cases. |
+| `observed.failing_step_inferred` | `true` if no step had such a conclusion and the step was taken as the first main step that did not succeed. `false` for all 90 cases. |
 | `observed.job_conclusion` | The failing job's conclusion (`failure` or `cancelled`). |
 | `observed.job_started_at`, `.job_completed_at`, `.duration_s` | The failing job's timestamps and their difference in seconds. |
 | `observed.jobs` | Conclusion of every job in the eval run, by job key. |
 | `observed.runs` | Every CI run made for the case: `run_id`, `commit`, `conclusion`, `jobs`, `failed`, `passed`, `log_file` (`null` for green runs). |
 | `notes` | The mechanism, and what a triager can and cannot see in the log. |
+
+v1.1 records add a `holdout` section: `version`, `family`, `mode` (`single`, `decoy`, `fail_same`,
+`flaky`, `flaky_rerun`), `branch`, `commit_message`, `same_commit_rerun`, `decoy`, `parent_commit`,
+`injection_commit_full`, `attempts`, `same_commit_signatures` and `extra_runs` (each with its `role`:
+`parent`, `discarded`, `decoy` or `verification`, and its run id, commit, outcome and log file). In the 12
+rerun cases `observed.runs` holds run A, then run B; the eval run is always the last entry.
 
 Two record-level caveats. inj-001 has no `observed.errors` and no `observed.runs`, because it predates
 the harness. In inj-001 to inj-038, the four fields from `failing_step_inferred` to `job_completed_at`
@@ -173,15 +255,20 @@ log), `eval_run_id`, `eval_commit`, `eval_commit_is_injection`, `injection_commi
   first entry of `log_files`.
 - **The ground truth** is `category`. For localisation, use `target_file` and `mutation`; for
   failure location, `expected_failing_job` and `failing_step`.
-- **Flaky cases:** `eval_commit` can be an empty rerun commit (`eval_commit_is_injection: false`, 5
-  cases). The diff of that commit is empty, and the code change is in `injection_commit`, an ancestor.
-  Only the run history (`outcomes`) shows that the same code also passed.
+- **Flaky cases:** in v1.0, `eval_commit` can be an empty rerun commit (`eval_commit_is_injection:
+  false`, 5 cases). The diff of that commit is empty, and the code change is in `injection_commit`, an
+  ancestor. Only the run history (`outcomes`) shows that the same code also passed. In v1.1 the eval commit
+  is always the injection commit; in the rerun cases the earlier run of the same commit is run A.
 - **Run and step metadata** for every run (conclusions, step names and timestamps, run attempts) is
   in `injections/api/<run_id>/`, so it remains available after GitHub deletes the runs.
-- **The labels are visible in this repository.** Commit subjects name the case and describe the fault
-  (`inject: inj-NNN <description>`, `Revert "inject: ..."`), and `injections/` holds the labels and
-  notes. An agent under evaluation should get the code at `eval_commit` and the log, but not this
+- **The labels are visible in this repository.** v1.0 commit subjects name the case and describe the
+  fault (`inject: inj-NNN <description>`, `Revert "inject: ..."`). v1.1 subjects do not (`Update <file>`),
+  but the `holdout: inj-NNN (slot N)` commits that follow each case do, and `injections/` holds the labels
+  and notes for both versions. An agent under evaluation should get the code at `eval_commit` and the log, but not this
   repository's history or the `injections/` directory.
+- **v1.1 extra runs are not cases.** Parent, discarded, decoy and verification runs are listed in
+  `holdout.extra_runs` and as unlabelled extras in `index.json`. Their failing logs are kept, but they carry
+  no label of their own.
 
 ## Findings
 
@@ -246,7 +333,12 @@ log), `eval_run_id`, `eval_commit`, `eval_commit_is_injection`, `injection_commi
   test suite and GitHub-hosted Ubuntu runners.
 - **Faults are injected, not organic.** Each is a single find/replace modelled on a realistic
   pattern; none was collected from real development history.
-- **10 cases per category**, too few for fine-grained per-category statistics.
+- **10 cases per category** in v1.0 and 5 in v1.1, too few for fine-grained per-category statistics.
+- **In v1.1, real_regression has 3 of its 5 cases in one family** (renamed or dropped field), against the
+  plan's limit of 2 per family. The lab owner chose this to keep all five cases novel; see plan section 1.
+- **v1.1 spec notes are predictions.** 11 details in 7 of them did not hold in CI (for example the last
+  `-v` line before the hang in four timeout cases, and the local pip and gcc details of one dependency case); the holdout
+  log lists each one.
 - **Flaky cases are driven by controlled randomness**, timing or ordering placed in the code on
   purpose, with local failure rates of 37% to 60%.
 - **Both import-time dependency cases** (inj-059, inj-060) come from the NumPy 2 migration.
@@ -269,7 +361,8 @@ ERROR):
 python injections/build_index.py
 ```
 
-Run a single injection (PowerShell, from the repository root). This pushes a breaking commit to
+Run a single injection (PowerShell, from the repository root). For v1.1 ids (inj-061 to inj-090) the
+same command runs the case in its planned mode, and `--runs` is refused. This pushes a breaking commit to
 `main`, waits for CI, and then reverts it. It refuses to run if the record or logs for the spec's id
 already exist, if the working tree is dirty or out of sync with `origin/main`, or if HEAD's CI run
 is not green.
@@ -288,10 +381,19 @@ python injections/measure_flaky.py injections/specs/inj-NNN.json 30
 ```
 
 Snapshot the API data for referenced runs (read-only; existing files are never overwritten, and runs
-GitHub has already deleted are listed and skipped):
+GitHub has already deleted are listed and skipped). The v1.1 runs were appended to `runs-main.json` once,
+with `--v11-cutoff-run 46883134709`; once appended, the listing is not fetched again.
 
 ```bash
 python injections/maintenance/snapshot_api.py
+```
+
+Check the v1.1 logs against the spec notes and the holdout log (offline), and run the lab-tooling tests
+(they need the full git history, including commit `bd588d8`):
+
+```bash
+python injections/maintenance/offline_check_v11.py
+python -m pytest injections/tests -q
 ```
 
 ## License
@@ -301,6 +403,7 @@ application's original README (`docs/app-README.md`) also declares `license: mit
 
 ## Acknowledgement
 
-The tooling (`run_injection.py`, `measure_flaky.py`, `build_index.py`,
-`maintenance/backfill_job_fields.py` and `maintenance/snapshot_api.py`) was developed with Claude
-Code. All specs and results were reviewed by the author, Mohamed Yassine El Kesraoui.
+The tooling (`run_injection.py`, `holdout_runner.py`, `runs_listing.py`, `measure_flaky.py`,
+`build_index.py`, `maintenance/backfill_job_fields.py`, `maintenance/snapshot_api.py` and
+`maintenance/offline_check_v11.py`) was developed with Claude Code. Claude Code also ran slots 7 to 30 of the
+v1.1 holdout, as recorded in `injections/holdout_log.md`. All specs and results were reviewed by the author, Mohamed Yassine El Kesraoui.
