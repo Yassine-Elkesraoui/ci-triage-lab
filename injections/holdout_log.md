@@ -1380,3 +1380,8 @@ Every case run gets one entry, whether it matched, aborted or was retried, using
   (90 records, logs, API snapshots, appended listing) and asserts 0 errors, 0 warnings and that no file it reads
   changed. The simulated-holdout tests do not read the real data; this test does.
 - Full suite before this commit: 61 passed (lab and app tests). Not tagged; tagging is a separate step.
+
+## 2026-12-07 15:51 UTC: closing, lab v1.1 tagged and released
+- **Tag.** Annotated tag `v1.1` on commit `eaafe72` ("lab v1.1: README, CHANGELOG, schema_version 1.1"); CI run
+  47514587943 green.
+- **Release.** Published on GitHub as "ci-triage-lab v1.1" (marked Latest) on 2026-12-05.
