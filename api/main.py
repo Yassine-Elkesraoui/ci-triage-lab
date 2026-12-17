@@ -61,7 +61,6 @@ app = FastAPI(
 app.include_router(chat.router)    
 app.include_router(documents.router)
 app.include_router(rag_chat.router)
-app.include_router(eval_dashboard.router)
 app.include_router(chat_ui.router)
 
 # Log the application startup with environment context.
