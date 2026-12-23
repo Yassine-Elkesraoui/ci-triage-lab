@@ -83,6 +83,27 @@ v1.0 (inj-001 to inj-060); the v1.1 holdout has its own figures in the next sect
    the list of all workflow runs on `main` as `injections/api/runs-main.json`. The responses are
    stored as returned, pretty-printed.
 
+## How cases are labelled
+
+- **The label comes first.** Each case starts as a spec in [`injections/specs/`](injections/specs/). The spec
+  gives the category, the single find/replace, the expected failing job, the skipped jobs and the failing
+  tests, and it is written before the case runs. For v1.1, [`injections/holdout_plan.md`](injections/holdout_plan.md)
+  fixed every case, spec and the run order before the first case ran.
+- **CI has to agree with it.** [`injections/run_injection.py`](injections/run_injection.py) writes the record
+  `injections/inj-NNN.json` only if the observed failing job, skipped jobs, failing tests and failing step
+  match the spec. On any mismatch it aborts, and no record is written.
+- **A flaky label needs both outcomes on identical code:** at least one run that failed as expected and at
+  least one fully green run.
+- **The definitions** of the six categories are in [`injections/manifest.json`](injections/manifest.json),
+  summarised in [The six categories](#the-six-categories).
+- **One labeller.** The lab owner wrote every spec and label. No second person checked them.
+- **Where the labels live:**
+  - each record's `category`, `target_file` and `mutation`, in `injections/inj-NNN.json`;
+  - the specs, in `injections/specs/`;
+  - the generated index, `injections/index.json` and `INDEX.md`.
+
+  The saved logs and API snapshots beside them are the evidence (see [Dataset layout](#dataset-layout)).
+
 ## Evidence and retention
 
 The repository's Actions retention setting is 400 days. It applies only to runs created after the
@@ -395,6 +416,19 @@ Check the v1.1 logs against the spec notes and the holdout log (offline), and ru
 python injections/maintenance/offline_check_v11.py
 python -m pytest injections/tests -q
 ```
+
+## The application under test
+
+The code outside `injections/` is a copy of
+[`rag-chatbot-platform`](https://github.com/Yassine-Elkesraoui/rag-chatbot-platform), imported in commit
+`077ff39`:
+- a multilingual (EN/FR/PT) retrieval-augmented chatbot;
+- a FastAPI service with a pluggable LLM provider (local Ollama or hosted Cerebras), ChromaDB and
+  sentence-transformers embeddings;
+- a RAGAS evaluation harness under `eval/`, and a results dashboard.
+
+The cases break this application and its CI workflow. Its own README is kept, unchanged, at
+[`docs/app-README.md`](docs/app-README.md).
 
 ## License
 
